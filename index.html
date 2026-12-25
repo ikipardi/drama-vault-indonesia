@@ -14,7 +14,7 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Drama Vault Indonesia">
 <meta property="og:title" content="Drama Vault Indonesia — Nonton Drama Asia Resmi, Satu Tempat">
-<meta property="og:description" content="109 platform resmi: short drama, K-Drama, dracin, J-Drama, dan drama Thailand untuk Indonesia. Banyak yang bisa mulai gratis, lengkap dengan subtitle Indonesia.">
+<meta property="og:description" content="109 platform resmi short drama, K-Drama, dracin, J-Drama, dan drama Thailand untuk Indonesia, banyak yang bisa mulai gratis.">
 <meta property="og:url" content="https://drama-vault-indonesia.vercel.app/">
 <meta property="og:image" content="https://drama-vault-indonesia.vercel.app/assets/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -27,6 +27,8 @@
 <meta name="twitter:image" content="https://drama-vault-indonesia.vercel.app/assets/og-image.png">
 <meta name="twitter:image:alt" content="Drama Vault Indonesia — platform drama Asia resmi dalam satu vault, dari Info Kdrama dan Info Dracin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172033'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%23d83a26'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -246,14 +248,14 @@
 <style>
   :root{
     --bg:#f7f7f5; --surface:#ffffff; --surface-2:#f0f0ed;
-    --ink:#172033; --ink-2:#4b5565; --ink-3:#7c8594;
-    --line:#e3e4e0; --accent:#d83a26;
+    --ink:#172033; --ink-2:#4b5565; --ink-3:#5f6875;
+    --line:#e3e4e0; --accent:#c22e1c;
     --radius:16px;
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#10151d; --surface:#161d28; --surface-2:#1d2634;
-      --ink:#f2f3f5; --ink-2:#c2c9d4; --ink-3:#8f99a8;
+      --ink:#f2f3f5; --ink-2:#c2c9d4; --ink-3:#9aa5b5;
       --line:#283241; --accent:#ff6a55;
     }
   }
@@ -268,6 +270,8 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   a{color:inherit}
+  .skip-link{position:absolute;left:16px;top:-64px;z-index:100;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;padding:12px 18px;border-radius:999px;transition:top .15s}
+  .skip-link:focus{top:12px}
   strong{font-weight:600}
   button{font:inherit;cursor:pointer}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -330,8 +334,8 @@
   .hero-index::after{content:"";position:absolute;right:34px;bottom:-92px;width:190px;height:190px;border-radius:50%;border:34px solid rgba(255,255,255,.07)}
   .index-row{position:relative;z-index:1;display:flex;align-items:baseline;gap:14px;min-height:58px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16);text-decoration:none;font-weight:800;font-size:1.55rem;letter-spacing:-.03em}
   .index-row:last-child{border-bottom:0}
-  .index-row small{color:rgba(255,255,255,.62);font-weight:600;font-size:.78rem;letter-spacing:.08em}
-  .index-row .arrow{margin-left:auto;color:rgba(255,255,255,.62);font-weight:600;font-size:1.05rem}
+  .index-row small{color:rgba(255,255,255,.82);font-weight:600;font-size:.78rem;letter-spacing:.08em}
+  .index-row .arrow{margin-left:auto;color:rgba(255,255,255,.82);font-weight:600;font-size:1.05rem}
   .index-row:hover{color:#ffb3a6}
   .index-row:hover .arrow{color:#ffb3a6}
   @media (max-width:860px){
@@ -377,6 +381,7 @@
   main section{padding:44px 0 4px}
   .count-line{font-size:.82rem;font-weight:600;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:0 0 16px}
   .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .card[hidden]{display:none}
   .card{grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
   .card-wide{grid-column:span 3}
   .card-solo{grid-column:span 3}
@@ -444,6 +449,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#direktori">Lewati ke direktori</a>
 
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -468,7 +474,12 @@
       <span class="pill"><i aria-hidden="true"></i>Platform resmi untuk Indonesia</span>
       <h1>Short drama &amp; drama Asia resmi, <span class="hl">dalam satu vault.</span></h1>
       <p class="lead">Tidak perlu lagi keliling situs yang tidak jelas. Di sini terkumpul 109 platform dan situs resmi untuk penonton Indonesia: aplikasi short drama seperti Melolo, DramaBox, dan ReelShort, streaming drama Korea, China, Jepang, dan Thailand, channel YouTube resmi, sampai database dan berita drama — ada yang bisa mulai gratis, ada yang berlangganan, semuanya jelas dari awal.</p>
-      <div class="stats" id="stats" aria-label="Statistik direktori"></div>
+      <div class="stats" id="stats" aria-label="Statistik direktori">
+        <div class="stat"><b>109</b><span>situs resmi</span></div>
+        <div class="stat"><b>9</b><span>kategori</span></div>
+        <div class="stat"><b>101</b><span>bisa mulai gratis</span></div>
+        <div class="stat"><b>0</b><span>link bajakan</span></div>
+      </div>
       <div class="hero-btns">
         <a class="btn" href="#direktori">Masuk ke Vault ↓</a>
         <span class="hero-links">
@@ -495,20 +506,1353 @@
     </label>
     <div class="filter-row">
       <span class="filter-label" id="cat-label">Kategori</span>
-      <div class="chips" id="cat-chips" role="group" aria-labelledby="cat-label"></div>
+      <div class="chips" id="cat-chips" role="group" aria-labelledby="cat-label">
+      <button type="button" class="chip" data-cat="semua" aria-pressed="true">Semua</button>
+      <button type="button" class="chip" data-cat="short" aria-pressed="false">Short Drama</button>
+      <button type="button" class="chip" data-cat="k" aria-pressed="false">K-Drama</button>
+      <button type="button" class="chip" data-cat="c" aria-pressed="false">Dracin</button>
+      <button type="button" class="chip" data-cat="j" aria-pressed="false">J-Drama</button>
+      <button type="button" class="chip" data-cat="thai" aria-pressed="false">Drama Thailand</button>
+      <button type="button" class="chip" data-cat="database" aria-pressed="false">Database Drama</button>
+      <button type="button" class="chip" data-cat="berita" aria-pressed="false">Berita Drama</button>
+      <button type="button" class="chip" data-cat="info" aria-pressed="false">Info &amp; Jadwal Tayang</button>
+      <button type="button" class="chip" data-cat="sub" aria-pressed="false">Subtitle Indonesia</button>
+      </div>
     </div>
     <div class="filter-row">
       <span class="filter-label" id="acc-label">Akses</span>
-      <div class="chips" id="acc-chips" role="group" aria-labelledby="acc-label"></div>
+      <div class="chips" id="acc-chips" role="group" aria-labelledby="acc-label">
+      <button type="button" class="chip" data-acc="semua" aria-pressed="true">Semua akses</button>
+      <button type="button" class="chip" data-acc="gratis" aria-pressed="false">Bisa mulai gratis</button>
+      <button type="button" class="chip" data-acc="berbayar" aria-pressed="false">Berbayar</button>
+      <button type="button" class="chip" data-acc="nosignup" aria-pressed="false">Info tanpa daftar</button>
+      </div>
     </div>
     <p class="finder-note">Semua tautan resmi dan membuka tab baru; yang wilayahnya terbatas diberi label di kartunya. Katalog, harga, dan subtitle per judul bisa berubah — cek di situs resminya.</p>
   </div>
 </div>
 
 <main class="wrap">
-  <section aria-label="Direktori platform">
-    <p class="count-line" id="count-line" aria-live="polite" tabindex="-1"></p>
-    <div class="grid" id="grid"></div>
+  <section aria-labelledby="direktori-title">
+    <h2 id="direktori-title">Direktori 109 platform resmi</h2>
+    <p class="count-line" id="count-line" aria-live="polite" tabindex="-1">109 platform &amp; situs resmi</p>
+    <!-- 109 kartu di bawah ini HTML statis (prerender) agar terbaca crawler
+         dan pengunjung tanpa JavaScript. JavaScript hanya menyembunyikan /
+         menampilkan kartu untuk filter, pencarian, dan tombol Tampilkan lagi.
+         Semua href adalah tautan resmi platform (affiliateUrl kosong). -->
+    <div class="grid" id="grid">
+    <article class="card" data-cats="short sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+        <span class="badge-new">Baru</span>
+      </div>
+      <h3>Melolo</h3>
+      <p>Drama pendek vertikal yang bisa ditonton gratis dengan iklan dan bonus, banyak judul bersulih suara/subtitle Indonesia.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.worldance.drama&amp;gl=GB&amp;hl=en-GB" target="_blank" rel="noopener" aria-label="Kunjungi Melolo, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.worldance.drama&amp;gl=GB&amp;hl=en-GB" aria-label="Salin link Melolo">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+        <span class="badge-new">Baru</span>
+      </div>
+      <h3>DramaBox</h3>
+      <p>Salah satu aplikasi drama pendek terbesar; episode pembuka gratis, lanjutannya dibuka pakai koin, iklan, atau VIP.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.storymatrix.drama" target="_blank" rel="noopener" aria-label="Kunjungi DramaBox, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.storymatrix.drama" aria-label="Salin link DramaBox">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+        <span class="badge-new">Baru</span>
+      </div>
+      <h3>ReelShort</h3>
+      <p>Drama pendek original dan adaptasi novel dengan banyak versi dubbing bahasa Indonesia; episode awal gratis.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.newleaf.app.android.victor" target="_blank" rel="noopener" aria-label="Kunjungi ReelShort, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.newleaf.app.android.victor" aria-label="Salin link ReelShort">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k c j thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>Viu</h3>
+      <p>Paling gampang untuk mulai: drakor dan dracin terbaru dengan subtitle Indonesia, sebagian bisa ditonton gratis.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.viu.com" target="_blank" rel="noopener" aria-label="Kunjungi Viu, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.viu.com" aria-label="Salin link Viu">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c k thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Dracin · K-Drama · Drama Thailand</span>
+      </div>
+      <h3>iQIYI</h3>
+      <p>Gudangnya dracin kolosal dan modern, plus drakor dan anime. Banyak judul gratis, VIP membuka episode lebih dulu.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.iq.com/" target="_blank" rel="noopener" aria-label="Kunjungi iQIYI, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.iq.com/" aria-label="Salin link iQIYI">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c k j thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Dracin · K-Drama · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>WeTV</h3>
+      <p>Rumah banyak dracin populer dan drama Thailand, dengan subtitle Indonesia resmi. Gratis dengan iklan, VIP bebas iklan.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://wetv.vip/id" target="_blank" rel="noopener" aria-label="Kunjungi WeTV, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://wetv.vip/id" aria-label="Salin link WeTV">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k c j thai sub" data-access="berbayar" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>Netflix</h3>
+      <p>Drakor orisinal dan drama Asia pilihan dengan subtitle Indonesia rapi. Harus berlangganan, tidak ada versi gratis.</p>
+      <div class="badges"><span>Berbayar</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.netflix.com/id/" target="_blank" rel="noopener" aria-label="Kunjungi Netflix, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.netflix.com/id/" aria-label="Salin link Netflix">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k j sub" data-access="berbayar" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · J-Drama</span>
+      </div>
+      <h3>Disney+</h3>
+      <p>Drakor dan serial Jepang eksklusif Disney, dulu dikenal sebagai Disney+ Hotstar. Berlangganan, subtitle Indonesia tersedia.</p>
+      <div class="badges"><span>Berbayar</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://disneyplus.com/id-id" target="_blank" rel="noopener" aria-label="Kunjungi Disney+, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://disneyplus.com/id-id" aria-label="Salin link Disney+">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k j sub" data-access="berbayar" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · J-Drama</span>
+      </div>
+      <h3>Prime Video</h3>
+      <p>Drakor dan drama Jepang pilihan Amazon, sering ada uji coba gratis untuk pengguna baru. Subtitle Indonesia tersedia.</p>
+      <div class="badges"><span>Berbayar</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.primevideo.com" target="_blank" rel="noopener" aria-label="Kunjungi Prime Video, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.primevideo.com" aria-label="Salin link Prime Video">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k c j thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>Vidio</h3>
+      <p>Platform Indonesia dengan drakor, drama Mandarin, Thailand, dan Jepang bersubtitle Indonesia. Sebagian gratis.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.vidio.com" target="_blank" rel="noopener" aria-label="Kunjungi Vidio, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.vidio.com" aria-label="Salin link Vidio">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai k" data-access="gratis" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand · K-Drama</span>
+      </div>
+      <h3>TrueID</h3>
+      <p>Dari Thailand dan gratis tanpa langganan: drama Thailand dan film Asia dengan iklan. Subtitle Indonesia di sebagian judul.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Subtitle Indo (sebagian judul)</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://trueid.id/" target="_blank" rel="noopener" aria-label="Kunjungi TrueID, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://trueid.id/" aria-label="Salin link TrueID">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k sub" data-access="berbayar" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>HBO Max</h3>
+      <p>Drakor eksklusif pilihan HBO untuk Indonesia, di samping serial HBO dan Warner Bros. Berlangganan.</p>
+      <div class="badges"><span>Berbayar</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.hbomax.com" target="_blank" rel="noopener" aria-label="Kunjungi HBO Max, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.hbomax.com" aria-label="Salin link HBO Max">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k j" data-access="berbayar" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · J-Drama</span>
+      </div>
+      <h3>Apple TV</h3>
+      <p>Sedikit tapi eksklusif: drama Korea dan Jepang orisinal Apple. Subtitle Indonesia tergantung judul.</p>
+      <div class="badges"><span>Berbayar</span><span>Subtitle Indo (sebagian judul)</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://tv.apple.com/id?l=id" target="_blank" rel="noopener" aria-label="Kunjungi Apple TV, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://tv.apple.com/id?l=id" aria-label="Salin link Apple TV">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k j thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>CATCHPLAY+</h3>
+      <p>Film dan serial Asia, termasuk horor Thailand dan Korea. Ada bagian gratis, sisanya langganan atau sewa per judul.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.catchplay.com/id/home" target="_blank" rel="noopener" aria-label="Kunjungi CATCHPLAY+, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.catchplay.com/id/home" aria-label="Salin link CATCHPLAY+">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k c thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Dracin · Drama Thailand</span>
+      </div>
+      <h3>KlikFilm</h3>
+      <p>Film Korea, Mandarin, dan Thailand bersubtitle Indonesia dengan sistem langganan murah atau sewa per judul.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://klikfilm.com" target="_blank" rel="noopener" aria-label="Kunjungi KlikFilm, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://klikfilm.com" aria-label="Salin link KlikFilm">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="j c sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">J-Drama · Dracin</span>
+      </div>
+      <h3>Bstation</h3>
+      <p>Fokus anime Jepang dan drama pendek Asia bersubtitle Indonesia. Sebagian gratis, Premium membuka episode terbaru.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.bilibili.tv/id/anime" target="_blank" rel="noopener" aria-label="Kunjungi Bstation, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.bilibili.tv/id/anime" aria-label="Salin link Bstation">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="database info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>MyDramaList</h3>
+      <p>Database drama Asia terlengkap: cek sinopsis, pemain, rating, dan tayang resmi di platform mana. Bukan tempat menonton.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://mydramalist.com/" target="_blank" rel="noopener" aria-label="Kunjungi MyDramaList, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://mydramalist.com/" aria-label="Salin link MyDramaList">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="database info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>AsianWiki</h3>
+      <p>Ensiklopedia drakor: jadwal tayang, sinopsis, dan daftar pemain yang rapi. Bukan tempat menonton.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://asianwiki.com" target="_blank" rel="noopener" aria-label="Kunjungi AsianWiki, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://asianwiki.com" aria-label="Salin link AsianWiki">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>Soompi</h3>
+      <p>Berita K-drama dan K-pop berbahasa Inggris: kabar casting, rating, dan pengumuman drama baru. Gratis dibaca.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.soompi.com" target="_blank" rel="noopener" aria-label="Kunjungi Soompi, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.soompi.com" aria-label="Salin link Soompi">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="database berita info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Database Drama · Berita Drama · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>HanCinema</h3>
+      <p>Database film dan drama Korea berbahasa Inggris untuk penonton luar Korea, lengkap dengan berita hariannya.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.hancinema.net" target="_blank" rel="noopener" aria-label="Kunjungi HanCinema, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.hancinema.net" aria-label="Salin link HanCinema">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>ShortMax</h3>
+      <p>Katalog drama pendek sangat besar dalam banyak bahasa; subtitle Indonesia per judul perlu dicek di aplikasi.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=live.shorttv.apps" target="_blank" rel="noopener" aria-label="Kunjungi ShortMax, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=live.shorttv.apps" aria-label="Salin link ShortMax">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>GoodShort</h3>
+      <p>Drama pendek adaptasi web novel dari grup GoodNovel, model episode gratis lalu VIP/koin.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details/GoodShort_Movies_Dramas?id=com.newreading.goodreels&amp;hl=en_AU" target="_blank" rel="noopener" aria-label="Kunjungi GoodShort, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details/GoodShort_Movies_Dramas?id=com.newreading.goodreels&amp;hl=en_AU" aria-label="Salin link GoodShort">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short c k j thai" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama · Dracin · K-Drama · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>FlexTV</h3>
+      <p>Listing mengklaim seri AS, China, Korea, Jepang, Thai, dan Indonesia dengan subtitle multibahasa; cek subtitle Indonesia per judul.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.aytech.flextv&amp;hl=en_SG" target="_blank" rel="noopener" aria-label="Kunjungi FlexTV, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.aytech.flextv&amp;hl=en_SG" aria-label="Salin link FlexTV">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>DramaWave</h3>
+      <p>Drama pendek berbayar model koin/VIP dari grup Kunlun/Skywork; sebagian katalognya konten AI.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span><span class="note">Sebagian katalog konten AI</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.dramawave.app" target="_blank" rel="noopener" aria-label="Kunjungi DramaWave, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.dramawave.app" aria-label="Salin link DramaWave">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>NetShort</h3>
+      <p>Drama pendek populer global; episode terkunci bisa dibuka dengan iklan, koin, atau VIP.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://apps.apple.com/fr/app/netshort-popular-dramas-tv/id6504849169?l=en-GB" target="_blank" rel="noopener" aria-label="Kunjungi NetShort, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://apps.apple.com/fr/app/netshort-popular-dramas-tv/id6504849169?l=en-GB" aria-label="Salin link NetShort">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>PineDrama</h3>
+      <p>Aplikasi drama pendek resmi TikTok; banyak episode gratis dengan iklan, tanpa wajib langganan untuk mulai.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.ss.android.ttmd.video&amp;hl=en" target="_blank" rel="noopener" aria-label="Kunjungi PineDrama, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.ss.android.ttmd.video&amp;hl=en" aria-label="Salin link PineDrama">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>FreeReels</h3>
+      <p>Versi gratis-beriklan dari grup yang sama dengan DramaWave; cocok untuk yang tidak mau langganan.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details/FreeReels_Dramas_Reels?id=com.freereels.app&amp;hl=en_US" target="_blank" rel="noopener" aria-label="Kunjungi FreeReels, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details/FreeReels_Dramas_Reels?id=com.freereels.app&amp;hl=en_US" aria-label="Salin link FreeReels">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>MoboReels</h3>
+      <p>Mini-series vertikal yang listingnya mengklaim berlisensi/resmi, model langganan.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.changdu.mobovideo" target="_blank" rel="noopener" aria-label="Kunjungi MoboReels, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.changdu.mobovideo" aria-label="Salin link MoboReels">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>My Drama</h3>
+      <p>Drama pendek romansa/mafia gaya Barat dari Holy Water; hati-hati harga langganan mingguan.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.dashdramas&amp;listing=mafia_gamble&amp;hl=en_US" target="_blank" rel="noopener" aria-label="Kunjungi My Drama, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.dashdramas&amp;listing=mafia_gamble&amp;hl=en_US" aria-label="Salin link My Drama">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>DreameShort</h3>
+      <p>Episode 1–5 menit adaptasi novel Dreame/Stary, model membership.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.stary.dreamshort&amp;hl=en" target="_blank" rel="noopener" aria-label="Kunjungi DreameShort, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.stary.dreamshort&amp;hl=en" aria-label="Salin link DreameShort">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>CandyJar (Inkitt)</h3>
+      <p>Drama vertikal romansa Barat dari Inkitt (dulu GalateaTV); bukan katalog Asia.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.inkitt.app.galateatv.android&amp;hl=en_US" target="_blank" rel="noopener" aria-label="Kunjungi CandyJar (Inkitt), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.inkitt.app.galateatv.android&amp;hl=en_US" aria-label="Salin link CandyJar (Inkitt)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>FlickReels</h3>
+      <p>Drama pendek vertikal; catatan: akhir 2026 positioning listing bergeser ke &quot;AI Story &amp; Drama&quot;.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span><span class="note">Sebagian katalog konten AI</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.zyhwplatform.shortplay&amp;hl=en&amp;gl=us" target="_blank" rel="noopener" aria-label="Kunjungi FlickReels, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.zyhwplatform.shortplay&amp;hl=en&amp;gl=us" aria-label="Salin link FlickReels">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>Kalos TV</h3>
+      <p>Drama pendek vertikal model freemium dari developer Hong Kong.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.kwshortvideo.kalostv" target="_blank" rel="noopener" aria-label="Kunjungi Kalos TV, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.kwshortvideo.kalostv" aria-label="Salin link Kalos TV">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>Kuku TV</h3>
+      <p>Microdrama India episode 2–3 menit; ketersediaan dan subtitle Indonesia tidak diketahui.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.vlv.aravali.reels" target="_blank" rel="noopener" aria-label="Kunjungi Kuku TV, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.vlv.aravali.reels" aria-label="Salin link Kuku TV">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>iDrama</h3>
+      <p>Drama pendek vertikal model langganan dari developer Hong Kong.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.gooddrama.idrama&amp;hl=en_ZA" target="_blank" rel="noopener" aria-label="Kunjungi iDrama, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.gooddrama.idrama&amp;hl=en_ZA" aria-label="Salin link iDrama">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>V+SHORT</h3>
+      <p>Aplikasi drama pendek Indonesia dari grup MNC/Vision+; episode bisa dibuka gratis dengan menonton iklan.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.vplushort" target="_blank" rel="noopener" aria-label="Kunjungi V+SHORT, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.vplushort" aria-label="Salin link V+SHORT">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>FlareFlow</h3>
+      <p>Drama 1 menit original berbahasa Inggris dari grup COL (grup yang juga terkait ReelShort/Sereal+).</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span><span class="note">Sebagian katalog konten AI</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.flareflow.tv/" target="_blank" rel="noopener" aria-label="Kunjungi FlareFlow, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.flareflow.tv/" aria-label="Salin link FlareFlow">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>MeloShort</h3>
+      <p>Episode 1–2 menit yang listingnya menyebut semua episode gratis dibayar iklan; jangan tertukar dengan Melolo.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.drama.happy.look&amp;hl=en&amp;gl=us" target="_blank" rel="noopener" aria-label="Kunjungi MeloShort, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.drama.happy.look&amp;hl=en&amp;gl=us" aria-label="Salin link MeloShort">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>TopShort (SKYWORK)</h3>
+      <p>Drama pendek dari grup Skywork/Kunlun; pastikan developernya SKYWORK karena ada aplikasi lain bernama sama.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.topshort.app" target="_blank" rel="noopener" aria-label="Kunjungi TopShort (SKYWORK), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.topshort.app" aria-label="Salin link TopShort (SKYWORK)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>MiniShorts</h3>
+      <p>Drama pendek model koin/tiket dan menunggu; langganan mingguan tersedia.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.noventure.minishorts&amp;gl=US" target="_blank" rel="noopener" aria-label="Kunjungi MiniShorts, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.noventure.minishorts&amp;gl=US" aria-label="Salin link MiniShorts">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short k" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama · K-Drama</span>
+      </div>
+      <h3>Vigloo</h3>
+      <p>K-drama pendek dan adaptasi webtoon Korea; episode pertama tiap seri disebut gratis.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.vigloo&amp;hl=en" target="_blank" rel="noopener" aria-label="Kunjungi Vigloo, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.vigloo&amp;hl=en" aria-label="Salin link Vigloo">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short k" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama · K-Drama</span>
+      </div>
+      <h3>Lezhin Snack</h3>
+      <p>Drama pendek adaptasi webtoon Lezhin/Bomtoon; bahasa yang tercantum tidak termasuk Indonesia.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.lezhin.snack" target="_blank" rel="noopener" aria-label="Kunjungi Lezhin Snack, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.lezhin.snack" aria-label="Salin link Lezhin Snack">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short c sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Short Drama · Dracin</span>
+      </div>
+      <h3>ShortsWave</h3>
+      <p>Drama China dan original 1–2 menit; analisis pihak ketiga menyebut 14 bahasa termasuk Indonesia, cek per judul.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.shorts.wave.drama&amp;hl=en_NZ" target="_blank" rel="noopener" aria-label="Kunjungi ShortsWave, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.shorts.wave.drama&amp;hl=en_NZ" aria-label="Salin link ShortsWave">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>MiniDrama</h3>
+      <p>Episode sekitar 1 menit yang listingnya mengklaim 100% gratis dengan subtitle bawaan; subtitle Indonesia spesifik belum terbukti.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.changduhk.minidrama&amp;hl=en_IE" target="_blank" rel="noopener" aria-label="Kunjungi MiniDrama, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.changduhk.minidrama&amp;hl=en_IE" aria-label="Salin link MiniDrama">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Short Drama</span>
+      </div>
+      <h3>FreeDrama</h3>
+      <p>Versi gratis-beriklan dari Kuku Technologies (India), beda dari Kuku TV yang berbayar.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.drama.free&amp;hl=en-us&amp;gl=us" target="_blank" rel="noopener" aria-label="Kunjungi FreeDrama, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.drama.free&amp;hl=en-us&amp;gl=us" aria-label="Salin link FreeDrama">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short j k" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama · J-Drama · K-Drama</span>
+      </div>
+      <h3>BUMP / BUMPiNT</h3>
+      <p>Short drama Jepang, juga konten Korea/China dan anime pendek.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.emole.bump&amp;hl=en_IE&amp;gl=JP" target="_blank" rel="noopener" aria-label="Kunjungi BUMP / BUMPiNT, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.emole.bump&amp;hl=en_IE&amp;gl=JP" aria-label="Salin link BUMP / BUMPiNT">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="short thai" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Short Drama · Drama Thailand</span>
+      </div>
+      <h3>SiamSun</h3>
+      <p>Drama vertikal Thailand adaptasi novel Thai, sebagian diproduksi dengan AI; 10 episode pertama tiap seri gratis.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Model koin/iklan · cek auto-renew langganan mingguan</span><span class="note">Sebagian katalog konten AI</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://siamsun.ai/en/" target="_blank" rel="noopener" aria-label="Kunjungi SiamSun, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://siamsun.ai/en/" aria-label="Salin link SiamSun">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k c sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Dracin</span>
+      </div>
+      <h3>Vision+</h3>
+      <p>TV langsung, serial original, film, olahraga, dan drama Korea/Asia dengan subtitle Indonesia.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.visionplus.id" target="_blank" rel="noopener" aria-label="Kunjungi Vision+, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.visionplus.id" aria-label="Salin link Vision+">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>RCTI+</h3>
+      <p>Siaran RCTI/MNCTV/GTV/iNews dan arsip serial, termasuk drakor subtitle Indonesia, gratis dengan iklan.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.rctiplus.com" target="_blank" rel="noopener" aria-label="Kunjungi RCTI+, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.rctiplus.com" aria-label="Salin link RCTI+">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Drama Thailand</span>
+      </div>
+      <h3>Genflix</h3>
+      <p>Film/serial Indonesia, Hollywood, drama Asia (Korea/Thailand) dan anime, paket harian–bulanan.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://genflix.co.id" target="_blank" rel="noopener" aria-label="Kunjungi Genflix, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://genflix.co.id" aria-label="Salin link Genflix">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>MAXStream TV</h3>
+      <p>Gabungan MAXstream + IndiHome TV: film/serial Indonesia, drama Korea, TV langsung; login nomor Telkomsel.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.telkomsel.com/en/maxstream" target="_blank" rel="noopener" aria-label="Kunjungi MAXStream TV, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.telkomsel.com/en/maxstream" aria-label="Salin link MAXStream TV">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>CubMu</h3>
+      <p>OTT Transvision: TV langsung, film, serial termasuk serial Korea, catch-up 7 hari.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.cubmu.com" target="_blank" rel="noopener" aria-label="Kunjungi CubMu, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.cubmu.com" aria-label="Salin link CubMu">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k c j thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>Rakuten Viki</h3>
+      <p>Spesialis drama Asia dengan subtitle komunitas termasuk Bahasa Indonesia; sebagian gratis beriklan, sebagian perlu Viki Pass.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.viki.com" target="_blank" rel="noopener" aria-label="Kunjungi Rakuten Viki, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.viki.com" aria-label="Salin link Rakuten Viki">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Dracin</span>
+      </div>
+      <h3>MangoTV (International)</h3>
+      <p>Drama dan variety show Cina dari Hunan TV versi internasional; antarmuka dan subtitle Bahasa Indonesia tersedia di sejumlah judul, cek per judul.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indo (sebagian judul)</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://w.mgtv.com" target="_blank" rel="noopener" aria-label="Kunjungi MangoTV (International), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://w.mgtv.com" aria-label="Salin link MangoTV (International)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c k j" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Dracin · K-Drama · J-Drama</span>
+      </div>
+      <h3>YOUKU (International)</h3>
+      <p>Drama Cina eksklusif plus drama Korea/Jepang; subtitle Indonesia diumumkan untuk sejumlah judul, belum tentu semua judul.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indo (sebagian judul)</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://youku.tv" target="_blank" rel="noopener" aria-label="Kunjungi YOUKU (International), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://youku.tv" aria-label="Salin link YOUKU (International)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai k j" data-access="freemium" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand · K-Drama · J-Drama</span>
+      </div>
+      <h3>GagaOOLala</h3>
+      <p>Platform resmi khusus film/serial BL &amp; GL Asia (banyak dari Thailand); konten dewasa/16+, cek rating sebelum menonton.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Subtitle Indo (sebagian judul)</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.gagaoolala.com" target="_blank" rel="noopener" aria-label="Kunjungi GagaOOLala, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.gagaoolala.com" aria-label="Salin link GagaOOLala">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k thai j" data-access="berbayar">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Drama Thailand · J-Drama</span>
+      </div>
+      <h3>Heavenly</h3>
+      <p>Platform Korea khusus drama BL/GL dari Korea, Thailand, Jepang, Taiwan; sebagian judul sewa per episode dan bisa tidak tersedia di wilayah tertentu.</p>
+      <div class="badges"><span>Berbayar</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://heavenly.tv" target="_blank" rel="noopener" aria-label="Kunjungi Heavenly, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://heavenly.tv" aria-label="Salin link Heavenly">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k" data-access="berbayar">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>KOCOWA+</h3>
+      <p>Drama/variety KBS, MBC, SBS untuk Amerika, Eropa, dan Oseania; subtitle Inggris/Spanyol/Portugis/Cina/Vietnam, bukan Indonesia.</p>
+      <div class="badges"><span>Berbayar</span><span class="note">Belum tersedia di Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.kocowa.com" target="_blank" rel="noopener" aria-label="Kunjungi KOCOWA+, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.kocowa.com" aria-label="Salin link KOCOWA+">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>OnDemandKorea</h3>
+      <p>Drama, film, variety, dan berita Korea legal khusus Amerika Utara dan Selatan.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span class="note">Belum tersedia di Indonesia</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.ondemandkorea.ctv.androidtv&amp;hl=en" target="_blank" rel="noopener" aria-label="Kunjungi OnDemandKorea, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.ondemandkorea.ctv.androidtv&amp;hl=en" aria-label="Salin link OnDemandKorea">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand</span>
+      </div>
+      <h3>CH3 Plus (3Plus)</h3>
+      <p>Platform resmi Channel 3 Thailand: 500+ drama Thailand, live dan on-demand, gratis beriklan atau Premium.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span class="note">Wilayah terbatas: Thailand</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://ch3plus.com" target="_blank" rel="noopener" aria-label="Kunjungi CH3 Plus (3Plus), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://ch3plus.com" aria-label="Salin link CH3 Plus (3Plus)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand</span>
+      </div>
+      <h3>oneD</h3>
+      <p>Drama/serial Thailand dari one31, GMM25, GMMTV dan lain-lain; subtitle Indonesia belum tersedia.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span class="note">Katalog terbatas wilayah Thailand</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://apps.apple.com/id/app/oned/id922370524" target="_blank" rel="noopener" aria-label="Kunjungi oneD, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://apps.apple.com/id/app/oned/id922370524" aria-label="Salin link oneD">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k c thai" data-access="berbayar">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Dracin · Drama Thailand</span>
+      </div>
+      <h3>MONOMAX</h3>
+      <p>Serial Cina, Korea, Thailand, India, Barat dengan dubbing/subtitle Thai.</p>
+      <div class="badges"><span>Berbayar</span><span class="note">Hanya Thailand, Laos, Kamboja</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.monomax.me" target="_blank" rel="noopener" aria-label="Kunjungi MONOMAX, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.monomax.me" aria-label="Salin link MONOMAX">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k c j thai" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>dimsum entertainment</h3>
+      <p>Drama Asia simulcast dari Cina, Korea, Jepang, Thailand dengan subtitle multi-bahasa (termasuk Melayu).</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span class="note">Hanya Malaysia, Brunei, Singapura</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.dimsum.my" target="_blank" rel="noopener" aria-label="Kunjungi dimsum entertainment, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.dimsum.my" aria-label="Salin link dimsum entertainment">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c k" data-access="freemium">
+      <div class="card-top">
+        <span class="card-cat">Dracin · K-Drama</span>
+      </div>
+      <h3>tonton</h3>
+      <p>Platform Media Prima Malaysia: drama Melayu/Cina, film, dan di paket TontonUp ada drama Korea hari yang sama.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span class="note">Platform Malaysia; Indonesia belum terverifikasi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.tonton.com.my" target="_blank" rel="noopener" aria-label="Kunjungi tonton, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.tonton.com.my" aria-label="Salin link tonton">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k info" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>KBS WORLD TV</h3>
+      <p>Channel internasional KBS berisi episode/cuplikan drama Korea dan acara Korea dengan subtitle multibahasa di banyak video.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@kbsworldtv" target="_blank" rel="noopener" aria-label="Kunjungi KBS WORLD TV, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@kbsworldtv" aria-label="Salin link KBS WORLD TV">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>KBS WORLD Indonesian</h3>
+      <p>Versi bahasa Indonesia KBS World untuk penonton Indonesia, isinya antara lain K-drama dan hiburan Korea berlabel SUB INDO di banyak video.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Subtitle Indonesia</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/channel/UC72Yq2bhmBDkpvm6F0pSH4Q" target="_blank" rel="noopener" aria-label="Kunjungi KBS WORLD Indonesian, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/channel/UC72Yq2bhmBDkpvm6F0pSH4Q" aria-label="Salin link KBS WORLD Indonesian">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>MBCdrama</h3>
+      <p>Channel drama resmi MBC Korea berisi cuplikan dan sebagian episode drama MBC.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span><span class="note">Cuplikan &amp; info resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@mbc_drama" target="_blank" rel="noopener" aria-label="Kunjungi MBCdrama, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@mbc_drama" aria-label="Salin link MBCdrama">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>JTBC Drama</h3>
+      <p>Channel drama resmi JTBC berisi cuplikan adegan, teaser, dan behind-the-scenes drama JTBC.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span><span class="note">Cuplikan &amp; info resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@jtbcdrama" target="_blank" rel="noopener" aria-label="Kunjungi JTBC Drama, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@jtbcdrama" aria-label="Salin link JTBC Drama">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>tvN DRAMA</h3>
+      <p>Channel drama resmi tvN (CJ ENM) berisi cuplikan, teaser, dan highlight drama tvN.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span><span class="note">Cuplikan &amp; info resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@tvndrama_official" target="_blank" rel="noopener" aria-label="Kunjungi tvN DRAMA, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@tvndrama_official" aria-label="Salin link tvN DRAMA">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k info" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>ENA DRAMA</h3>
+      <p>Channel drama resmi ENA Korea berisi teaser, cuplikan, dan info lineup drama ENA.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span><span class="note">Cuplikan &amp; info resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@enadrama" target="_blank" rel="noopener" aria-label="Kunjungi ENA DRAMA, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@enadrama" aria-label="Salin link ENA DRAMA">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k berita info" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">K-Drama · Berita Drama · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>CJ ENM Global (Korean Entertainment TV)</h3>
+      <p>Channel global resmi CJ ENM berbahasa Inggris untuk trailer, cuplikan, dan konten promosi drama Korea CJ ENM/tvN.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span><span class="note">Cuplikan &amp; info resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/channel/UCweZrj7e40j2kxYpLw07IwA" target="_blank" rel="noopener" aria-label="Kunjungi CJ ENM Global (Korean Entertainment TV), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/channel/UCweZrj7e40j2kxYpLw07IwA" aria-label="Salin link CJ ENM Global (Korean Entertainment TV)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="k" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">K-Drama</span>
+      </div>
+      <h3>SBS Drama (@sbsdrama.official)</h3>
+      <p>Channel khusus drama resmi SBS berisi cuplikan dan promosi drama SBS, terpisah dari channel utama SBS.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span><span class="note">Cuplikan &amp; info resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@sbsdrama.official" target="_blank" rel="noopener" aria-label="Kunjungi SBS Drama (@sbsdrama.official), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@sbsdrama.official" aria-label="Salin link SBS Drama (@sbsdrama.official)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Dracin</span>
+      </div>
+      <h3>Tencent Video</h3>
+      <p>Channel resmi Tencent Video berisi episode, cuplikan, dan trailer drama China Tencent.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@tencentvideo" target="_blank" rel="noopener" aria-label="Kunjungi Tencent Video, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@tencentvideo" aria-label="Salin link Tencent Video">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Dracin</span>
+      </div>
+      <h3>YOUKU Indonesia</h3>
+      <p>Channel resmi YOUKU untuk penonton Indonesia berisi drama China dengan subtitle Indonesia di banyak video.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Subtitle Indonesia</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@youkuindonesia" target="_blank" rel="noopener" aria-label="Kunjungi YOUKU Indonesia, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@youkuindonesia" aria-label="Salin link YOUKU Indonesia">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Dracin</span>
+      </div>
+      <h3>MangoTV Drama (芒果TV青春剧场)</h3>
+      <p>Channel drama resmi MangoTV berisi episode drama China romansa modern dan kostum dengan subtitle multibahasa di banyak video.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@mangotvdramaofficial" target="_blank" rel="noopener" aria-label="Kunjungi MangoTV Drama (芒果TV青春剧场), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@mangotvdramaofficial" aria-label="Salin link MangoTV Drama (芒果TV青春剧场)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Dracin</span>
+      </div>
+      <h3>MangoTV Indonesia</h3>
+      <p>Channel resmi MangoTV untuk penonton Indonesia berisi drama dan acara China untuk pasar Indonesia.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Subtitle Indonesia</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@mangotvindonesia" target="_blank" rel="noopener" aria-label="Kunjungi MangoTV Indonesia, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@mangotvindonesia" aria-label="Salin link MangoTV Indonesia">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Dracin</span>
+      </div>
+      <h3>China Huace TV Official Channel (华策影视官方频道)</h3>
+      <p>Channel resmi Huace, rumah produksi besar China, berisi musim penuh banyak drama China kostum dan modern.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@huace" target="_blank" rel="noopener" aria-label="Kunjungi China Huace TV Official Channel (华策影视官方频道), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@huace" aria-label="Salin link China Huace TV Official Channel (华策影视官方频道)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">Dracin</span>
+      </div>
+      <h3>Huace TV Indonesia</h3>
+      <p>Channel bahasa Indonesia resmi Huace untuk menonton drama China produksi Huace dengan subtitle Indonesia.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Subtitle Indonesia</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@huacetvindonesia" target="_blank" rel="noopener" aria-label="Kunjungi Huace TV Indonesia, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@huacetvindonesia" aria-label="Salin link Huace TV Indonesia">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="c" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Dracin</span>
+      </div>
+      <h3>Croton MEGA HIT</h3>
+      <p>Channel resmi Croton (bagian Huace) berisi episode penuh drama China hit dengan subtitle Inggris.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@CrotonMEGAHIT" target="_blank" rel="noopener" aria-label="Kunjungi Croton MEGA HIT, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@CrotonMEGAHIT" aria-label="Salin link Croton MEGA HIT">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="j" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">J-Drama</span>
+      </div>
+      <h3>Fuji TV Drama (@fujitv_drama)</h3>
+      <p>Channel khusus drama resmi Fuji TV berisi trailer, cuplikan, behind-the-scenes, dan komentar pemain.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span><span class="note">Cuplikan &amp; info resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@fujitv_drama" target="_blank" rel="noopener" aria-label="Kunjungi Fuji TV Drama (@fujitv_drama), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@fujitv_drama" aria-label="Salin link Fuji TV Drama (@fujitv_drama)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="j sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-top">
+        <span class="card-cat">J-Drama</span>
+      </div>
+      <h3>TV TOKYO WW</h3>
+      <p>Channel resmi TV Tokyo untuk penonton Indonesia/Malaysia berisi anime dan drama Jepang dengan subtitle Indonesia.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Subtitle Indonesia</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@tvtokyoww8950" target="_blank" rel="noopener" aria-label="Kunjungi TV TOKYO WW, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@tvtokyoww8950" aria-label="Salin link TV TOKYO WW">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand</span>
+      </div>
+      <h3>GMMTV OFFICIAL</h3>
+      <p>Channel resmi GMMTV Thailand berisi episode penuh banyak serial remaja/romansa Thailand plus behind-the-scenes.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@gmmtv" target="_blank" rel="noopener" aria-label="Kunjungi GMMTV OFFICIAL, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@gmmtv" aria-label="Salin link GMMTV OFFICIAL">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand</span>
+      </div>
+      <h3>Ch3Thailand (Channel 3 Thailand)</h3>
+      <p>Channel resmi Channel 3 Thailand berisi lakorn (drama Thailand) hit, cuplikan, dan berita hiburan.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@ch3thailand" target="_blank" rel="noopener" aria-label="Kunjungi Ch3Thailand (Channel 3 Thailand), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@ch3thailand" aria-label="Salin link Ch3Thailand (Channel 3 Thailand)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand</span>
+      </div>
+      <h3>ช่อง one31 (one31)</h3>
+      <p>Channel resmi stasiun one31 Thailand berisi cuplikan drama populer, lagu tema, dan acara variety one31.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span><span class="note">Cuplikan &amp; info resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@one31official" target="_blank" rel="noopener" aria-label="Kunjungi ช่อง one31 (one31), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@one31official" aria-label="Salin link ช่อง one31 (one31)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand</span>
+      </div>
+      <h3>Ch7HD</h3>
+      <p>Channel resmi Channel 7 HD Thailand berisi highlight drama, segmen hiburan, dan berita.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span><span class="note">Cuplikan &amp; info resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@ch7hd" target="_blank" rel="noopener" aria-label="Kunjungi Ch7HD, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@ch7hd" aria-label="Salin link Ch7HD">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand</span>
+      </div>
+      <h3>WorkpointOfficial</h3>
+      <p>Channel resmi Workpoint Entertainment Thailand berisi variety, sitkom, dan highlight drama Thailand.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span><span class="note">Cuplikan &amp; info resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@workpointofficial" target="_blank" rel="noopener" aria-label="Kunjungi WorkpointOfficial, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@workpointofficial" aria-label="Salin link WorkpointOfficial">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand</span>
+      </div>
+      <h3>CHANGE2561</h3>
+      <p>Studio Thailand CHANGE2561 yang dikenal lewat drama hubungan seperti Club Friday dan serial modern lainnya.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@change2561" target="_blank" rel="noopener" aria-label="Kunjungi CHANGE2561, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@change2561" aria-label="Salin link CHANGE2561">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="thai" data-access="gratis">
+      <div class="card-top">
+        <span class="card-cat">Drama Thailand</span>
+      </div>
+      <h3>Studio Wabi Sabi</h3>
+      <p>Studio Thailand pembuat serial romansa muda populer yang mengunggah episode dan trailer resminya di YouTube.</p>
+      <div class="badges"><span class="free">Gratis</span><span>YouTube resmi</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.youtube.com/@studiowabisabi" target="_blank" rel="noopener" aria-label="Kunjungi Studio Wabi Sabi, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.youtube.com/@studiowabisabi" aria-label="Salin link Studio Wabi Sabi">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="database k c j thai info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Database Drama · K-Drama · Dracin · J-Drama · Drama Thailand · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>The Movie Database (TMDB)</h3>
+      <p>Database film &amp; serial komunitas berbahasa Inggris (ada terjemahan antarmuka) untuk cek judul, pemain, musim/episode, dan tanggal tayang drama Asia.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Database</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.themoviedb.org/" target="_blank" rel="noopener" aria-label="Kunjungi The Movie Database (TMDB), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.themoviedb.org/" aria-label="Salin link The Movie Database (TMDB)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="database k c j thai" data-access="freemium" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Database Drama · K-Drama · Dracin · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>IMDb</h3>
+      <p>Database film &amp; serial terbesar milik Amazon berbahasa Inggris untuk cek rating, pemain, dan sinopsis, walau drama Asia kadang kurang lengkap dibanding MyDramaList.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Info, bukan streaming</span><span>Database</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.imdb.com/" target="_blank" rel="noopener" aria-label="Kunjungi IMDb, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.imdb.com/" aria-label="Salin link IMDb">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="info database k c j thai" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Info &amp; Jadwal Tayang · Database Drama · K-Drama · Dracin · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>JustWatch Indonesia</h3>
+      <p>Mesin pencari legal berbahasa Inggris untuk cek drama/film tayang resmi di platform streaming mana saja khusus wilayah Indonesia.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Info</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.justwatch.com/id" target="_blank" rel="noopener" aria-label="Kunjungi JustWatch Indonesia, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.justwatch.com/id" aria-label="Salin link JustWatch Indonesia">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="database info k c j thai" data-access="freemium" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang · K-Drama · Dracin · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>Trakt</h3>
+      <p>Layanan berbahasa Inggris untuk mencatat episode yang sudah ditonton, watchlist, dan kalender tayang serial termasuk drama Asia.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Info, bukan streaming</span><span>Database</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://trakt.tv/" target="_blank" rel="noopener" aria-label="Kunjungi Trakt, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://trakt.tv/" aria-label="Salin link Trakt">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="database info k c j thai" data-access="freemium" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang · K-Drama · Dracin · J-Drama · Drama Thailand</span>
+      </div>
+      <h3>TVmaze</h3>
+      <p>Database serial TV berbahasa Inggris dengan panduan episode dan jadwal tayang per negara/streaming, berguna cek tanggal episode drama.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Info, bukan streaming</span><span>Database</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.tvmaze.com/" target="_blank" rel="noopener" aria-label="Kunjungi TVmaze, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.tvmaze.com/" aria-label="Salin link TVmaze">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="database k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Database Drama · K-Drama</span>
+      </div>
+      <h3>Korean Movie Database (KMDb)</h3>
+      <p>Database resmi Korean Film Archive berbahasa Korea untuk data film/serial Korea, aktor, dan kru yang paling otoritatif dari sumber Korea.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Database</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.kmdb.or.kr/" target="_blank" rel="noopener" aria-label="Kunjungi Korean Movie Database (KMDb), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.kmdb.or.kr/" aria-label="Salin link Korean Movie Database (KMDb)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="database c k j" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Database Drama · Dracin · K-Drama · J-Drama</span>
+      </div>
+      <h3>Douban Movie</h3>
+      <p>Database &amp; rating film/serial berbahasa Mandarin tempat penonton China menilai dracin, cocok cek skor Douban yang sering jadi patokan kualitas drama China.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Database</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://movie.douban.com/" target="_blank" rel="noopener" aria-label="Kunjungi Douban Movie, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://movie.douban.com/" aria-label="Salin link Douban Movie">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="database j berita info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Database Drama · J-Drama · Berita Drama · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>Eiga.com (映画.com)</h3>
+      <p>Situs info film Jepang berbahasa Jepang dengan database film/drama, aktor, berita, review, dan jadwal rilis, sumber lokal kuat untuk J-drama/film Jepang.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Database</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://eiga.com/" target="_blank" rel="noopener" aria-label="Kunjungi Eiga.com (映画.com), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://eiga.com/" aria-label="Salin link Eiga.com (映画.com)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita k info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · K-Drama · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>Kpopmap</h3>
+      <p>Media berbahasa Inggris dari Seoul untuk berita K-pop/K-drama, profil aktor/idol, dan info jadwal comeback/drama mendatang.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.kpopmap.com/" target="_blank" rel="noopener" aria-label="Kunjungi Kpopmap, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.kpopmap.com/" aria-label="Salin link Kpopmap">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · K-Drama</span>
+      </div>
+      <h3>Yonhap News Agency (English)</h3>
+      <p>Kantor berita resmi Korea Selatan edisi Inggris untuk kabar hiburan/Hallyu yang terverifikasi, cocok jadi sumber cek silang sebelum percaya rumor.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://en.yna.co.kr/" target="_blank" rel="noopener" aria-label="Kunjungi Yonhap News Agency (English), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://en.yna.co.kr/" aria-label="Salin link Yonhap News Agency (English)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · K-Drama</span>
+      </div>
+      <h3>The Korea Herald</h3>
+      <p>Harian Inggris terbesar Korea Selatan dengan liputan Life&amp;Culture/K-pop dan hiburan, sumber jurnalistik untuk kabar industri drama Korea.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.koreaherald.com/" target="_blank" rel="noopener" aria-label="Kunjungi The Korea Herald, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.koreaherald.com/" aria-label="Salin link The Korea Herald">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · Dracin</span>
+      </div>
+      <h3>Sina Entertainment (新浪娱乐)</h3>
+      <p>Portal hiburan China berbahasa Mandarin untuk berita selebriti, film, dan serial TV China langsung dari sumber lokal besar.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://ent.sina.com.cn/" target="_blank" rel="noopener" aria-label="Kunjungi Sina Entertainment (新浪娱乐), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://ent.sina.com.cn/" aria-label="Salin link Sina Entertainment (新浪娱乐)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · Dracin</span>
+      </div>
+      <h3>Tencent Entertainment (腾讯娱乐)</h3>
+      <p>Kanal hiburan Tencent berbahasa Mandarin yang terhubung ekosistem Tencent Video/WeTV untuk kabar dracin dan variety China.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://ent.qq.com/" target="_blank" rel="noopener" aria-label="Kunjungi Tencent Entertainment (腾讯娱乐), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://ent.qq.com/" aria-label="Salin link Tencent Entertainment (腾讯娱乐)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita c database" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · Dracin · Database Drama</span>
+      </div>
+      <h3>1905 Movie Network (1905电影网)</h3>
+      <p>Situs resmi kanal film CCTV-6 berbahasa Mandarin untuk berita film/serial China dan ensiklopedia film, sumber negara yang legal dan terpercaya.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.1905.com/" target="_blank" rel="noopener" aria-label="Kunjungi 1905 Movie Network (1905电影网), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.1905.com/" aria-label="Salin link 1905 Movie Network (1905电影网)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita j" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · J-Drama</span>
+      </div>
+      <h3>Natalie (ナタリー)</h3>
+      <p>Media pop-culture Jepang berbahasa Jepang yang sangat cepat memberitakan musik, film, dan panggung, termasuk pengumuman casting/jadwal drama Jepang.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://natalie.mu/" target="_blank" rel="noopener" aria-label="Kunjungi Natalie (ナタリー), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://natalie.mu/" aria-label="Salin link Natalie (ナタリー)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita j k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · J-Drama · K-Drama</span>
+      </div>
+      <h3>Modelpress (モデルプレス)</h3>
+      <p>Media hiburan Jepang berbahasa Jepang untuk berita drama, film, selebriti, dan juga hiburan Korea yang populer di pembaca perempuan Jepang.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://mdpr.jp/" target="_blank" rel="noopener" aria-label="Kunjungi Modelpress (モデルプレス), membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://mdpr.jp/" aria-label="Salin link Modelpress (モデルプレス)">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita thai" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · Drama Thailand</span>
+      </div>
+      <h3>Daradaily</h3>
+      <p>Media hiburan Thailand berbahasa Thailand yang fokus selebriti dan drama Thailand, paling spesifik untuk kabar aktor/drama Thai dari sumber lokal.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.daradaily.com/" target="_blank" rel="noopener" aria-label="Kunjungi Daradaily, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.daradaily.com/" aria-label="Salin link Daradaily">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita k c info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · K-Drama · Dracin · Info &amp; Jadwal Tayang</span>
+      </div>
+      <h3>KapanLagi.com</h3>
+      <p>Media hiburan Indonesia berbahasa Indonesia dengan kanal Korea yang rutin menulis sinopsis, daftar pemain, rekomendasi, dan jadwal tayang drakor untuk pembaca awam.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.kapanlagi.com/" target="_blank" rel="noopener" aria-label="Kunjungi KapanLagi.com, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.kapanlagi.com/" aria-label="Salin link KapanLagi.com">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita k c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · K-Drama · Dracin</span>
+      </div>
+      <h3>InsertLive</h3>
+      <p>Media hiburan Indonesia berbahasa Indonesia dari detiknetwork/Transmedia untuk berita selebriti, film, K-pop, dan drama Asia.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.insertlive.com/" target="_blank" rel="noopener" aria-label="Kunjungi InsertLive, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.insertlive.com/" aria-label="Salin link InsertLive">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita k c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · K-Drama · Dracin</span>
+      </div>
+      <h3>detikHOT</h3>
+      <p>Kanal hiburan Detik berbahasa Indonesia untuk berita selebriti, film, dan K-pop/drama yang sedang ramai, dari media besar Indonesia.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://hot.detik.com/" target="_blank" rel="noopener" aria-label="Kunjungi detikHOT, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://hot.detik.com/" aria-label="Salin link detikHOT">Salin</button>
+      </div>
+    </article>
+    <article class="card" data-cats="berita k c thai" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-top">
+        <span class="card-cat">Berita Drama · K-Drama · Dracin · Drama Thailand</span>
+      </div>
+      <h3>IDN Times</h3>
+      <p>Media Indonesia berbahasa Indonesia untuk milenial/Gen Z yang sering membuat rekomendasi dan kabar drakor, dracin, dan drama Thailand dengan bahasa ringan.</p>
+      <div class="badges"><span class="free">Gratis</span><span>Info, bukan streaming</span><span>Berita</span></div>
+      <div class="card-btns">
+        <a class="btn-visit" href="https://www.idntimes.com/" target="_blank" rel="noopener" aria-label="Kunjungi IDN Times, membuka tab baru">Kunjungi ↗</a>
+        <button type="button" class="btn-copy" data-copy="https://www.idntimes.com/" aria-label="Salin link IDN Times">Salin</button>
+      </div>
+    </article>
+    </div>
     <div class="empty" id="empty" hidden>
       <b>Tidak ketemu</b>
       Coba kata kunci lain, atau longgarkan filternya.
@@ -517,13 +1861,30 @@
     <div class="load-more-wrap">
       <button type="button" class="btn-more" id="load-more" hidden>Tampilkan lagi</button>
     </div>
-    <noscript><p>Aktifkan JavaScript untuk melihat direktori platform, atau kunjungi langsung halaman Facebook Info Kdrama dan Info Dracin.</p></noscript>
+    <noscript><p>Semua 109 kartu direktori di atas bisa dibaca tanpa JavaScript. Aktifkan JavaScript untuk memakai pencarian, filter kategori/akses, dan tombol Tampilkan lagi.</p></noscript>
   </section>
 
   <section id="baru" aria-label="Baru di Vault">
     <h2>Baru di Vault</h2>
     <p class="sec-lead">Yang baru masuk atau berubah belakangan ini, supaya kamu tidak ketinggalan.</p>
-    <div class="new-list" id="new-list"></div>
+    <div class="new-list" id="new-list">
+      <div class="new-item">
+        <span class="new-num" aria-hidden="true">01</span>
+        <div><h3>109 entri resmi, dari 17 jadi 109</h3><p>Direktori diperluas besar-besaran: 30 aplikasi short drama, streaming resmi tambahan, 24 channel YouTube resmi, dan database/berita/info — semuanya legal, tanpa satu pun link bajakan. <a href="#direktori">Lihat direktori →</a></p></div>
+      </div>
+      <div class="new-item">
+        <span class="new-num" aria-hidden="true">02</span>
+        <div><h3>Kategori baru: Short Drama</h3><p>Melolo, DramaBox, dan ReelShort kini di barisan depan. Episode awal umumnya gratis, lanjutannya dibuka dengan iklan, koin, atau VIP — cek auto-renew kalau ambil langganan mingguan. <a href="#direktori" data-cat="short">Lihat Short Drama →</a></p></div>
+      </div>
+      <div class="new-item">
+        <span class="new-num" aria-hidden="true">03</span>
+        <div><h3>YouTube resmi studio &amp; stasiun TV</h3><p>KBS WORLD Indonesian, YOUKU Indonesia, GMMTV, dan channel resmi lain masuk direktori. Yang isinya cuplikan/trailer kami labeli “cuplikan &amp; info resmi”, bukan episode penuh. <a href="#direktori">Lihat di direktori →</a></p></div>
+      </div>
+      <div class="new-item">
+        <span class="new-num" aria-hidden="true">04</span>
+        <div><h3>Label wilayah yang jujur</h3><p>Tujuh platform resmi yang belum atau terbatas di Indonesia (KOCOWA+, MONOMAX, dimsum, dan lainnya) tetap dicantumkan dengan label wilayah jelas di kartunya, supaya tidak ada yang kecele. <a href="#direktori">Lihat di direktori →</a></p></div>
+      </div>
+    </div>
   </section>
 
   <section id="faq" aria-label="Cara memilih platform legal">
@@ -593,283 +1954,61 @@
 
 <script>
 /* ============================================================
-   DATA KARTU — edit di sini.
-   affiliateUrl: isi dengan link afiliasi RESMI bila sudah ada.
-   Kosongkan ("") untuk memakai url resmi platform.
+   Direktori sudah ter-prerender sebagai HTML statis (109 kartu).
+   Script ini hanya menyembunyikan / menampilkan kartu yang
+   sudah ada untuk filter, pencarian, dan Tampilkan lagi.
+   Kategori/akses dibaca dari data-cats / data-access /
+   data-nosignup di tiap kartu; teks pencarian dari isi kartu
+   ditambah data-keywords bila ada.
    ============================================================ */
-/* 9 kategori resmi (multi-tag per kartu). "Semua" hanya tombol reset filter. */
-var CATEGORIES = [
-  { id: "semua",    label: "Semua" },
-  { id: "short",    label: "Short Drama" },
-  { id: "k",        label: "K-Drama" },
-  { id: "c",        label: "Dracin" },
-  { id: "j",        label: "J-Drama" },
-  { id: "thai",     label: "Drama Thailand" },
-  { id: "database", label: "Database Drama" },
-  { id: "berita",   label: "Berita Drama" },
-  { id: "info",     label: "Info & Jadwal Tayang" },
-  { id: "sub",      label: "Subtitle Indonesia" }
-];
-var CAT_LABEL = { short:"Short Drama", k:"K-Drama", c:"Dracin", j:"J-Drama", thai:"Drama Thailand",
-  database:"Database Drama", berita:"Berita Drama", info:"Info & Jadwal Tayang", sub:"Subtitle Indonesia" };
-
-/* access: "gratis" | "freemium" | "berbayar" ; subIndo: true | "sebagian" | false */
-var PLATFORMS = [
-  { name:"Melolo", cats:["short", "sub"], access:"freemium", subIndo:true, kind:"Aplikasi short drama", isNew:true, desc:"Drama pendek vertikal yang bisa ditonton gratis dengan iklan dan bonus, banyak judul bersulih suara/subtitle Indonesia.", url:"https://play.google.com/store/apps/details?id=com.worldance.drama&gl=GB&hl=en-GB", affiliateUrl:"" },
-  { name:"DramaBox", cats:["short", "sub"], access:"freemium", subIndo:true, kind:"Aplikasi short drama", isNew:true, desc:"Salah satu aplikasi drama pendek terbesar; episode pembuka gratis, lanjutannya dibuka pakai koin, iklan, atau VIP.", url:"https://play.google.com/store/apps/details?id=com.storymatrix.drama", affiliateUrl:"" },
-  { name:"ReelShort", cats:["short", "sub"], access:"freemium", subIndo:true, kind:"Aplikasi short drama", isNew:true, desc:"Drama pendek original dan adaptasi novel dengan banyak versi dubbing bahasa Indonesia; episode awal gratis.", url:"https://play.google.com/store/apps/details?id=com.newleaf.app.android.victor", affiliateUrl:"" },
-  { name:"Viu", mono:"Viu", color:"#c9a227", cats:["k","c","j","thai","sub"], access:"freemium", subIndo:true,
-    desc:"Paling gampang untuk mulai: drakor dan dracin terbaru dengan subtitle Indonesia, sebagian bisa ditonton gratis.",
-    url:"https://www.viu.com", affiliateUrl:"" },
-  { name:"iQIYI", mono:"iQ", color:"#0e7c4f", cats:["c","k","thai","sub"], access:"freemium", subIndo:true,
-    desc:"Gudangnya dracin kolosal dan modern, plus drakor dan anime. Banyak judul gratis, VIP membuka episode lebih dulu.",
-    url:"https://www.iq.com/", affiliateUrl:"" },
-  { name:"WeTV", mono:"We", color:"#d95d28", cats:["c","k","j","thai","sub"], access:"freemium", subIndo:true,
-    desc:"Rumah banyak dracin populer dan drama Thailand, dengan subtitle Indonesia resmi. Gratis dengan iklan, VIP bebas iklan.",
-    url:"https://wetv.vip/id", affiliateUrl:"" },
-  { name:"Netflix", mono:"N", color:"#b20710", cats:["k","c","j","thai","sub"], access:"berbayar", subIndo:true,
-    desc:"Drakor orisinal dan drama Asia pilihan dengan subtitle Indonesia rapi. Harus berlangganan, tidak ada versi gratis.",
-    url:"https://www.netflix.com/id/", affiliateUrl:"" },
-  { name:"Disney+", mono:"D+", color:"#1c2b6e", cats:["k","j","sub"], access:"berbayar", subIndo:true,
-    desc:"Drakor dan serial Jepang eksklusif Disney, dulu dikenal sebagai Disney+ Hotstar. Berlangganan, subtitle Indonesia tersedia.",
-    url:"https://disneyplus.com/id-id", affiliateUrl:"" },
-  { name:"Prime Video", mono:"prime", color:"#146eb4", cats:["k","j","sub"], access:"berbayar", subIndo:true,
-    desc:"Drakor dan drama Jepang pilihan Amazon, sering ada uji coba gratis untuk pengguna baru. Subtitle Indonesia tersedia.",
-    url:"https://www.primevideo.com", affiliateUrl:"" },
-  { name:"Vidio", mono:"Vidio", color:"#c2185b", cats:["k","c","j","thai","sub"], access:"freemium", subIndo:true,
-    desc:"Platform Indonesia dengan drakor, drama Mandarin, Thailand, dan Jepang bersubtitle Indonesia. Sebagian gratis.",
-    url:"https://www.vidio.com", affiliateUrl:"" },
-  { name:"TrueID", mono:"True", color:"#b02a30", cats:["thai","k"], access:"gratis", subIndo:"sebagian",
-    desc:"Dari Thailand dan gratis tanpa langganan: drama Thailand dan film Asia dengan iklan. Subtitle Indonesia di sebagian judul.",
-    url:"https://trueid.id/", affiliateUrl:"" },
-  { name:"HBO Max", mono:"max", color:"#2b2d8f", cats:["k","sub"], access:"berbayar", subIndo:true,
-    desc:"Drakor eksklusif pilihan HBO untuk Indonesia, di samping serial HBO dan Warner Bros. Berlangganan.",
-    url:"https://www.hbomax.com", affiliateUrl:"" },
-  { name:"Apple TV", mono:"", color:"#33383f", cats:["k","j"], access:"berbayar", subIndo:"sebagian",
-    desc:"Sedikit tapi eksklusif: drama Korea dan Jepang orisinal Apple. Subtitle Indonesia tergantung judul.",
-    url:"https://tv.apple.com/id?l=id", affiliateUrl:"" },
-  { name:"CATCHPLAY+", mono:"CP+", color:"#7a1f3d", cats:["k","j","thai","sub"], access:"freemium", subIndo:true,
-    desc:"Film dan serial Asia, termasuk horor Thailand dan Korea. Ada bagian gratis, sisanya langganan atau sewa per judul.",
-    url:"https://www.catchplay.com/id/home", affiliateUrl:"" },
-  { name:"KlikFilm", mono:"Klik", color:"#8a5a12", cats:["k","c","thai","sub"], access:"freemium", subIndo:true,
-    desc:"Film Korea, Mandarin, dan Thailand bersubtitle Indonesia dengan sistem langganan murah atau sewa per judul.",
-    url:"https://klikfilm.com", affiliateUrl:"" },
-  { name:"Bstation", mono:"B", color:"#0f7ea8", cats:["j","c","sub"], access:"freemium", subIndo:true,
-    desc:"Fokus anime Jepang dan drama pendek Asia bersubtitle Indonesia. Sebagian gratis, Premium membuka episode terbaru.",
-    url:"https://www.bilibili.tv/id/anime", affiliateUrl:"" },
-  { name:"MyDramaList", mono:"MDL", color:"#274156", cats:["database","info"], access:"gratis", noSignup:true, subIndo:false,
-    desc:"Database drama Asia terlengkap: cek sinopsis, pemain, rating, dan tayang resmi di platform mana. Bukan tempat menonton.",
-    url:"https://mydramalist.com/", affiliateUrl:"" },
-  { name:"AsianWiki", mono:"AW", color:"#4a5d23", cats:["database","info"], access:"gratis", noSignup:true, subIndo:false,
-    desc:"Ensiklopedia drakor: jadwal tayang, sinopsis, dan daftar pemain yang rapi. Bukan tempat menonton.",
-    url:"https://asianwiki.com", affiliateUrl:"" },
-  { name:"Soompi", mono:"S", color:"#8e2a6b", cats:["berita","info"], access:"gratis", noSignup:true, subIndo:false,
-    desc:"Berita K-drama dan K-pop berbahasa Inggris: kabar casting, rating, dan pengumuman drama baru. Gratis dibaca.",
-    url:"https://www.soompi.com", affiliateUrl:"" },
-  { name:"HanCinema", mono:"Han", color:"#5b4a8a", cats:["database","berita","info"], access:"gratis", noSignup:true, subIndo:false,
-    desc:"Database film dan drama Korea berbahasa Inggris untuk penonton luar Korea, lengkap dengan berita hariannya.",
-    url:"https://www.hancinema.net", affiliateUrl:"" },
-  { name:"ShortMax", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Katalog drama pendek sangat besar dalam banyak bahasa; subtitle Indonesia per judul perlu dicek di aplikasi.", url:"https://play.google.com/store/apps/details?id=live.shorttv.apps", affiliateUrl:"" },
-  { name:"GoodShort", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Drama pendek adaptasi web novel dari grup GoodNovel, model episode gratis lalu VIP/koin.", url:"https://play.google.com/store/apps/details/GoodShort_Movies_Dramas?id=com.newreading.goodreels&hl=en_AU", affiliateUrl:"" },
-  { name:"FlexTV", cats:["short", "c", "k", "j", "thai"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Listing mengklaim seri AS, China, Korea, Jepang, Thai, dan Indonesia dengan subtitle multibahasa; cek subtitle Indonesia per judul.", url:"https://play.google.com/store/apps/details?id=com.aytech.flextv&hl=en_SG", affiliateUrl:"" },
-  { name:"DramaWave", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", note:"Sebagian katalog konten AI", desc:"Drama pendek berbayar model koin/VIP dari grup Kunlun/Skywork; sebagian katalognya konten AI.", url:"https://play.google.com/store/apps/details?id=com.dramawave.app", affiliateUrl:"" },
-  { name:"NetShort", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Drama pendek populer global; episode terkunci bisa dibuka dengan iklan, koin, atau VIP.", url:"https://apps.apple.com/fr/app/netshort-popular-dramas-tv/id6504849169?l=en-GB", affiliateUrl:"" },
-  { name:"PineDrama", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Aplikasi drama pendek resmi TikTok; banyak episode gratis dengan iklan, tanpa wajib langganan untuk mulai.", url:"https://play.google.com/store/apps/details?id=com.ss.android.ttmd.video&hl=en", affiliateUrl:"" },
-  { name:"FreeReels", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Versi gratis-beriklan dari grup yang sama dengan DramaWave; cocok untuk yang tidak mau langganan.", url:"https://play.google.com/store/apps/details/FreeReels_Dramas_Reels?id=com.freereels.app&hl=en_US", affiliateUrl:"" },
-  { name:"MoboReels", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Mini-series vertikal yang listingnya mengklaim berlisensi/resmi, model langganan.", url:"https://play.google.com/store/apps/details?id=com.changdu.mobovideo", affiliateUrl:"" },
-  { name:"My Drama", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Drama pendek romansa/mafia gaya Barat dari Holy Water; hati-hati harga langganan mingguan.", url:"https://play.google.com/store/apps/details?id=com.dashdramas&listing=mafia_gamble&hl=en_US", affiliateUrl:"" },
-  { name:"DreameShort", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Episode 1–5 menit adaptasi novel Dreame/Stary, model membership.", url:"https://play.google.com/store/apps/details?id=com.stary.dreamshort&hl=en", affiliateUrl:"" },
-  { name:"CandyJar (Inkitt)", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Drama vertikal romansa Barat dari Inkitt (dulu GalateaTV); bukan katalog Asia.", url:"https://play.google.com/store/apps/details?id=com.inkitt.app.galateatv.android&hl=en_US", affiliateUrl:"" },
-  { name:"FlickReels", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", note:"Sebagian katalog konten AI", desc:"Drama pendek vertikal; catatan: akhir 2026 positioning listing bergeser ke \"AI Story & Drama\".", url:"https://play.google.com/store/apps/details?id=com.zyhwplatform.shortplay&hl=en&gl=us", affiliateUrl:"" },
-  { name:"Kalos TV", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Drama pendek vertikal model freemium dari developer Hong Kong.", url:"https://play.google.com/store/apps/details?id=com.kwshortvideo.kalostv", affiliateUrl:"" },
-  { name:"Kuku TV", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Microdrama India episode 2–3 menit; ketersediaan dan subtitle Indonesia tidak diketahui.", url:"https://play.google.com/store/apps/details?id=com.vlv.aravali.reels", affiliateUrl:"" },
-  { name:"iDrama", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Drama pendek vertikal model langganan dari developer Hong Kong.", url:"https://play.google.com/store/apps/details?id=com.gooddrama.idrama&hl=en_ZA", affiliateUrl:"" },
-  { name:"V+SHORT", cats:["short", "sub"], access:"freemium", subIndo:true, kind:"Aplikasi short drama", desc:"Aplikasi drama pendek Indonesia dari grup MNC/Vision+; episode bisa dibuka gratis dengan menonton iklan.", url:"https://play.google.com/store/apps/details?id=com.vplushort", affiliateUrl:"" },
-  { name:"FlareFlow", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", note:"Sebagian katalog konten AI", desc:"Drama 1 menit original berbahasa Inggris dari grup COL (grup yang juga terkait ReelShort/Sereal+).", url:"https://www.flareflow.tv/", affiliateUrl:"" },
-  { name:"MeloShort", cats:["short"], access:"gratis", subIndo:false, kind:"Aplikasi short drama", desc:"Episode 1–2 menit yang listingnya menyebut semua episode gratis dibayar iklan; jangan tertukar dengan Melolo.", url:"https://play.google.com/store/apps/details?id=com.drama.happy.look&hl=en&gl=us", affiliateUrl:"" },
-  { name:"TopShort (SKYWORK)", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Drama pendek dari grup Skywork/Kunlun; pastikan developernya SKYWORK karena ada aplikasi lain bernama sama.", url:"https://play.google.com/store/apps/details?id=com.topshort.app", affiliateUrl:"" },
-  { name:"MiniShorts", cats:["short"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Drama pendek model koin/tiket dan menunggu; langganan mingguan tersedia.", url:"https://play.google.com/store/apps/details?id=com.noventure.minishorts&gl=US", affiliateUrl:"" },
-  { name:"Vigloo", cats:["short", "k"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"K-drama pendek dan adaptasi webtoon Korea; episode pertama tiap seri disebut gratis.", url:"https://play.google.com/store/apps/details?id=com.vigloo&hl=en", affiliateUrl:"" },
-  { name:"Lezhin Snack", cats:["short", "k"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Drama pendek adaptasi webtoon Lezhin/Bomtoon; bahasa yang tercantum tidak termasuk Indonesia.", url:"https://play.google.com/store/apps/details?id=com.lezhin.snack", affiliateUrl:"" },
-  { name:"ShortsWave", cats:["short", "c", "sub"], access:"freemium", subIndo:true, kind:"Aplikasi short drama", desc:"Drama China dan original 1–2 menit; analisis pihak ketiga menyebut 14 bahasa termasuk Indonesia, cek per judul.", url:"https://play.google.com/store/apps/details?id=com.shorts.wave.drama&hl=en_NZ", affiliateUrl:"" },
-  { name:"MiniDrama", cats:["short"], access:"gratis", subIndo:false, kind:"Aplikasi short drama", desc:"Episode sekitar 1 menit yang listingnya mengklaim 100% gratis dengan subtitle bawaan; subtitle Indonesia spesifik belum terbukti.", url:"https://play.google.com/store/apps/details?id=com.changduhk.minidrama&hl=en_IE", affiliateUrl:"" },
-  { name:"FreeDrama", cats:["short"], access:"gratis", subIndo:false, kind:"Aplikasi short drama", desc:"Versi gratis-beriklan dari Kuku Technologies (India), beda dari Kuku TV yang berbayar.", url:"https://play.google.com/store/apps/details?id=com.drama.free&hl=en-us&gl=us", affiliateUrl:"" },
-  { name:"BUMP / BUMPiNT", cats:["short", "j", "k"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", desc:"Short drama Jepang, juga konten Korea/China dan anime pendek.", url:"https://play.google.com/store/apps/details?id=com.emole.bump&hl=en_IE&gl=JP", affiliateUrl:"" },
-  { name:"SiamSun", cats:["short", "thai"], access:"freemium", subIndo:false, kind:"Aplikasi short drama", note:"Sebagian katalog konten AI", desc:"Drama vertikal Thailand adaptasi novel Thai, sebagian diproduksi dengan AI; 10 episode pertama tiap seri gratis.", url:"https://siamsun.ai/en/", affiliateUrl:"" },
-  { name:"Vision+", cats:["k", "c", "sub"], access:"freemium", subIndo:true, desc:"TV langsung, serial original, film, olahraga, dan drama Korea/Asia dengan subtitle Indonesia.", url:"https://www.visionplus.id", affiliateUrl:"" },
-  { name:"RCTI+", cats:["k", "sub"], access:"gratis", subIndo:true, desc:"Siaran RCTI/MNCTV/GTV/iNews dan arsip serial, termasuk drakor subtitle Indonesia, gratis dengan iklan.", url:"https://www.rctiplus.com", affiliateUrl:"" },
-  { name:"Genflix", cats:["k", "thai", "sub"], access:"freemium", subIndo:true, desc:"Film/serial Indonesia, Hollywood, drama Asia (Korea/Thailand) dan anime, paket harian–bulanan.", url:"https://genflix.co.id", affiliateUrl:"" },
-  { name:"MAXStream TV", cats:["k"], access:"freemium", subIndo:false, desc:"Gabungan MAXstream + IndiHome TV: film/serial Indonesia, drama Korea, TV langsung; login nomor Telkomsel.", url:"https://www.telkomsel.com/en/maxstream", affiliateUrl:"" },
-  { name:"CubMu", cats:["k"], access:"freemium", subIndo:false, desc:"OTT Transvision: TV langsung, film, serial termasuk serial Korea, catch-up 7 hari.", url:"https://www.cubmu.com", affiliateUrl:"" },
-  { name:"Rakuten Viki", cats:["k", "c", "j", "thai", "sub"], access:"freemium", subIndo:true, desc:"Spesialis drama Asia dengan subtitle komunitas termasuk Bahasa Indonesia; sebagian gratis beriklan, sebagian perlu Viki Pass.", url:"https://www.viki.com", affiliateUrl:"" },
-  { name:"MangoTV (International)", cats:["c"], access:"freemium", subIndo:"sebagian", desc:"Drama dan variety show Cina dari Hunan TV versi internasional; antarmuka dan subtitle Bahasa Indonesia tersedia di sejumlah judul, cek per judul.", url:"https://w.mgtv.com", affiliateUrl:"" },
-  { name:"YOUKU (International)", cats:["c", "k", "j"], access:"freemium", subIndo:"sebagian", desc:"Drama Cina eksklusif plus drama Korea/Jepang; subtitle Indonesia diumumkan untuk sejumlah judul, belum tentu semua judul.", url:"https://youku.tv", affiliateUrl:"" },
-  { name:"GagaOOLala", cats:["thai", "k", "j"], access:"freemium", subIndo:"sebagian", desc:"Platform resmi khusus film/serial BL & GL Asia (banyak dari Thailand); konten dewasa/16+, cek rating sebelum menonton.", url:"https://www.gagaoolala.com", affiliateUrl:"" },
-  { name:"Heavenly", cats:["k", "thai", "j"], access:"berbayar", subIndo:false, desc:"Platform Korea khusus drama BL/GL dari Korea, Thailand, Jepang, Taiwan; sebagian judul sewa per episode dan bisa tidak tersedia di wilayah tertentu.", url:"https://heavenly.tv", affiliateUrl:"" },
-  { name:"KOCOWA+", cats:["k"], access:"berbayar", subIndo:false, note:"Belum tersedia di Indonesia", desc:"Drama/variety KBS, MBC, SBS untuk Amerika, Eropa, dan Oseania; subtitle Inggris/Spanyol/Portugis/Cina/Vietnam, bukan Indonesia.", url:"https://www.kocowa.com", affiliateUrl:"" },
-  { name:"OnDemandKorea", cats:["k"], access:"freemium", subIndo:false, note:"Belum tersedia di Indonesia", desc:"Drama, film, variety, dan berita Korea legal khusus Amerika Utara dan Selatan.", url:"https://play.google.com/store/apps/details?id=com.ondemandkorea.ctv.androidtv&hl=en", affiliateUrl:"" },
-  { name:"CH3 Plus (3Plus)", cats:["thai"], access:"freemium", subIndo:false, note:"Wilayah terbatas: Thailand", desc:"Platform resmi Channel 3 Thailand: 500+ drama Thailand, live dan on-demand, gratis beriklan atau Premium.", url:"https://ch3plus.com", affiliateUrl:"" },
-  { name:"oneD", cats:["thai"], access:"freemium", subIndo:false, note:"Katalog terbatas wilayah Thailand", desc:"Drama/serial Thailand dari one31, GMM25, GMMTV dan lain-lain; subtitle Indonesia belum tersedia.", url:"https://apps.apple.com/id/app/oned/id922370524", affiliateUrl:"" },
-  { name:"MONOMAX", cats:["k", "c", "thai"], access:"berbayar", subIndo:false, note:"Hanya Thailand, Laos, Kamboja", desc:"Serial Cina, Korea, Thailand, India, Barat dengan dubbing/subtitle Thai.", url:"https://www.monomax.me", affiliateUrl:"" },
-  { name:"dimsum entertainment", cats:["k", "c", "j", "thai"], access:"freemium", subIndo:false, note:"Hanya Malaysia, Brunei, Singapura", desc:"Drama Asia simulcast dari Cina, Korea, Jepang, Thailand dengan subtitle multi-bahasa (termasuk Melayu).", url:"https://www.dimsum.my", affiliateUrl:"" },
-  { name:"tonton", cats:["c", "k"], access:"freemium", subIndo:false, note:"Platform Malaysia; Indonesia belum terverifikasi", desc:"Platform Media Prima Malaysia: drama Melayu/Cina, film, dan di paket TontonUp ada drama Korea hari yang sama.", url:"https://www.tonton.com.my", affiliateUrl:"" },
-  { name:"KBS WORLD TV", cats:["k", "info"], access:"gratis", subIndo:false, kind:"YouTube resmi", desc:"Channel internasional KBS berisi episode/cuplikan drama Korea dan acara Korea dengan subtitle multibahasa di banyak video.", url:"https://www.youtube.com/@kbsworldtv", affiliateUrl:"" },
-  { name:"KBS WORLD Indonesian", cats:["k", "sub"], access:"gratis", subIndo:true, kind:"YouTube resmi", desc:"Versi bahasa Indonesia KBS World untuk penonton Indonesia, isinya antara lain K-drama dan hiburan Korea berlabel SUB INDO di banyak video.", url:"https://www.youtube.com/channel/UC72Yq2bhmBDkpvm6F0pSH4Q", affiliateUrl:"" },
-  { name:"MBCdrama", cats:["k"], access:"gratis", subIndo:false, kind:"YouTube resmi", note:"Cuplikan & info resmi", desc:"Channel drama resmi MBC Korea berisi cuplikan dan sebagian episode drama MBC.", url:"https://www.youtube.com/@mbc_drama", affiliateUrl:"" },
-  { name:"JTBC Drama", cats:["k"], access:"gratis", subIndo:false, kind:"YouTube resmi", note:"Cuplikan & info resmi", desc:"Channel drama resmi JTBC berisi cuplikan adegan, teaser, dan behind-the-scenes drama JTBC.", url:"https://www.youtube.com/@jtbcdrama", affiliateUrl:"" },
-  { name:"tvN DRAMA", cats:["k"], access:"gratis", subIndo:false, kind:"YouTube resmi", note:"Cuplikan & info resmi", desc:"Channel drama resmi tvN (CJ ENM) berisi cuplikan, teaser, dan highlight drama tvN.", url:"https://www.youtube.com/@tvndrama_official", affiliateUrl:"" },
-  { name:"ENA DRAMA", cats:["k", "info"], access:"gratis", subIndo:false, kind:"YouTube resmi", note:"Cuplikan & info resmi", desc:"Channel drama resmi ENA Korea berisi teaser, cuplikan, dan info lineup drama ENA.", url:"https://www.youtube.com/@enadrama", affiliateUrl:"" },
-  { name:"CJ ENM Global (Korean Entertainment TV)", cats:["k", "berita", "info"], access:"gratis", subIndo:false, kind:"YouTube resmi", note:"Cuplikan & info resmi", desc:"Channel global resmi CJ ENM berbahasa Inggris untuk trailer, cuplikan, dan konten promosi drama Korea CJ ENM/tvN.", url:"https://www.youtube.com/channel/UCweZrj7e40j2kxYpLw07IwA", affiliateUrl:"" },
-  { name:"SBS Drama (@sbsdrama.official)", cats:["k"], access:"gratis", subIndo:false, kind:"YouTube resmi", note:"Cuplikan & info resmi", desc:"Channel khusus drama resmi SBS berisi cuplikan dan promosi drama SBS, terpisah dari channel utama SBS.", url:"https://www.youtube.com/@sbsdrama.official", affiliateUrl:"" },
-  { name:"Tencent Video", cats:["c"], access:"gratis", subIndo:false, kind:"YouTube resmi", desc:"Channel resmi Tencent Video berisi episode, cuplikan, dan trailer drama China Tencent.", url:"https://www.youtube.com/@tencentvideo", affiliateUrl:"" },
-  { name:"YOUKU Indonesia", cats:["c", "sub"], access:"gratis", subIndo:true, kind:"YouTube resmi", desc:"Channel resmi YOUKU untuk penonton Indonesia berisi drama China dengan subtitle Indonesia di banyak video.", url:"https://www.youtube.com/@youkuindonesia", affiliateUrl:"" },
-  { name:"MangoTV Drama (芒果TV青春剧场)", cats:["c"], access:"gratis", subIndo:false, kind:"YouTube resmi", desc:"Channel drama resmi MangoTV berisi episode drama China romansa modern dan kostum dengan subtitle multibahasa di banyak video.", url:"https://www.youtube.com/@mangotvdramaofficial", affiliateUrl:"" },
-  { name:"MangoTV Indonesia", cats:["c", "sub"], access:"gratis", subIndo:true, kind:"YouTube resmi", desc:"Channel resmi MangoTV untuk penonton Indonesia berisi drama dan acara China untuk pasar Indonesia.", url:"https://www.youtube.com/@mangotvindonesia", affiliateUrl:"" },
-  { name:"China Huace TV Official Channel (华策影视官方频道)", cats:["c"], access:"gratis", subIndo:false, kind:"YouTube resmi", desc:"Channel resmi Huace, rumah produksi besar China, berisi musim penuh banyak drama China kostum dan modern.", url:"https://www.youtube.com/@huace", affiliateUrl:"" },
-  { name:"Huace TV Indonesia", cats:["c", "sub"], access:"gratis", subIndo:true, kind:"YouTube resmi", desc:"Channel bahasa Indonesia resmi Huace untuk menonton drama China produksi Huace dengan subtitle Indonesia.", url:"https://www.youtube.com/@huacetvindonesia", affiliateUrl:"" },
-  { name:"Croton MEGA HIT", cats:["c"], access:"gratis", subIndo:false, kind:"YouTube resmi", desc:"Channel resmi Croton (bagian Huace) berisi episode penuh drama China hit dengan subtitle Inggris.", url:"https://www.youtube.com/@CrotonMEGAHIT", affiliateUrl:"" },
-  { name:"Fuji TV Drama (@fujitv_drama)", cats:["j"], access:"gratis", subIndo:false, kind:"YouTube resmi", note:"Cuplikan & info resmi", desc:"Channel khusus drama resmi Fuji TV berisi trailer, cuplikan, behind-the-scenes, dan komentar pemain.", url:"https://www.youtube.com/@fujitv_drama", affiliateUrl:"" },
-  { name:"TV TOKYO WW", cats:["j", "sub"], access:"gratis", subIndo:true, kind:"YouTube resmi", desc:"Channel resmi TV Tokyo untuk penonton Indonesia/Malaysia berisi anime dan drama Jepang dengan subtitle Indonesia.", url:"https://www.youtube.com/@tvtokyoww8950", affiliateUrl:"" },
-  { name:"GMMTV OFFICIAL", cats:["thai"], access:"gratis", subIndo:false, kind:"YouTube resmi", desc:"Channel resmi GMMTV Thailand berisi episode penuh banyak serial remaja/romansa Thailand plus behind-the-scenes.", url:"https://www.youtube.com/@gmmtv", affiliateUrl:"" },
-  { name:"Ch3Thailand (Channel 3 Thailand)", cats:["thai"], access:"gratis", subIndo:false, kind:"YouTube resmi", desc:"Channel resmi Channel 3 Thailand berisi lakorn (drama Thailand) hit, cuplikan, dan berita hiburan.", url:"https://www.youtube.com/@ch3thailand", affiliateUrl:"" },
-  { name:"ช่อง one31 (one31)", cats:["thai"], access:"gratis", subIndo:false, kind:"YouTube resmi", note:"Cuplikan & info resmi", desc:"Channel resmi stasiun one31 Thailand berisi cuplikan drama populer, lagu tema, dan acara variety one31.", url:"https://www.youtube.com/@one31official", affiliateUrl:"" },
-  { name:"Ch7HD", cats:["thai"], access:"gratis", subIndo:false, kind:"YouTube resmi", note:"Cuplikan & info resmi", desc:"Channel resmi Channel 7 HD Thailand berisi highlight drama, segmen hiburan, dan berita.", url:"https://www.youtube.com/@ch7hd", affiliateUrl:"" },
-  { name:"WorkpointOfficial", cats:["thai"], access:"gratis", subIndo:false, kind:"YouTube resmi", note:"Cuplikan & info resmi", desc:"Channel resmi Workpoint Entertainment Thailand berisi variety, sitkom, dan highlight drama Thailand.", url:"https://www.youtube.com/@workpointofficial", affiliateUrl:"" },
-  { name:"CHANGE2561", cats:["thai"], access:"gratis", subIndo:false, kind:"YouTube resmi", desc:"Studio Thailand CHANGE2561 yang dikenal lewat drama hubungan seperti Club Friday dan serial modern lainnya.", url:"https://www.youtube.com/@change2561", affiliateUrl:"" },
-  { name:"Studio Wabi Sabi", cats:["thai"], access:"gratis", subIndo:false, kind:"YouTube resmi", desc:"Studio Thailand pembuat serial romansa muda populer yang mengunggah episode dan trailer resminya di YouTube.", url:"https://www.youtube.com/@studiowabisabi", affiliateUrl:"" },
-  { name:"The Movie Database (TMDB)", cats:["database", "k", "c", "j", "thai", "info"], access:"gratis", noSignup:true, subIndo:false, kind:"Database", desc:"Database film & serial komunitas berbahasa Inggris (ada terjemahan antarmuka) untuk cek judul, pemain, musim/episode, dan tanggal tayang drama Asia.", url:"https://www.themoviedb.org/", affiliateUrl:"" },
-  { name:"IMDb", cats:["database", "k", "c", "j", "thai"], access:"freemium", noSignup:true, subIndo:false, kind:"Database", desc:"Database film & serial terbesar milik Amazon berbahasa Inggris untuk cek rating, pemain, dan sinopsis, walau drama Asia kadang kurang lengkap dibanding MyDramaList.", url:"https://www.imdb.com/", affiliateUrl:"" },
-  { name:"JustWatch Indonesia", cats:["info", "database", "k", "c", "j", "thai"], access:"gratis", noSignup:true, subIndo:false, kind:"Info", desc:"Mesin pencari legal berbahasa Inggris untuk cek drama/film tayang resmi di platform streaming mana saja khusus wilayah Indonesia.", url:"https://www.justwatch.com/id", affiliateUrl:"" },
-  { name:"Trakt", cats:["database", "info", "k", "c", "j", "thai"], access:"freemium", noSignup:true, subIndo:false, kind:"Database", desc:"Layanan berbahasa Inggris untuk mencatat episode yang sudah ditonton, watchlist, dan kalender tayang serial termasuk drama Asia.", url:"https://trakt.tv/", affiliateUrl:"" },
-  { name:"TVmaze", cats:["database", "info", "k", "c", "j", "thai"], access:"freemium", noSignup:true, subIndo:false, kind:"Database", desc:"Database serial TV berbahasa Inggris dengan panduan episode dan jadwal tayang per negara/streaming, berguna cek tanggal episode drama.", url:"https://www.tvmaze.com/", affiliateUrl:"" },
-  { name:"Korean Movie Database (KMDb)", cats:["database", "k"], access:"gratis", noSignup:true, subIndo:false, kind:"Database", desc:"Database resmi Korean Film Archive berbahasa Korea untuk data film/serial Korea, aktor, dan kru yang paling otoritatif dari sumber Korea.", url:"https://www.kmdb.or.kr/", affiliateUrl:"" },
-  { name:"Douban Movie", cats:["database", "c", "k", "j"], access:"gratis", noSignup:true, subIndo:false, kind:"Database", desc:"Database & rating film/serial berbahasa Mandarin tempat penonton China menilai dracin, cocok cek skor Douban yang sering jadi patokan kualitas drama China.", url:"https://movie.douban.com/", affiliateUrl:"" },
-  { name:"Eiga.com (映画.com)", cats:["database", "j", "berita", "info"], access:"gratis", noSignup:true, subIndo:false, kind:"Database", desc:"Situs info film Jepang berbahasa Jepang dengan database film/drama, aktor, berita, review, dan jadwal rilis, sumber lokal kuat untuk J-drama/film Jepang.", url:"https://eiga.com/", affiliateUrl:"" },
-  { name:"Kpopmap", cats:["berita", "k", "info"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Media berbahasa Inggris dari Seoul untuk berita K-pop/K-drama, profil aktor/idol, dan info jadwal comeback/drama mendatang.", url:"https://www.kpopmap.com/", affiliateUrl:"" },
-  { name:"Yonhap News Agency (English)", cats:["berita", "k"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Kantor berita resmi Korea Selatan edisi Inggris untuk kabar hiburan/Hallyu yang terverifikasi, cocok jadi sumber cek silang sebelum percaya rumor.", url:"https://en.yna.co.kr/", affiliateUrl:"" },
-  { name:"The Korea Herald", cats:["berita", "k"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Harian Inggris terbesar Korea Selatan dengan liputan Life&Culture/K-pop dan hiburan, sumber jurnalistik untuk kabar industri drama Korea.", url:"https://www.koreaherald.com/", affiliateUrl:"" },
-  { name:"Sina Entertainment (新浪娱乐)", cats:["berita", "c"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Portal hiburan China berbahasa Mandarin untuk berita selebriti, film, dan serial TV China langsung dari sumber lokal besar.", url:"https://ent.sina.com.cn/", affiliateUrl:"" },
-  { name:"Tencent Entertainment (腾讯娱乐)", cats:["berita", "c"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Kanal hiburan Tencent berbahasa Mandarin yang terhubung ekosistem Tencent Video/WeTV untuk kabar dracin dan variety China.", url:"https://ent.qq.com/", affiliateUrl:"" },
-  { name:"1905 Movie Network (1905电影网)", cats:["berita", "c", "database"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Situs resmi kanal film CCTV-6 berbahasa Mandarin untuk berita film/serial China dan ensiklopedia film, sumber negara yang legal dan terpercaya.", url:"https://www.1905.com/", affiliateUrl:"" },
-  { name:"Natalie (ナタリー)", cats:["berita", "j"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Media pop-culture Jepang berbahasa Jepang yang sangat cepat memberitakan musik, film, dan panggung, termasuk pengumuman casting/jadwal drama Jepang.", url:"https://natalie.mu/", affiliateUrl:"" },
-  { name:"Modelpress (モデルプレス)", cats:["berita", "j", "k"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Media hiburan Jepang berbahasa Jepang untuk berita drama, film, selebriti, dan juga hiburan Korea yang populer di pembaca perempuan Jepang.", url:"https://mdpr.jp/", affiliateUrl:"" },
-  { name:"Daradaily", cats:["berita", "thai"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Media hiburan Thailand berbahasa Thailand yang fokus selebriti dan drama Thailand, paling spesifik untuk kabar aktor/drama Thai dari sumber lokal.", url:"https://www.daradaily.com/", affiliateUrl:"" },
-  { name:"KapanLagi.com", cats:["berita", "k", "c", "info"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Media hiburan Indonesia berbahasa Indonesia dengan kanal Korea yang rutin menulis sinopsis, daftar pemain, rekomendasi, dan jadwal tayang drakor untuk pembaca awam.", url:"https://www.kapanlagi.com/", affiliateUrl:"" },
-  { name:"InsertLive", cats:["berita", "k", "c"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Media hiburan Indonesia berbahasa Indonesia dari detiknetwork/Transmedia untuk berita selebriti, film, K-pop, dan drama Asia.", url:"https://www.insertlive.com/", affiliateUrl:"" },
-  { name:"detikHOT", cats:["berita", "k", "c"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Kanal hiburan Detik berbahasa Indonesia untuk berita selebriti, film, dan K-pop/drama yang sedang ramai, dari media besar Indonesia.", url:"https://hot.detik.com/", affiliateUrl:"" },
-  { name:"IDN Times", cats:["berita", "k", "c", "thai"], access:"gratis", noSignup:true, subIndo:false, kind:"Berita", desc:"Media Indonesia berbahasa Indonesia untuk milenial/Gen Z yang sering membuat rekomendasi dan kabar drakor, dracin, dan drama Thailand dengan bahasa ringan.", url:"https://www.idntimes.com/", affiliateUrl:"" }
-];
-
-var ACCESS_LABEL = { gratis:"Gratis", freemium:"Freemium", berbayar:"Berbayar" };
 var state = { q:"", cat:"semua", acc:"semua" };
-/* Render bertahap: awal 36 kartu, tombol menambah 36 tiap klik.
-   Data & schema tetap utuh 109; yang dibatasi hanya kartu di DOM. */
+/* Tampil bertahap: awal 36 kartu, tombol menambah 36 tiap klik.
+   Tanpa JavaScript semua 109 kartu tetap terbaca. */
 var PAGE_SIZE = 36;
 var visibleLimit = PAGE_SIZE;
+var cards = Array.prototype.slice.call(document.querySelectorAll("#grid .card"));
 
-function isFreeStart(p){ return p.access === "gratis" || p.access === "freemium"; }
-function linkOf(p){ return p.affiliateUrl || p.url; }
-function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-
-/* Statistik jujur: dihitung dari data yang benar-benar tampil */
-(function renderStats(){
-  var freeCount = PLATFORMS.filter(isFreeStart).length;
-  var catCount = CATEGORIES.length - 1; /* tanpa "Semua" */
-  var items = [
-    [PLATFORMS.length, "situs resmi"],
-    [catCount, "kategori"],
-    [freeCount, "bisa mulai gratis"],
-    [0, "link bajakan"]
-  ];
-  document.getElementById("stats").innerHTML = items.map(function(it){
-    return '<div class="stat"><b>'+it[0]+'</b><span>'+it[1]+'</span></div>';
-  }).join("");
-})();
-
-function renderChips(){
-  var catBox = document.getElementById("cat-chips");
-  var accBox = document.getElementById("acc-chips");
-  if (catBox.children.length && accBox.children.length){
-    Array.prototype.forEach.call(catBox.children, function(btn){
-      btn.setAttribute("aria-pressed", String(state.cat === btn.getAttribute("data-cat")));
-    });
-    Array.prototype.forEach.call(accBox.children, function(btn){
-      btn.setAttribute("aria-pressed", String(state.acc === btn.getAttribute("data-acc")));
-    });
-    return;
-  }
-  catBox.innerHTML = CATEGORIES.map(function(c){
-    return '<button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'+esc(c.label)+'</button>';
-  }).join("");
-  /* Baris Akses terpisah dari kategori, tidak menduplikasi chip di atas. */
-  var accs = [
-    { id:"semua", label:"Semua akses" },
-    { id:"gratis", label:"Bisa mulai gratis" },
-    { id:"berbayar", label:"Berbayar" },
-    { id:"nosignup", label:"Info tanpa daftar" }
-  ];
-  accBox.innerHTML = accs.map(function(a){
-    return '<button type="button" class="chip" data-acc="'+a.id+'" aria-pressed="'+(state.acc===a.id)+'">'+esc(a.label)+'</button>';
-  }).join("");
+function isFreeStart(card){
+  var access = card.getAttribute("data-access");
+  return access === "gratis" || access === "freemium";
 }
 
-function matches(p){
-  if (state.cat !== "semua" && p.cats.indexOf(state.cat) === -1) return false;
-  if (state.acc === "gratis" && !isFreeStart(p)) return false;
-  if (state.acc === "berbayar" && p.access !== "berbayar") return false;
-  if (state.acc === "nosignup" && !p.noSignup) return false;
+function matches(card){
+  if (state.cat !== "semua" &&
+      (" " + card.getAttribute("data-cats") + " ").indexOf(" " + state.cat + " ") === -1) return false;
+  if (state.acc === "gratis" && !isFreeStart(card)) return false;
+  if (state.acc === "berbayar" && card.getAttribute("data-access") !== "berbayar") return false;
+  if (state.acc === "nosignup" && !card.hasAttribute("data-nosignup")) return false;
   if (state.q){
-    var hay = (p.name + " " + p.desc + " " + p.cats.map(function(c){return CAT_LABEL[c];}).join(" ") +
-      " " + ACCESS_LABEL[p.access] + (isFreeStart(p) ? " gratis" : "") +
-      (p.subIndo ? " subtitle indonesia sub indo" : "") + (p.noSignup ? " info tanpa daftar" : "") + " " + (p.kind || "") + " " + (p.note || "")).toLowerCase();
+    var hay = (card.textContent + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
     var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     for (var i=0;i<words.length;i++){ if (hay.indexOf(words[i]) === -1) return false; }
   }
   return true;
 }
 
-function badges(p){
-  var out = [];
-  out.push('<span class="'+(isFreeStart(p)?"free":"")+'">'+ACCESS_LABEL[p.access]+(p.access==="freemium"?" · bisa mulai gratis":"")+'</span>');
-  if (p.subIndo === true) out.push('<span>Subtitle Indonesia</span>');
-  if (p.subIndo === "sebagian") out.push('<span>Subtitle Indo (sebagian judul)</span>');
-  if (p.noSignup) out.push('<span>Info, bukan streaming</span>');
-  if (p.kind) out.push('<span>'+esc(p.kind)+'</span>');
-  if (p.cats.indexOf("short") !== -1) out.push('<span>Model koin/iklan · cek auto-renew langganan mingguan</span>');
-  if (p.note) out.push('<span class="note">'+esc(p.note)+'</span>');
-  return out.join("");
-}
-
-function cardHtml(p, index, total){
-  /* Tag "sub" tidak diulang di sini; sudah tampil sebagai badge di bawah. */
-  var catNames = p.cats.filter(function(c){ return c !== "sub"; })
-    .map(function(c){ return CAT_LABEL[c]; }).join(" · ");
-  /* Baris terakhir dibuat seimbang: tidak ada kartu yatim sendirian. */
-  var cls = "card";
-  if (total === 1) cls += " card-solo";
-  else if (total % 3 === 2 && index >= total - 2) cls += " card-wide";
-  else if (total % 3 === 1 && total >= 4 && index >= total - 4) cls += " card-wide";
-  return '<article class="'+cls+'">' +
-    '<div class="card-top">' +
-      '<span class="card-cat">'+esc(catNames)+'</span>' +
-      (p.isNew ? '<span class="badge-new">Baru</span>' : '') +
-    '</div>' +
-    '<h3>'+esc(p.name)+'</h3>' +
-    '<p>'+esc(p.desc)+'</p>' +
-    '<div class="badges">'+badges(p)+'</div>' +
-    '<div class="card-btns">' +
-      '<a class="btn-visit" href="'+esc(linkOf(p))+'" target="_blank" rel="noopener" aria-label="Kunjungi '+esc(p.name)+', membuka tab baru">Kunjungi ↗</a>' +
-      '<button type="button" class="btn-copy" data-copy="'+esc(linkOf(p))+'" aria-label="Salin link '+esc(p.name)+'">Salin</button>' +
-    '</div>' +
-  '</article>';
+function updateChips(){
+  Array.prototype.forEach.call(document.querySelectorAll("#cat-chips .chip"), function(btn){
+    btn.setAttribute("aria-pressed", String(state.cat === btn.getAttribute("data-cat")));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#acc-chips .chip"), function(btn){
+    btn.setAttribute("aria-pressed", String(state.acc === btn.getAttribute("data-acc")));
+  });
 }
 
 function render(){
-  var list = PLATFORMS.filter(matches);
+  var list = cards.filter(matches);
   var shown = list.slice(0, visibleLimit);
-  document.getElementById("grid").innerHTML = shown.map(function(p, i){
-    return cardHtml(p, i, shown.length);
-  }).join("");
+  cards.forEach(function(card){ card.hidden = true; });
+  shown.forEach(function(card, index){
+    card.hidden = false;
+    /* Baris terakhir dibuat seimbang: tidak ada kartu yatim sendirian. */
+    card.classList.remove("card-wide", "card-solo");
+    var total = shown.length;
+    if (total === 1) card.classList.add("card-solo");
+    else if (total % 3 === 2 && index >= total - 2) card.classList.add("card-wide");
+    else if (total % 3 === 1 && total >= 4 && index >= total - 4) card.classList.add("card-wide");
+  });
   document.getElementById("empty").hidden = list.length !== 0;
   document.getElementById("count-line").textContent =
     "Menampilkan " + shown.length + " dari " + list.length + " platform & situs";
@@ -879,31 +2018,8 @@ function render(){
   if (remaining > 0){
     moreBtn.textContent = "Tampilkan lagi (" + Math.min(PAGE_SIZE, remaining) + " berikutnya)";
   }
-  renderChips();
+  updateChips();
 }
-
-(function renderNew(){
-  var items = [
-    { title:"109 entri resmi, dari 17 jadi 109",
-      text:"Direktori diperluas besar-besaran: 30 aplikasi short drama, streaming resmi tambahan, 24 channel YouTube resmi, dan database/berita/info — semuanya legal, tanpa satu pun link bajakan.",
-      href:"#direktori", label:"Lihat direktori" },
-    { title:"Kategori baru: Short Drama",
-      text:"Melolo, DramaBox, dan ReelShort kini di barisan depan. Episode awal umumnya gratis, lanjutannya dibuka dengan iklan, koin, atau VIP — cek auto-renew kalau ambil langganan mingguan.",
-      href:"#direktori", label:"Lihat Short Drama", cat:"short" },
-    { title:"YouTube resmi studio & stasiun TV",
-      text:"KBS WORLD Indonesian, YOUKU Indonesia, GMMTV, dan channel resmi lain masuk direktori. Yang isinya cuplikan/trailer kami labeli “cuplikan & info resmi”, bukan episode penuh.",
-      href:"#direktori", label:"Lihat di direktori" },
-    { title:"Label wilayah yang jujur",
-      text:"Tujuh platform resmi yang belum atau terbatas di Indonesia (KOCOWA+, MONOMAX, dimsum, dan lainnya) tetap dicantumkan dengan label wilayah jelas di kartunya, supaya tidak ada yang kecele.",
-      href:"#direktori", label:"Lihat di direktori" }
-  ];
-  document.getElementById("new-list").innerHTML = items.map(function(it, i){
-    return '<div class="new-item">' +
-      '<span class="new-num" aria-hidden="true">0'+(i+1)+'</span>' +
-      '<div><h3>'+esc(it.title)+'</h3><p>'+esc(it.text)+
-      ' <a href="'+it.href+'"'+(it.cat ? ' data-cat="'+it.cat+'"' : '')+'>'+esc(it.label)+' →</a></p></div></div>';
-  }).join("");
-})();
 
 var searchTimer = null;
 document.getElementById("q").addEventListener("input", function(e){
