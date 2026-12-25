@@ -29,7 +29,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172033'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%23d83a26'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -268,6 +268,7 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   a{color:inherit}
+  strong{font-weight:600}
   button{font:inherit;cursor:pointer}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -302,7 +303,7 @@
   /* ---------- Hero ---------- */
   .hero{border-bottom:1px solid var(--line);background:radial-gradient(720px 420px at 88% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 65%),var(--bg)}
   .hero-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:56px;align-items:center;padding:56px 24px 72px}
-  .pill{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .pill{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
   .pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
   h1{font-size:clamp(2.35rem,5.4vw,4.25rem);line-height:1.03;letter-spacing:-.04em;font-weight:800;margin:16px 0 16px;max-width:11.5em}
   h1 .hl{color:var(--accent)}
@@ -311,7 +312,7 @@
   .stat b{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
   .stat span{color:var(--ink-3);font-size:.82rem;line-height:1.35;display:block;margin-top:3px}
   .hero-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:26px}
-  .btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg);transition:opacity .15s}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--ink);color:var(--bg);transition:opacity .15s}
   .btn:hover{opacity:.86}
   .hero-links{display:flex;flex-wrap:wrap;gap:6px 16px}
   .hero-links a{font-weight:600;color:var(--ink-2);text-decoration:none;padding:10px 0}
@@ -329,7 +330,7 @@
   .hero-index::after{content:"";position:absolute;right:34px;bottom:-92px;width:190px;height:190px;border-radius:50%;border:34px solid rgba(255,255,255,.07)}
   .index-row{position:relative;z-index:1;display:flex;align-items:baseline;gap:14px;min-height:58px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16);text-decoration:none;font-weight:800;font-size:1.55rem;letter-spacing:-.03em}
   .index-row:last-child{border-bottom:0}
-  .index-row small{color:rgba(255,255,255,.62);font-weight:700;font-size:.78rem;letter-spacing:.08em}
+  .index-row small{color:rgba(255,255,255,.62);font-weight:600;font-size:.78rem;letter-spacing:.08em}
   .index-row .arrow{margin-left:auto;color:rgba(255,255,255,.62);font-weight:600;font-size:1.05rem}
   .index-row:hover{color:#ffb3a6}
   .index-row:hover .arrow{color:#ffb3a6}
@@ -356,7 +357,7 @@
   .search-box input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;min-height:48px;outline:none;min-width:0}
   .search-box input::placeholder{color:var(--ink-3)}
   .filter-row{display:flex;align-items:flex-start;gap:14px;margin-top:14px}
-  .filter-label{flex:none;width:78px;padding-top:10px;color:var(--ink-3);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .filter-label{flex:none;width:78px;padding-top:10px;color:var(--ink-3);font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
   .chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
   .chip{min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:.9rem}
   .chip:hover{border-color:var(--ink-3);color:var(--ink)}
@@ -374,7 +375,7 @@
 
   /* ---------- Directory ---------- */
   main section{padding:44px 0 4px}
-  .count-line{font-size:.82rem;font-weight:700;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:0 0 16px}
+  .count-line{font-size:.82rem;font-weight:600;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:0 0 16px}
   .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
   .card{grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
   .card-wide{grid-column:span 3}
@@ -393,20 +394,23 @@
   .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
   .card-cat{font-size:.84rem;font-weight:600;color:var(--ink-3)}
   .badge-new{color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;flex:none}
-  .card h3{margin:0 0 8px;font-size:1.22rem;letter-spacing:-.02em}
+  .card h3{font-weight:800;margin:0 0 8px;font-size:1.22rem;letter-spacing:-.02em}
   .card p{margin:0;color:var(--ink-2);font-size:.95rem;flex:1}
   .badges{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:16px;color:var(--ink-3);font-size:.84rem;font-weight:600}
   .badges span:not(:last-child)::after{content:"·";margin-left:8px;color:var(--ink-3)}
   .badges span.free{color:var(--ink)}
-  .badges span.note{color:var(--accent);font-weight:700}
+  .badges span.note{color:var(--accent);font-weight:800}
   .card-btns{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}
   .btn-visit{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;font-weight:800;text-decoration:none;color:var(--ink)}
   .btn-visit:hover{color:var(--accent)}
   .btn-copy{margin-left:auto;min-height:44px;padding:8px 12px;border:0;background:transparent;color:var(--ink-3);font-weight:600;border-radius:10px}
   .btn-copy:hover{color:var(--ink);background:var(--surface-2)}
+  .load-more-wrap{text-align:center;margin-top:28px}
+  .btn-more{min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800}
+  .btn-more:hover{border-color:var(--ink-3)}
   .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:40px 24px;text-align:center;color:var(--ink-2);background:var(--surface)}
-  .empty b{color:var(--ink);display:block;font-size:1.1rem;margin-bottom:6px}
-  .empty button{margin-top:14px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
+  .empty b{font-weight:800;color:var(--ink);display:block;font-size:1.1rem;margin-bottom:6px}
+  .empty button{margin-top:14px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:800}
 
   /* ---------- Sections below ---------- */
   h2{font-size:clamp(1.55rem,3vw,2rem);letter-spacing:-.03em;margin:0 0 8px;font-weight:800}
@@ -414,13 +418,13 @@
   .new-list{display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px;border-top:1px solid var(--line)}
   @media (max-width:760px){.new-list{grid-template-columns:1fr}}
   .new-item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
-  .new-num{color:var(--ink-3);font-size:.82rem;font-weight:700;padding-top:3px;flex:none}
-  .new-item h3{margin:0 0 4px;font-size:1.05rem}
+  .new-num{color:var(--ink-3);font-size:.82rem;font-weight:600;padding-top:3px;flex:none}
+  .new-item h3{font-weight:800;margin:0 0 4px;font-size:1.05rem}
   .new-item p{margin:0;color:var(--ink-2);font-size:.94rem}
-  .new-item a{font-weight:700;text-decoration:none;color:var(--accent);white-space:nowrap}
+  .new-item a{font-weight:600;text-decoration:none;color:var(--accent);white-space:nowrap}
   .faq{max-width:820px;border-top:1px solid var(--line)}
   details{border-bottom:1px solid var(--line)}
-  summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:52px;display:flex;align-items:center;gap:16px;list-style:none}
+  summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:52px;display:flex;align-items:center;gap:16px;list-style:none}
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--ink-3);font-weight:400;flex:none}
   details[open] summary::after{content:"–"}
@@ -429,8 +433,8 @@
   @media (max-width:820px){.cta-grid{grid-template-columns:1fr}}
   .cta-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-decoration:none;display:block}
   .cta-card:hover{border-color:var(--ink-3)}
-  .cta-card small{display:block;color:var(--ink-3);font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-  .cta-card h3{margin:0 0 6px;font-size:1.18rem;letter-spacing:-.02em}
+  .cta-card small{display:block;color:var(--ink-3);font-weight:600;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+  .cta-card h3{font-weight:800;margin:0 0 6px;font-size:1.18rem;letter-spacing:-.02em}
   .cta-card p{margin:0 0 18px;color:var(--ink-2);font-size:.94rem}
   .cta-card .go{font-weight:800}
   .cta-card:hover .go{color:var(--accent)}
@@ -503,12 +507,15 @@
 
 <main class="wrap">
   <section aria-label="Direktori platform">
-    <p class="count-line" id="count-line"></p>
+    <p class="count-line" id="count-line" aria-live="polite" tabindex="-1"></p>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden>
       <b>Tidak ketemu</b>
       Coba kata kunci lain, atau longgarkan filternya.
       <br><button type="button" id="reset">Reset pencarian &amp; filter</button>
+    </div>
+    <div class="load-more-wrap">
+      <button type="button" class="btn-more" id="load-more" hidden>Tampilkan lagi</button>
     </div>
     <noscript><p>Aktifkan JavaScript untuk melihat direktori platform, atau kunjungi langsung halaman Facebook Info Kdrama dan Info Dracin.</p></noscript>
   </section>
@@ -755,6 +762,10 @@ var PLATFORMS = [
 
 var ACCESS_LABEL = { gratis:"Gratis", freemium:"Freemium", berbayar:"Berbayar" };
 var state = { q:"", cat:"semua", acc:"semua" };
+/* Render bertahap: awal 36 kartu, tombol menambah 36 tiap klik.
+   Data & schema tetap utuh 109; yang dibatasi hanya kartu di DOM. */
+var PAGE_SIZE = 36;
+var visibleLimit = PAGE_SIZE;
 
 function isFreeStart(p){ return p.access === "gratis" || p.access === "freemium"; }
 function linkOf(p){ return p.affiliateUrl || p.url; }
@@ -776,7 +787,18 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"
 })();
 
 function renderChips(){
-  document.getElementById("cat-chips").innerHTML = CATEGORIES.map(function(c){
+  var catBox = document.getElementById("cat-chips");
+  var accBox = document.getElementById("acc-chips");
+  if (catBox.children.length && accBox.children.length){
+    Array.prototype.forEach.call(catBox.children, function(btn){
+      btn.setAttribute("aria-pressed", String(state.cat === btn.getAttribute("data-cat")));
+    });
+    Array.prototype.forEach.call(accBox.children, function(btn){
+      btn.setAttribute("aria-pressed", String(state.acc === btn.getAttribute("data-acc")));
+    });
+    return;
+  }
+  catBox.innerHTML = CATEGORIES.map(function(c){
     return '<button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'+esc(c.label)+'</button>';
   }).join("");
   /* Baris Akses terpisah dari kategori, tidak menduplikasi chip di atas. */
@@ -786,7 +808,7 @@ function renderChips(){
     { id:"berbayar", label:"Berbayar" },
     { id:"nosignup", label:"Info tanpa daftar" }
   ];
-  document.getElementById("acc-chips").innerHTML = accs.map(function(a){
+  accBox.innerHTML = accs.map(function(a){
     return '<button type="button" class="chip" data-acc="'+a.id+'" aria-pressed="'+(state.acc===a.id)+'">'+esc(a.label)+'</button>';
   }).join("");
 }
@@ -844,12 +866,19 @@ function cardHtml(p, index, total){
 
 function render(){
   var list = PLATFORMS.filter(matches);
-  document.getElementById("grid").innerHTML = list.map(function(p, i){
-    return cardHtml(p, i, list.length);
+  var shown = list.slice(0, visibleLimit);
+  document.getElementById("grid").innerHTML = shown.map(function(p, i){
+    return cardHtml(p, i, shown.length);
   }).join("");
   document.getElementById("empty").hidden = list.length !== 0;
   document.getElementById("count-line").textContent =
-    list.length + " dari " + PLATFORMS.length + " platform & situs";
+    "Menampilkan " + shown.length + " dari " + list.length + " platform & situs";
+  var moreBtn = document.getElementById("load-more");
+  var remaining = list.length - shown.length;
+  moreBtn.hidden = remaining <= 0;
+  if (remaining > 0){
+    moreBtn.textContent = "Tampilkan lagi (" + Math.min(PAGE_SIZE, remaining) + " berikutnya)";
+  }
   renderChips();
 }
 
@@ -876,14 +905,31 @@ function render(){
   }).join("");
 })();
 
+var searchTimer = null;
 document.getElementById("q").addEventListener("input", function(e){
-  state.q = e.target.value.trim(); render();
+  var value = e.target.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(function(){
+    state.q = value.trim();
+    visibleLimit = PAGE_SIZE;
+    render();
+  }, 120);
+});
+document.getElementById("load-more").addEventListener("click", function(){
+  visibleLimit += PAGE_SIZE;
+  render();
+  /* Tombol tetap di DOM selama masih ada sisa, jadi fokus tidak hilang.
+     Saat semua sudah tampil tombol disembunyikan: pindahkan fokus ke
+     baris hitungan (aria-live) tanpa menggeser halaman. */
+  if (this.hidden){
+    document.getElementById("count-line").focus({ preventScroll: true });
+  }
 });
 document.addEventListener("click", function(e){
   var catBtn = e.target.closest("[data-cat]");
-  if (catBtn){ state.cat = catBtn.getAttribute("data-cat"); render(); return; }
+  if (catBtn){ state.cat = catBtn.getAttribute("data-cat"); visibleLimit = PAGE_SIZE; render(); return; }
   var accBtn = e.target.closest("[data-acc]");
-  if (accBtn){ state.acc = accBtn.getAttribute("data-acc"); render(); return; }
+  if (accBtn){ state.acc = accBtn.getAttribute("data-acc"); visibleLimit = PAGE_SIZE; render(); return; }
   var copyBtn = e.target.closest("[data-copy]");
   if (copyBtn){
     var url = copyBtn.getAttribute("data-copy");
@@ -904,6 +950,8 @@ document.addEventListener("click", function(e){
 });
 document.getElementById("reset").addEventListener("click", function(){
   state = { q:"", cat:"semua", acc:"semua" };
+  visibleLimit = PAGE_SIZE;
+  clearTimeout(searchTimer);
   document.getElementById("q").value = "";
   render();
 });
