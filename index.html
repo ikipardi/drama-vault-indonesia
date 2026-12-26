@@ -334,7 +334,7 @@
 
   /* ---------- Hero ---------- */
   .hero{border-bottom:1px solid var(--line);background:radial-gradient(720px 420px at 88% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 65%),var(--bg)}
-  .hero-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:56px;align-items:center;padding:56px 24px 72px}
+  .hero-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:56px;align-items:center;padding:56px 24px 40px}
   .pill{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
   .pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
   h1{font-size:clamp(2.35rem,5.4vw,4.25rem);line-height:1.03;letter-spacing:-.04em;font-weight:800;margin:16px 0 16px;max-width:11.5em}
@@ -367,42 +367,46 @@
   .index-row:hover{color:#ffb3a6}
   .index-row:hover .arrow{color:#ffb3a6}
   @media (max-width:860px){
-    .hero-in{grid-template-columns:1fr;gap:24px;padding:30px 16px 52px}
+    .hero-in{grid-template-columns:1fr;gap:24px;padding:30px 16px 28px}
     h1{font-size:2.2rem;margin:12px 0 12px}
     .hero p.lead{font-size:.98rem}
     .stats{margin-top:22px;padding-top:15px;gap:10px}
     .stat b{font-size:1.3rem}
     .stat span{font-size:.72rem}
     .hero-btns{margin-top:20px;gap:4px 18px}
-    .hero-index{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;padding:14px 18px;border-radius:18px}
+    /* Panel kategori disembunyikan di mobile (duplikat chip filter)
+       agar banner iklan di bawah hero terlihat tanpa scroll jauh. */
+    .hero-index{display:none}
     .index-row{min-height:42px;font-size:1rem;gap:9px;padding:9px 0;white-space:nowrap}
     .index-row:nth-child(5){grid-column:1/-1;border-bottom:0}
     .index-row .arrow{display:none}
   }
 
-  /* ---------- Search / filter ---------- */
-  .finder{margin-top:-34px;position:relative;z-index:5}
-  .finder-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 44px rgba(16,24,39,.10)}
-  .search-box{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:0 16px;min-height:52px}
+  /* ---------- Search / filter (sticky, kompak) ---------- */
+  .finder{margin-top:16px;position:sticky;top:68px;z-index:40;scroll-margin-top:68px}
+  .finder-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 14px 36px rgba(16,24,39,.10)}
+  .search-box{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:0 14px;min-height:46px}
   .search-box:focus-within{border-color:var(--ink-3);background:var(--surface)}
   .search-box svg{flex:none;color:var(--ink-3)}
-  .search-box input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;min-height:48px;outline:none;min-width:0}
+  .search-box input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;min-height:44px;outline:none;min-width:0}
   .search-box input::placeholder{color:var(--ink-3)}
-  .filter-row{display:flex;align-items:flex-start;gap:14px;margin-top:14px}
-  .filter-label{flex:none;width:78px;padding-top:10px;color:var(--ink-3);font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
-  .chip{min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:.9rem}
+  .filter-row{display:flex;align-items:flex-start;gap:12px;margin-top:10px}
+  .filter-label{flex:none;width:70px;padding-top:8px;color:var(--ink-3);font-size:.74rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+  .chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:.86rem}
   .chip:hover{border-color:var(--ink-3);color:var(--ink)}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-  .finder-note{margin:14px 0 0;color:var(--ink-3);font-size:.86rem}
+  /* Catatan di luar kartu sticky agar bar pencarian tetap kompak. */
+  .finder-note{margin:12px auto 0;color:var(--ink-3);font-size:.86rem}
   @media (max-width:640px){
-    .finder{margin-top:-28px}
-    .finder-card{padding:14px;border-radius:18px}
-    .filter-row{gap:10px}
-    .filter-label{width:70px;font-size:.72rem}
+    .finder{margin-top:14px;top:62px;scroll-margin-top:62px}
+    .finder-card{padding:10px 12px;border-radius:16px}
+    .search-box{min-height:44px;padding:0 12px}
+    .filter-row{gap:8px;margin-top:8px}
+    .filter-label{display:none}
     .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
     .chips::-webkit-scrollbar{display:none}
-    .chip{flex:none;padding:8px 13px;font-size:.88rem;white-space:nowrap}
+    .chip{flex:none;min-height:34px;padding:5px 11px;font-size:.84rem;white-space:nowrap}
   }
 
   /* ---------- Directory ---------- */
@@ -410,7 +414,7 @@
   .count-line{font-size:.82rem;font-weight:600;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:0 0 16px}
   .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
   .card[hidden]{display:none}
-  /* Kartu ke-37 ke atas disembunyikan sebelum paint pertama (hanya saat
+  /* Kartu ke-13 ke atas disembunyikan sebelum paint pertama (hanya saat
      JavaScript aktif) agar tidak ada lompatan layout saat script filter
      berjalan. Tanpa JavaScript semua 109 kartu tetap terbaca. Setelah
      render pertama, atribut hidden yang mengatur tampil/sembunyi. */
@@ -429,6 +433,33 @@
     .card,.card-wide,.card-solo,.card:last-child:nth-child(odd){grid-column:span 1}
     .card{padding:18px}
   }
+  /* Kartu gaya produk: area visual tetap 124px (ruang direservasi,
+     CLS 0) berisi logo platform besar di tile putih, di atas gradien
+     lembut sesuai kategori. Monogram inisial di belakang logo jadi
+     fallback kalau logo gagal dimuat / platform hanya ada di
+     Play Store, App Store, atau YouTube. */
+  .card-visual{
+    --hue:220;
+    position:relative;height:124px;border-radius:12px;margin-bottom:16px;
+    display:grid;place-items:center;overflow:hidden;
+    background:
+      radial-gradient(240px 150px at 88% 0%,hsla(var(--hue),72%,55%,.30),transparent 65%),
+      linear-gradient(135deg,hsla(var(--hue),72%,55%,.20),hsla(var(--hue),72%,55%,.06));
+  }
+  .card-visual.v-short{--hue:8}
+  .card-visual.v-k{--hue:252}
+  .card-visual.v-c{--hue:340}
+  .card-visual.v-j{--hue:202}
+  .card-visual.v-thai{--hue:152}
+  .card-visual.v-database{--hue:222}
+  .card-visual.v-berita{--hue:34}
+  .card-visual.v-info{--hue:182}
+  .card-tile{
+    position:relative;width:76px;height:76px;border-radius:20px;background:#fff;border:1px solid var(--line);
+    display:grid;place-items:center;box-shadow:0 10px 24px rgba(16,24,39,.16);
+  }
+  .card-mono{font-size:1.65rem;font-weight:800;letter-spacing:-.03em;color:hsl(var(--hue),58%,36%)}
+  .card-logo{position:absolute;inset:10px;width:56px;height:56px;object-fit:contain;border-radius:12px;background:#fff}
   .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
   .card-cat{font-size:.84rem;font-weight:600;color:var(--ink-3)}
   .badge-new{color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;flex:none}
@@ -439,9 +470,9 @@
   .badges span.free{color:var(--ink)}
   .badges span.note{color:var(--accent);font-weight:800}
   .card-btns{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}
-  .btn-visit{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;font-weight:800;text-decoration:none;color:var(--ink)}
-  .btn-visit:hover{color:var(--accent)}
-  .btn-copy{margin-left:auto;min-height:44px;padding:8px 12px;border:0;background:transparent;color:var(--ink-3);font-weight:600;border-radius:10px}
+  .btn-visit{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;transition:opacity .15s}
+  .btn-visit:hover{opacity:.86}
+  .btn-copy{flex:none;min-height:46px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:600;border-radius:999px}
   .btn-copy:hover{color:var(--ink);background:var(--surface-2)}
   .load-more-wrap{text-align:center;margin-top:28px}
   .btn-more{min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800}
@@ -488,6 +519,40 @@
   .ad-card p{margin:0 0 20px;color:var(--ink-2);font-size:.94rem;flex:1}
   .ad-cta{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;transition:opacity .15s}
   .ad-cta:hover{opacity:.86}
+  /* Slot ala AdSense, desain sendiri: banner lebar penuh di bawah hero
+     dan kartu sisipan (in-feed) di dalam grid direktori. Keduanya HTML
+     statis dengan min-height ter-reserve, jadi tidak ada layout shift. */
+  .ad-banner-wrap{margin-top:20px}
+  .ad-banner{
+    position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;
+    min-height:104px;padding:20px 26px;border-radius:20px;color:#fff;
+    background:
+      radial-gradient(420px 240px at 96% 0%,rgba(216,58,38,.75),transparent 62%),
+      linear-gradient(145deg,#1b2740 0%,#101827 62%,#0c111c 100%);
+    box-shadow:0 18px 40px rgba(16,24,39,.16);
+  }
+  .ad-banner-text{flex:1;min-width:0}
+  .ad-banner .ad-label{display:block;color:#ffb3a6;margin-bottom:6px}
+  .ad-banner-title{margin:0;font-size:1.28rem;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .ad-banner-note{margin:6px 0 0;color:rgba(255,255,255,.82);font-size:.86rem}
+  .ad-banner .ad-cta{flex:none;background:#d83a26;color:#fff}
+  @media (max-width:640px){
+    .ad-banner-wrap{margin-top:16px}
+    .ad-banner{flex-direction:column;align-items:flex-start;gap:14px;min-height:168px;padding:18px}
+    .ad-banner-title{font-size:1.14rem}
+  }
+  /* Iklan sisipan (in-feed) seukuran kartu direktori setelah kartu
+     ke-12: bukan article direktori dan tidak ikut terhitung 109.
+     Disembunyikan JS saat filter/pencarian aktif agar hasil direktori
+     tidak terganggu. Pada tampilan awal (12 kartu) ia ditaruh di
+     kolom tengah agar tidak yatim sendirian di baris terakhir. */
+  .ad-infeed{grid-column:span 2;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+  .ad-infeed[hidden]{display:none}
+  .ad-infeed-text{display:flex;flex-direction:column;flex:1}
+  .ad-infeed .ad-label{display:block}
+  @media (min-width:1021px){.ad-infeed-center{grid-column:3/span 2}}
+  @media (max-width:1020px){.ad-infeed{grid-column:span 1}}
+  @media (max-width:600px){.ad-infeed{grid-column:span 1}}
   footer{border-top:1px solid var(--line);margin-top:56px;padding:32px 0 44px;color:var(--ink-2);font-size:.92rem}
   footer .f-brand{font-weight:800;color:var(--ink);font-size:1.05rem;letter-spacing:-.02em}
   footer p{margin:8px 0;max-width:52rem}
@@ -543,6 +608,19 @@
   </div>
 </div>
 
+<!-- Banner iklan afiliasi tepat di bawah hero, sebelum filter/direktori,
+     agar langsung terlihat seperti slot AdSense. Desain sendiri. -->
+<div class="wrap ad-banner-wrap">
+  <aside class="ad-banner" aria-label="Iklan afiliasi Klook">
+    <div class="ad-banner-text">
+      <span class="ad-label">Iklan afiliasi · Klook</span>
+      <p class="ad-banner-title">Jalan ke lokasi drama favoritmu — atraksi, tur &amp; eSIM Korea, China, Thailand</p>
+      <p class="ad-banner-note">Kalau kamu belanja lewat link ini, kami bisa dapat komisi tanpa biaya tambahan untukmu.</p>
+    </div>
+    <a class="ad-cta" href="https://atid.me/go/MKgAyi5Y?sub_id=dramavault-klook" target="_blank" rel="sponsored noopener" aria-label="Lihat atraksi, tur, dan eSIM di Klook (iklan afiliasi), membuka tab baru">Lihat di Klook ↗</a>
+  </aside>
+</div>
+
 <div class="wrap finder" id="direktori">
   <div class="finder-card" role="search">
     <label class="search-box">
@@ -573,20 +651,24 @@
       <button type="button" class="chip" data-acc="nosignup" aria-pressed="false">Info tanpa daftar</button>
       </div>
     </div>
-    <p class="finder-note">Semua tautan resmi dan membuka tab baru; yang wilayahnya terbatas diberi label di kartunya. Katalog, harga, dan subtitle per judul bisa berubah — cek di situs resminya.</p>
   </div>
 </div>
+<p class="wrap finder-note">Semua tautan direktori resmi dan membuka tab baru; yang wilayahnya terbatas diberi label di kartunya, dan yang berlabel “Iklan afiliasi” adalah iklan. Katalog, harga, dan subtitle per judul bisa berubah — cek di situs resminya.</p>
 
 <main class="wrap">
   <section aria-labelledby="direktori-title">
     <h2 id="direktori-title">Direktori 109 platform resmi</h2>
-    <p class="count-line" id="count-line" aria-live="polite" tabindex="-1">109 platform &amp; situs resmi</p>
+    <p class="count-line" id="count-line" aria-live="polite" tabindex="-1">Menampilkan 12 dari 109 platform &amp; situs</p>
     <!-- 109 kartu di bawah ini HTML statis (prerender) agar terbaca crawler
          dan pengunjung tanpa JavaScript. JavaScript hanya menyembunyikan /
          menampilkan kartu untuk filter, pencarian, dan tombol Tampilkan lagi.
-         Semua href adalah tautan resmi platform (affiliateUrl kosong). -->
+         Semua href kartu direktori adalah tautan resmi platform. Satu kartu
+         berlabel "Iklan afiliasi" (Traveloka, setelah kartu ke-12) adalah
+         sisipan iklan: bukan article direktori, tidak terhitung 109, dan
+         disembunyikan saat filter/pencarian aktif. -->
     <div class="grid" id="grid">
     <article class="card" data-cats="short sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Me</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -600,6 +682,7 @@
       </div>
     </article>
     <article class="card" data-cats="short sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Dr</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -613,6 +696,7 @@
       </div>
     </article>
     <article class="card" data-cats="short sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Re</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -626,6 +710,7 @@
       </div>
     </article>
     <article class="card" data-cats="k c j thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.viu.com&amp;sz=128" alt="Logo Viu" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -638,6 +723,7 @@
       </div>
     </article>
     <article class="card" data-cats="c k thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">Iq</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.iq.com&amp;sz=128" alt="Logo iQIYI" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin · K-Drama · Drama Thailand</span>
       </div>
@@ -650,6 +736,7 @@
       </div>
     </article>
     <article class="card" data-cats="c k j thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">We</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=wetv.vip&amp;sz=128" alt="Logo WeTV" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin · K-Drama · J-Drama · Drama Thailand</span>
       </div>
@@ -662,6 +749,7 @@
       </div>
     </article>
     <article class="card" data-cats="k c j thai sub" data-access="berbayar" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ne</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.netflix.com&amp;sz=128" alt="Logo Netflix" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -674,6 +762,7 @@
       </div>
     </article>
     <article class="card" data-cats="k j sub" data-access="berbayar" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Di</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=disneyplus.com&amp;sz=128" alt="Logo Disney+" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · J-Drama</span>
       </div>
@@ -686,6 +775,7 @@
       </div>
     </article>
     <article class="card" data-cats="k j sub" data-access="berbayar" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">PV</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.primevideo.com&amp;sz=128" alt="Logo Prime Video" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · J-Drama</span>
       </div>
@@ -698,6 +788,7 @@
       </div>
     </article>
     <article class="card" data-cats="k c j thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.vidio.com&amp;sz=128" alt="Logo Vidio" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -710,6 +801,7 @@
       </div>
     </article>
     <article class="card" data-cats="thai k" data-access="gratis" data-keywords="sub indo">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">Tr</span></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand · K-Drama</span>
       </div>
@@ -722,6 +814,7 @@
       </div>
     </article>
     <article class="card" data-cats="k sub" data-access="berbayar" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">HM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.hbomax.com&amp;sz=128" alt="Logo HBO Max" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -733,7 +826,20 @@
         <button type="button" class="btn-copy" data-copy="https://www.hbomax.com" aria-label="Salin link HBO Max">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="k j" data-access="berbayar" data-keywords="sub indo">
+    <!-- Iklan sisipan (in-feed) setelah kartu direktori ke-12. Bukan
+         article direktori, tidak terhitung 109; JS menyembunyikannya
+         saat filter/pencarian bukan "Semua". -->
+    <div class="ad-card ad-infeed" id="ad-infeed" aria-label="Iklan afiliasi Traveloka">
+      <div class="card-visual v-info"><span class="card-tile"><span class="card-mono" aria-hidden="true">Tr</span></span></div>
+      <div class="ad-infeed-text">
+        <span class="ad-label">Iklan afiliasi · Traveloka</span>
+        <h3>eSIM &amp; hotel buat trip berikutnya</h3>
+        <p>Pesan eSIM, hotel, dan tiket perjalanan di Traveloka buat trip ke Korea, China, Thailand, dan negara drama favoritmu. Belanja lewat link ini bisa memberi kami komisi tanpa biaya tambahan untukmu.</p>
+        <a class="ad-cta" href="https://atid.me/go/i3Fh6cxU?sub_id=dramavault-traveloka" target="_blank" rel="sponsored noopener" aria-label="Lihat eSIM, hotel, dan tiket perjalanan di Traveloka (iklan afiliasi), membuka tab baru">Lihat di Traveloka ↗</a>
+      </div>
+    </div>
+    <article class="card is-deferred" data-cats="k j" data-access="berbayar" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">AT</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=tv.apple.com&amp;sz=128" alt="Logo Apple TV" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · J-Drama</span>
       </div>
@@ -745,7 +851,8 @@
         <button type="button" class="btn-copy" data-copy="https://tv.apple.com/id?l=id" aria-label="Salin link Apple TV">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="k j thai sub" data-access="freemium" data-keywords="sub indo">
+    <article class="card is-deferred" data-cats="k j thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ca</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.catchplay.com&amp;sz=128" alt="Logo CATCHPLAY+" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · J-Drama · Drama Thailand</span>
       </div>
@@ -757,7 +864,8 @@
         <button type="button" class="btn-copy" data-copy="https://www.catchplay.com/id/home" aria-label="Salin link CATCHPLAY+">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="k c thai sub" data-access="freemium" data-keywords="sub indo">
+    <article class="card is-deferred" data-cats="k c thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Kl</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=klikfilm.com&amp;sz=128" alt="Logo KlikFilm" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · Drama Thailand</span>
       </div>
@@ -769,7 +877,8 @@
         <button type="button" class="btn-copy" data-copy="https://klikfilm.com" aria-label="Salin link KlikFilm">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="j c sub" data-access="freemium" data-keywords="sub indo">
+    <article class="card is-deferred" data-cats="j c sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-j"><span class="card-tile"><span class="card-mono" aria-hidden="true">Bs</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.bilibili.tv&amp;sz=128" alt="Logo Bstation" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">J-Drama · Dracin</span>
       </div>
@@ -781,7 +890,8 @@
         <button type="button" class="btn-copy" data-copy="https://www.bilibili.tv/id/anime" aria-label="Salin link Bstation">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="database info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+    <article class="card is-deferred" data-cats="database info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-database"><span class="card-tile"><span class="card-mono" aria-hidden="true">My</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=mydramalist.com&amp;sz=128" alt="Logo MyDramaList" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -793,7 +903,8 @@
         <button type="button" class="btn-copy" data-copy="https://mydramalist.com/" aria-label="Salin link MyDramaList">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="database info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+    <article class="card is-deferred" data-cats="database info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-database"><span class="card-tile"><span class="card-mono" aria-hidden="true">As</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=asianwiki.com&amp;sz=128" alt="Logo AsianWiki" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -805,7 +916,8 @@
         <button type="button" class="btn-copy" data-copy="https://asianwiki.com" aria-label="Salin link AsianWiki">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="berita info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+    <article class="card is-deferred" data-cats="berita info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">So</span></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -817,7 +929,8 @@
         <button type="button" class="btn-copy" data-copy="https://www.soompi.com" aria-label="Salin link Soompi">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="database berita info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+    <article class="card is-deferred" data-cats="database berita info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-database"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ha</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.hancinema.net&amp;sz=128" alt="Logo HanCinema" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Database Drama · Berita Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -829,7 +942,8 @@
         <button type="button" class="btn-copy" data-copy="https://www.hancinema.net" aria-label="Salin link HanCinema">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Sh</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -841,7 +955,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=live.shorttv.apps" aria-label="Salin link ShortMax">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Go</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -853,7 +968,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details/GoodShort_Movies_Dramas?id=com.newreading.goodreels&amp;hl=en_AU" aria-label="Salin link GoodShort">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short c k j thai" data-access="freemium">
+    <article class="card is-deferred" data-cats="short c k j thai" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Fl</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama · Dracin · K-Drama · J-Drama · Drama Thailand</span>
       </div>
@@ -865,7 +981,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.aytech.flextv&amp;hl=en_SG" aria-label="Salin link FlexTV">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Dr</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -877,7 +994,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.dramawave.app" aria-label="Salin link DramaWave">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ne</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -889,7 +1007,8 @@
         <button type="button" class="btn-copy" data-copy="https://apps.apple.com/fr/app/netshort-popular-dramas-tv/id6504849169?l=en-GB" aria-label="Salin link NetShort">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Pi</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -901,7 +1020,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.ss.android.ttmd.video&amp;hl=en" aria-label="Salin link PineDrama">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Fr</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -913,7 +1033,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details/FreeReels_Dramas_Reels?id=com.freereels.app&amp;hl=en_US" aria-label="Salin link FreeReels">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mo</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -925,7 +1046,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.changdu.mobovideo" aria-label="Salin link MoboReels">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">MD</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -937,7 +1059,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.dashdramas&amp;listing=mafia_gamble&amp;hl=en_US" aria-label="Salin link My Drama">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Dr</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -949,7 +1072,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.stary.dreamshort&amp;hl=en" aria-label="Salin link DreameShort">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ca</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -961,7 +1085,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.inkitt.app.galateatv.android&amp;hl=en_US" aria-label="Salin link CandyJar (Inkitt)">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Fl</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -973,7 +1098,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.zyhwplatform.shortplay&amp;hl=en&amp;gl=us" aria-label="Salin link FlickReels">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">KT</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -985,7 +1111,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.kwshortvideo.kalostv" aria-label="Salin link Kalos TV">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">KT</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -997,7 +1124,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.vlv.aravali.reels" aria-label="Salin link Kuku TV">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short" data-access="freemium">
+    <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Id</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -1009,7 +1137,8 @@
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.gooddrama.idrama&amp;hl=en_ZA" aria-label="Salin link iDrama">Salin</button>
       </div>
     </article>
-    <article class="card" data-cats="short sub" data-access="freemium" data-keywords="sub indo">
+    <article class="card is-deferred" data-cats="short sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">VS</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -1022,6 +1151,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Fl</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.flareflow.tv&amp;sz=128" alt="Logo FlareFlow" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -1034,6 +1164,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="gratis">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Me</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -1046,6 +1177,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">To</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -1058,6 +1190,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mi</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -1070,6 +1203,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short k" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama · K-Drama</span>
       </div>
@@ -1082,6 +1216,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short k" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">LS</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama · K-Drama</span>
       </div>
@@ -1094,6 +1229,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short c sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Sh</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama · Dracin</span>
       </div>
@@ -1106,6 +1242,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="gratis">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mi</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -1118,6 +1255,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="gratis">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Fr</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -1130,6 +1268,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short j k" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Bu</span></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama · J-Drama · K-Drama</span>
       </div>
@@ -1142,6 +1281,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short thai" data-access="freemium">
+      <div class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Si</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=siamsun.ai&amp;sz=128" alt="Logo SiamSun" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Short Drama · Drama Thailand</span>
       </div>
@@ -1154,6 +1294,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k c sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.visionplus.id&amp;sz=128" alt="Logo Vision+" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin</span>
       </div>
@@ -1166,6 +1307,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Rc</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.rctiplus.com&amp;sz=128" alt="Logo RCTI+" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1178,6 +1320,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ge</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=genflix.co.id&amp;sz=128" alt="Logo Genflix" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Drama Thailand</span>
       </div>
@@ -1190,6 +1333,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="freemium">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">MT</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.telkomsel.com&amp;sz=128" alt="Logo MAXStream TV" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1202,6 +1346,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="freemium">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Cu</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.cubmu.com&amp;sz=128" alt="Logo CubMu" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1214,6 +1359,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k c j thai sub" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">RV</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.viki.com&amp;sz=128" alt="Logo Rakuten Viki" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -1226,6 +1372,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ma</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=w.mgtv.com&amp;sz=128" alt="Logo MangoTV (International)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin</span>
       </div>
@@ -1238,6 +1385,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c k j" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">Yo</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=youku.tv&amp;sz=128" alt="Logo YOUKU (International)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin · K-Drama · J-Drama</span>
       </div>
@@ -1250,6 +1398,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai k j" data-access="freemium" data-keywords="sub indo">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ga</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.gagaoolala.com&amp;sz=128" alt="Logo GagaOOLala" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand · K-Drama · J-Drama</span>
       </div>
@@ -1262,6 +1411,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k thai j" data-access="berbayar">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">He</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=heavenly.tv&amp;sz=128" alt="Logo Heavenly" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Drama Thailand · J-Drama</span>
       </div>
@@ -1274,6 +1424,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="berbayar">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ko</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kocowa.com&amp;sz=128" alt="Logo KOCOWA+" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1286,6 +1437,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="freemium">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">On</span></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1298,6 +1450,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai" data-access="freemium">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">CP</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=ch3plus.com&amp;sz=128" alt="Logo CH3 Plus (3Plus)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand</span>
       </div>
@@ -1310,6 +1463,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai" data-access="freemium">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">On</span></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand</span>
       </div>
@@ -1322,6 +1476,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k c thai" data-access="berbayar">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mo</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.monomax.me&amp;sz=128" alt="Logo MONOMAX" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · Drama Thailand</span>
       </div>
@@ -1334,6 +1489,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k c j thai" data-access="freemium">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">DE</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.dimsum.my&amp;sz=128" alt="Logo dimsum entertainment" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -1346,6 +1502,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c k" data-access="freemium">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">To</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.tonton.com.my&amp;sz=128" alt="Logo tonton" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin · K-Drama</span>
       </div>
@@ -1358,6 +1515,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k info" data-access="gratis">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">KW</span></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -1370,6 +1528,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">KW</span></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1382,6 +1541,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="gratis">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mb</span></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1394,6 +1554,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="gratis">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">JD</span></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1406,6 +1567,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="gratis">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">TD</span></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1418,6 +1580,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k info" data-access="gratis">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">ED</span></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -1430,6 +1593,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k berita info" data-access="gratis">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">CE</span></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama · Berita Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -1442,6 +1606,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="gratis">
+      <div class="card-visual v-k"><span class="card-tile"><span class="card-mono" aria-hidden="true">SD</span></span></div>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1454,6 +1619,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c" data-access="gratis">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">TV</span></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin</span>
       </div>
@@ -1466,6 +1632,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">YI</span></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin</span>
       </div>
@@ -1478,6 +1645,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c" data-access="gratis">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">MD</span></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin</span>
       </div>
@@ -1490,6 +1658,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">MI</span></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin</span>
       </div>
@@ -1502,6 +1671,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c" data-access="gratis">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">CH</span></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin</span>
       </div>
@@ -1514,6 +1684,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">HT</span></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin</span>
       </div>
@@ -1526,6 +1697,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c" data-access="gratis">
+      <div class="card-visual v-c"><span class="card-tile"><span class="card-mono" aria-hidden="true">CM</span></span></div>
       <div class="card-top">
         <span class="card-cat">Dracin</span>
       </div>
@@ -1538,6 +1710,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="j" data-access="gratis">
+      <div class="card-visual v-j"><span class="card-tile"><span class="card-mono" aria-hidden="true">FT</span></span></div>
       <div class="card-top">
         <span class="card-cat">J-Drama</span>
       </div>
@@ -1550,6 +1723,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="j sub" data-access="gratis" data-keywords="sub indo">
+      <div class="card-visual v-j"><span class="card-tile"><span class="card-mono" aria-hidden="true">TT</span></span></div>
       <div class="card-top">
         <span class="card-cat">J-Drama</span>
       </div>
@@ -1562,6 +1736,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai" data-access="gratis">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">GO</span></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand</span>
       </div>
@@ -1574,6 +1749,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai" data-access="gratis">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ch</span></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand</span>
       </div>
@@ -1586,6 +1762,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai" data-access="gratis">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">On</span></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand</span>
       </div>
@@ -1598,6 +1775,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai" data-access="gratis">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ch</span></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand</span>
       </div>
@@ -1610,6 +1788,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai" data-access="gratis">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">Wo</span></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand</span>
       </div>
@@ -1622,6 +1801,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai" data-access="gratis">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ch</span></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand</span>
       </div>
@@ -1634,6 +1814,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai" data-access="gratis">
+      <div class="card-visual v-thai"><span class="card-tile"><span class="card-mono" aria-hidden="true">SW</span></span></div>
       <div class="card-top">
         <span class="card-cat">Drama Thailand</span>
       </div>
@@ -1646,6 +1827,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database k c j thai info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-database"><span class="card-tile"><span class="card-mono" aria-hidden="true">TM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.themoviedb.org&amp;sz=128" alt="Logo The Movie Database (TMDB)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Database Drama · K-Drama · Dracin · J-Drama · Drama Thailand · Info &amp; Jadwal Tayang</span>
       </div>
@@ -1658,6 +1840,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database k c j thai" data-access="freemium" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-database"><span class="card-tile"><span class="card-mono" aria-hidden="true">Im</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.imdb.com&amp;sz=128" alt="Logo IMDb" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Database Drama · K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -1670,6 +1853,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="info database k c j thai" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-info"><span class="card-tile"><span class="card-mono" aria-hidden="true">JI</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.justwatch.com&amp;sz=128" alt="Logo JustWatch Indonesia" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Info &amp; Jadwal Tayang · Database Drama · K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -1682,6 +1866,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database info k c j thai" data-access="freemium" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-database"><span class="card-tile"><span class="card-mono" aria-hidden="true">Tr</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=trakt.tv&amp;sz=128" alt="Logo Trakt" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang · K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -1694,6 +1879,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database info k c j thai" data-access="freemium" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-database"><span class="card-tile"><span class="card-mono" aria-hidden="true">Tv</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.tvmaze.com&amp;sz=128" alt="Logo TVmaze" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang · K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -1706,6 +1892,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-database"><span class="card-tile"><span class="card-mono" aria-hidden="true">KM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kmdb.or.kr&amp;sz=128" alt="Logo Korean Movie Database (KMDb)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Database Drama · K-Drama</span>
       </div>
@@ -1718,6 +1905,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database c k j" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-database"><span class="card-tile"><span class="card-mono" aria-hidden="true">DM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=movie.douban.com&amp;sz=128" alt="Logo Douban Movie" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Database Drama · Dracin · K-Drama · J-Drama</span>
       </div>
@@ -1730,6 +1918,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database j berita info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-database"><span class="card-tile"><span class="card-mono" aria-hidden="true">EC</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=eiga.com&amp;sz=128" alt="Logo Eiga.com (映画.com)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Database Drama · J-Drama · Berita Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -1742,6 +1931,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">Kp</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kpopmap.com&amp;sz=128" alt="Logo Kpopmap" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -1754,6 +1944,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">YN</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=en.yna.co.kr&amp;sz=128" alt="Logo Yonhap News Agency (English)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama</span>
       </div>
@@ -1766,6 +1957,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">TK</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.koreaherald.com&amp;sz=128" alt="Logo The Korea Herald" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama</span>
       </div>
@@ -1778,6 +1970,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">SE</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=ent.sina.com.cn&amp;sz=128" alt="Logo Sina Entertainment (新浪娱乐)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · Dracin</span>
       </div>
@@ -1790,6 +1983,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">TE</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=ent.qq.com&amp;sz=128" alt="Logo Tencent Entertainment (腾讯娱乐)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · Dracin</span>
       </div>
@@ -1802,6 +1996,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita c database" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">1M</span></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · Dracin · Database Drama</span>
       </div>
@@ -1814,6 +2009,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita j" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">Na</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=natalie.mu&amp;sz=128" alt="Logo Natalie (ナタリー)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · J-Drama</span>
       </div>
@@ -1826,6 +2022,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita j k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mo</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=mdpr.jp&amp;sz=128" alt="Logo Modelpress (モデルプレス)" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · J-Drama · K-Drama</span>
       </div>
@@ -1838,6 +2035,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita thai" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">Da</span></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · Drama Thailand</span>
       </div>
@@ -1850,6 +2048,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k c info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">KC</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kapanlagi.com&amp;sz=128" alt="Logo KapanLagi.com" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama · Dracin · Info &amp; Jadwal Tayang</span>
       </div>
@@ -1862,6 +2061,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">In</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.insertlive.com&amp;sz=128" alt="Logo InsertLive" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama · Dracin</span>
       </div>
@@ -1874,6 +2074,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">De</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=hot.detik.com&amp;sz=128" alt="Logo detikHOT" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama · Dracin</span>
       </div>
@@ -1886,6 +2087,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k c thai" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
+      <div class="card-visual v-berita"><span class="card-tile"><span class="card-mono" aria-hidden="true">IT</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.idntimes.com&amp;sz=128" alt="Logo IDN Times" width="56" height="56" loading="lazy" decoding="async"></span></div>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama · Dracin · Drama Thailand</span>
       </div>
@@ -2017,7 +2219,7 @@
 <footer>
   <div class="wrap">
     <div class="f-brand">Drama Vault Indonesia</div>
-    <p>Direktori ini disusun oleh Info Kdrama &amp; Info Dracin. Tautan direktori mengarah ke situs resmi masing-masing platform dan membuka tab baru; tautan di section “Habis nonton, lanjut jalan-jalan” adalah iklan afiliasi. Kami bukan pemilik platform-platform tersebut; katalog, harga, dan ketersediaan subtitle mengikuti ketentuan tiap platform.</p>
+    <p>Direktori ini disusun oleh Info Kdrama &amp; Info Dracin. Tautan direktori mengarah ke situs resmi masing-masing platform dan membuka tab baru; tautan berlabel “Iklan afiliasi” — banner di bawah hero, sisipan di direktori, dan section “Habis nonton, lanjut jalan-jalan” — adalah iklan afiliasi. Kami bukan pemilik platform-platform tersebut; katalog, harga, dan ketersediaan subtitle mengikuti ketentuan tiap platform.</p>
     <p>Terakhir diperiksa: 27 Desember 2026.</p>
   </div>
 </footer>
@@ -2032,11 +2234,16 @@
    ditambah data-keywords bila ada.
    ============================================================ */
 var state = { q:"", cat:"semua", acc:"semua" };
-/* Tampil bertahap: awal 36 kartu, tombol menambah 36 tiap klik.
+/* Tampil bertahap: awal 12 kartu, tombol menambah 12 tiap klik,
+   agar halaman tidak capek di-scroll. Filter/pencarian tetap
+   bekerja atas 109 kartu dan reset ke 12 saat berubah.
    Tanpa JavaScript semua 109 kartu tetap terbaca. */
-var PAGE_SIZE = 36;
+var PAGE_SIZE = 12;
 var visibleLimit = PAGE_SIZE;
-var cards = Array.prototype.slice.call(document.querySelectorAll("#grid .card"));
+/* Hanya article direktori yang dihitung; kartu iklan sisipan
+   (#ad-infeed) bukan .card dan tidak masuk hitungan 109. */
+var cards = Array.prototype.slice.call(document.querySelectorAll("#grid article.card"));
+var adInfeed = document.getElementById("ad-infeed");
 
 function isFreeStart(card){
   var access = card.getAttribute("data-access");
@@ -2069,15 +2276,28 @@ function updateChips(){
 function render(){
   var list = cards.filter(matches);
   var shown = list.slice(0, visibleLimit);
+  /* Iklan sisipan hanya tampil pada tampilan bawaan (semua kategori,
+     semua akses, tanpa pencarian) agar tidak mengganggu hasil filter,
+     dan tidak ikut hitungan "12 dari 109". Seukuran kartu direktori
+     setelah kartu ke-12; pada tampilan awal ia di kolom tengah, dan
+     setelah Tampilkan lagi ia dihitung sebagai item grid untuk
+     keseimbangan baris terakhir. */
+  var adVisible = !state.q && state.cat === "semua" && state.acc === "semua";
+  if (adInfeed){
+    adInfeed.hidden = !adVisible;
+    adInfeed.classList.toggle("ad-infeed-center", adVisible && shown.length === 12);
+  }
+  var adInGrid = adVisible && shown.length > 12;
   cards.forEach(function(card){ card.hidden = true; });
   shown.forEach(function(card, index){
     card.hidden = false;
     /* Baris terakhir dibuat seimbang: tidak ada kartu yatim sendirian. */
     card.classList.remove("card-wide", "card-solo");
-    var total = shown.length;
+    var total = shown.length + (adInGrid ? 1 : 0);
+    var pos = index + (adInGrid && index >= 12 ? 1 : 0);
     if (total === 1) card.classList.add("card-solo");
-    else if (total % 3 === 2 && index >= total - 2) card.classList.add("card-wide");
-    else if (total % 3 === 1 && total >= 4 && index >= total - 4) card.classList.add("card-wide");
+    else if (total % 3 === 2 && pos >= total - 2) card.classList.add("card-wide");
+    else if (total % 3 === 1 && total >= 4 && pos >= total - 4) card.classList.add("card-wide");
   });
   document.getElementById("empty").hidden = list.length !== 0;
   document.getElementById("count-line").textContent =
@@ -2143,6 +2363,14 @@ document.getElementById("reset").addEventListener("click", function(){
   clearTimeout(searchTimer);
   document.getElementById("q").value = "";
   render();
+});
+
+/* Logo platform yang gagal dimuat disembunyikan; monogram inisial
+   di belakangnya tetap tampil, jadi kartu tidak pernah kosong. */
+Array.prototype.forEach.call(document.querySelectorAll(".card-logo"), function(img){
+  var drop = function(){ img.remove(); };
+  if (img.complete && img.naturalWidth === 0) drop();
+  else img.addEventListener("error", drop);
 });
 
 render();
