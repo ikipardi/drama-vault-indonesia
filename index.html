@@ -289,7 +289,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  #atas,#direktori,#iklan,#baru,#faq,#update{scroll-margin-top:76px}
+  #atas{scroll-margin-top:0}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   body{
     margin:0; background:var(--bg); color:var(--ink);
@@ -382,41 +382,50 @@
     .index-row .arrow{display:none}
   }
 
-  /* ---------- Search / filter (sticky, satu baris ramping) ----------
-     Panel hanya setinggi satu baris (~62px) di bawah topbar agar tidak
-     menutupi kartu/tombol saat scroll: search di kiri, semua chip
-     kategori + akses dalam satu strip geser menyamping. Background
-     solid menutup celah di sekeliling kartu panel. */
-  .finder{margin-top:12px;padding-top:8px;padding-bottom:10px;position:sticky;top:60px;z-index:40;scroll-margin-top:60px;background:var(--bg)}
-  .finder-card{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:0 10px 28px rgba(16,24,39,.10)}
-  .search-box{flex:0 1 300px;display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:0 14px;min-height:44px;min-width:0}
+  /* ---------- Search / filter (sticky, dua baris) ----------
+     Baris pertama: search + chip kategori + sortir. Baris kedua: chip
+     akses mulai dari tepi kiri ("Semua akses" tampil utuh, tidak
+     terpotong di ujung strip kategori). Masing-masing baris chip
+     digeser menyamping sendiri-sendiri, jadi kategori tetap bisa
+     diakses saat panel sticky. Background solid menutup celah di
+     sekeliling kartu panel. */
+  .finder{margin-top:12px;padding-top:8px;padding-bottom:10px;position:sticky;top:60px;z-index:40;background:var(--bg)}
+  .finder-card{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) auto;grid-template-areas:"search cat sort" "acc acc acc";align-items:center;gap:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:0 10px 28px rgba(16,24,39,.10)}
+  .search-box{grid-area:search;display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:0 14px;min-height:44px;min-width:0}
   .search-box:focus-within{border-color:var(--ink-3);background:var(--surface)}
   .search-box svg{flex:none;color:var(--ink-3)}
   .search-box input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;min-height:42px;outline:none;min-width:0}
   .search-box input::placeholder{color:var(--ink-3)}
-  .filter-scroll{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filter-scroll{min-width:0;display:flex;align-items:center;overflow-x:auto;padding:2px;scroll-padding-inline:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .filter-scroll::-webkit-scrollbar{display:none}
+  .cat-scroll{grid-area:cat}
+  .acc-scroll{grid-area:acc}
   .chips{display:flex;flex-wrap:nowrap;gap:6px;flex:none}
-  #acc-chips{border-left:1px solid var(--line);padding-left:8px;margin-left:2px}
   .chip{flex:none;min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:.86rem;white-space:nowrap}
   .chip:hover{border-color:var(--ink-3);color:var(--ink)}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .finder-card .sort-box{grid-area:sort}
   /* Catatan di luar kartu sticky agar bar pencarian tetap kompak. */
   .finder-note{margin:12px auto 0;color:var(--ink-3);font-size:.86rem}
   @media (max-width:640px){
-    .finder{margin-top:10px;top:56px;scroll-margin-top:56px}
-    .finder-card{gap:8px;padding:8px;border-radius:14px}
-    .search-box{flex:0 1 168px;padding:0 12px}
+    .finder{margin-top:10px;top:56px}
+    /* Mobile tetap dua baris: search ringkas + kategori di baris
+       pertama, akses + sortir di baris kedua. Chip pertama tiap
+       baris ("Semua" dan "Semua akses") tampil utuh. */
+    .finder-card{grid-template-columns:minmax(116px,38%) minmax(0,1fr) auto;grid-template-areas:"search cat cat" "acc acc sort";gap:8px;padding:8px;border-radius:14px}
+    .search-box{gap:7px;padding:0 11px}
+    .search-box input{font-size:.95rem}
     .chip{min-height:44px;padding:5px 11px;font-size:.84rem}
   }
 
   /* ---------- Directory ---------- */
   main section{padding:44px 0 4px}
-  /* Ruang aman di bawah topbar (60px) + panel sticky satu baris (~80px)
-     agar anchor/hasil filter tidak tertutup panel. */
-  main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:152px}
+  /* Ruang aman di bawah topbar (60px) + panel sticky dua baris
+     (~132px) agar anchor/hasil filter tidak tertutup panel.
+     JavaScript menghitung offset dari tinggi nyata kedua bar. */
+  main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:204px}
   @media (max-width:640px){
-    main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:144px}
+    main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:188px}
   }
   .count-line{font-size:.82rem;font-weight:600;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:0 0 16px}
   .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
@@ -587,9 +596,11 @@
   footer p{margin:8px 0;max-width:52rem}
 
   /* ---------- Betah: mood picker, rak pilihan, detail, favorit, banding ---------- */
-  #malam-ini,#pilihan{scroll-margin-top:148px}
-  #baru,#faq,#iklan,#update{scroll-margin-top:148px}
-  @media (max-width:640px){#malam-ini,#pilihan,#baru,#faq,#iklan,#update{scroll-margin-top:140px}}
+  /* Fallback anchor tanpa JavaScript: judul section mendarat di bawah
+     topbar + panel filter sticky dua baris. Dengan JavaScript offset
+     dihitung dari tinggi nyata kedua bar (lihat scrollToAnchor). */
+  #malam-ini,#pilihan,#baru,#faq,#iklan,#update{scroll-margin-top:204px}
+  @media (max-width:640px){#malam-ini,#pilihan,#baru,#faq,#iklan,#update{scroll-margin-top:188px}}
   .badges{gap:6px}
   .badges span{background:var(--surface-2);border-radius:999px;padding:4px 10px;font-size:.8rem}
   .badges span:not(:last-child)::after{content:none}
@@ -681,12 +692,9 @@
   }
 
   @media (max-width:640px){
-    .finder-card{flex-wrap:wrap}
-    .search-box{flex:1 1 auto}
-    .sort-box select{max-width:132px}
-    .filter-scroll{order:3;flex:1 1 100%}
-    #malam-ini,#pilihan,#baru,#faq,#iklan,#update{scroll-margin-top:196px}
-    main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:196px}
+    .sort-box select{max-width:134px;font-size:.82rem;padding:6px 8px}
+    #malam-ini,#pilihan,#baru,#faq,#iklan,#update{scroll-margin-top:188px}
+    main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:188px}
     .compare-bar{width:calc(100% - 24px);border-radius:20px;padding:12px 14px}
     .compare-bar .cb-names{flex:1 1 100%;text-align:center}
     .compare-bar button{flex:1}
@@ -805,7 +813,7 @@
      tanpa mengarang judul, harga, atau rating. -->
 <div class="wrap">
   <section class="mood" id="malam-ini" aria-labelledby="malam-title">
-    <h2 id="malam-title">Nonton apa malam ini?</h2>
+    <h2 id="malam-title" tabindex="-1">Nonton apa malam ini?</h2>
     <p class="sec-lead">Pilih suasananya, kami pilihkan 3 platform resmi dari direktori yang paling cocok. Kurang sreg? Acak lagi saja.</p>
     <div class="mood-chips" role="group" aria-label="Pilih suasana">
       <button type="button" class="mood-chip" data-mood="baper" aria-pressed="true">Baper romantis</button>
@@ -821,13 +829,17 @@
   </section>
 </div>
 
-<div class="wrap finder" id="direktori">
+<!-- Panel filter sticky SENGAJA tanpa id anchor: target #direktori
+     adalah section direktori di bawah, bukan panel ini. Anchor ke
+     elemen sticky dianggap browser sudah terlihat di atas, sehingga
+     klik "Direktori" dari footer tidak menggeser halaman. -->
+<div class="wrap finder">
   <div class="finder-card" role="search">
     <label class="search-box">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="q" type="search" placeholder="Cari platform…" aria-label="Cari platform, contoh melolo, dramabox, viki, gratis">
+      <input id="q" type="search" placeholder="Cari…" aria-label="Cari platform, contoh melolo, dramabox, viki, gratis">
     </label>
-    <div class="filter-scroll">
+    <div class="filter-scroll cat-scroll">
       <div class="chips" id="cat-chips" role="group" aria-label="Kategori">
       <button type="button" class="chip" data-cat="semua" aria-pressed="true">Semua</button>
       <button type="button" class="chip" data-cat="short" aria-pressed="false">Short Drama</button>
@@ -840,13 +852,6 @@
       <button type="button" class="chip" data-cat="info" aria-pressed="false">Info &amp; Jadwal Tayang</button>
       <button type="button" class="chip" data-cat="sub" aria-pressed="false">Subtitle Indonesia</button>
       </div>
-      <div class="chips" id="acc-chips" role="group" aria-label="Akses">
-      <button type="button" class="chip" data-acc="semua" aria-pressed="true">Semua akses</button>
-      <button type="button" class="chip" data-acc="gratis" aria-pressed="false">Bisa mulai gratis</button>
-      <button type="button" class="chip" data-acc="berbayar" aria-pressed="false">Berbayar</button>
-      <button type="button" class="chip" data-acc="nosignup" aria-pressed="false">Info tanpa daftar</button>
-      <button type="button" class="chip" data-acc="fav" aria-pressed="false" id="fav-chip">♥ Favoritku</button>
-      </div>
     </div>
     <label class="sort-box">
       <select id="sort" aria-label="Urutkan direktori">
@@ -855,13 +860,22 @@
         <option value="az">A–Z</option>
       </select>
     </label>
+    <div class="filter-scroll acc-scroll">
+      <div class="chips" id="acc-chips" role="group" aria-label="Akses">
+      <button type="button" class="chip" data-acc="semua" aria-pressed="true">Semua akses</button>
+      <button type="button" class="chip" data-acc="gratis" aria-pressed="false">Bisa mulai gratis</button>
+      <button type="button" class="chip" data-acc="berbayar" aria-pressed="false">Berbayar</button>
+      <button type="button" class="chip" data-acc="nosignup" aria-pressed="false">Info tanpa daftar</button>
+      <button type="button" class="chip" data-acc="fav" aria-pressed="false" id="fav-chip">♥ Favoritku</button>
+      </div>
+    </div>
   </div>
 </div>
 <p class="wrap finder-note">Semua tautan direktori resmi dan membuka tab baru; yang wilayahnya terbatas diberi label di kartunya, dan yang berlabel “Iklan afiliasi” adalah iklan. Katalog, harga, dan subtitle per judul bisa berubah — cek di situs resminya.</p>
 
 <main class="wrap">
-  <section aria-labelledby="direktori-title">
-    <h2 id="direktori-title">Direktori 109 platform &amp; situs resmi</h2>
+  <section id="direktori" aria-labelledby="direktori-title">
+    <h2 id="direktori-title" tabindex="-1">Direktori 109 platform &amp; situs resmi</h2>
     <p class="count-line" id="count-line" aria-live="polite" tabindex="-1">Menampilkan 12 dari 109 platform &amp; situs resmi</p>
     <!-- 109 kartu di bawah ini HTML statis (prerender) agar terbaca crawler
          dan pengunjung tanpa JavaScript. JavaScript hanya menyembunyikan /
@@ -2546,7 +2560,7 @@
 
 
   <section id="pilihan" aria-labelledby="pilihan-title">
-    <h2 id="pilihan-title">Pilihan minggu ini</h2>
+    <h2 id="pilihan-title" tabindex="-1">Pilihan minggu ini</h2>
     <p class="sec-lead">Delapan platform unggulan yang paling gampang buat mulai nonton minggu ini. Ketuk kartunya untuk lihat detailnya. Diperbarui 27 Desember 2026.</p>
     <div class="rak">
       <button type="button" class="rak-card" data-detail-name="Melolo" aria-label="Lihat detail Melolo">
@@ -2620,8 +2634,8 @@
     </div>
   </section>
 
-  <section id="baru" aria-label="Baru di Vault">
-    <h2>Baru di Vault</h2>
+  <section id="baru" aria-labelledby="baru-title">
+    <h2 id="baru-title" tabindex="-1">Baru di Vault</h2>
     <p class="sec-lead">Yang baru masuk atau berubah belakangan ini, supaya kamu tidak ketinggalan.</p>
     <div class="new-list" id="new-list">
       <div class="new-item">
@@ -2643,8 +2657,8 @@
     </div>
   </section>
 
-  <section id="faq" aria-label="Cara memilih platform legal">
-    <h2>Cara memilih platform yang pas</h2>
+  <section id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" tabindex="-1">Cara memilih platform yang pas</h2>
     <p class="sec-lead">Enam pertanyaan yang paling sering ditanyakan penonton Indonesia.</p>
     <div class="faq">
       <details>
@@ -2874,15 +2888,66 @@ function render(){
    sticky, agar hasil tidak tersembunyi di balik panel atau di luar
    pandangan. Offset dihitung dari tinggi nyata kedua bar itu.
    Tombol Tampilkan lagi sengaja tidak memakai fungsi ini. */
+function reducedMotion(){
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 function scrollToResults(){
-  var topbar = document.querySelector(".topbar");
   var finder = document.querySelector(".finder");
   var count = document.getElementById("count-line");
-  var offset = (topbar ? topbar.offsetHeight : 0) +
-               (finder ? finder.offsetHeight : 0) + 12;
+  var stickyTop = finder ? (parseFloat(window.getComputedStyle(finder).top) || 0) : 0;
+  var offset = stickyTop + (finder ? finder.offsetHeight : 0) + 12;
   var y = window.scrollY + count.getBoundingClientRect().top - offset;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+  window.scrollTo({ top: Math.max(0, y), behavior: reducedMotion() ? "auto" : "smooth" });
+}
+
+/* Anchor header/footer/menu mobile: selalu scroll halus ke JUDUL
+   section tujuan dari posisi mana pun, termasuk klik berulang saat
+   hash di URL sudah sama (lompatan bawaan browser tidak terjadi
+   lagi pada hash yang sama, dan target sticky dianggap sudah
+   terlihat). Offset dihitung dari tinggi nyata topbar dan panel
+   filter sticky; panel hanya dihitung kalau pada posisi tujuan ia
+   memang sudah menempel (section di atas panel, misalnya
+   #malam-ini, tidak diberi celah kosong sebesar panel). */
+function anchorOffsetFor(targetTop){
+  var topbar = document.querySelector(".topbar");
+  var finder = document.querySelector(".finder");
+  var topbarH = topbar ? topbar.offsetHeight : 0;
+  if (!finder) return topbarH + 12;
+  var stickyTop = parseFloat(window.getComputedStyle(finder).top) || 0;
+  var prev = finder.previousElementSibling;
+  var naturalTop = prev
+    ? window.scrollY + prev.getBoundingClientRect().bottom +
+      (parseFloat(window.getComputedStyle(finder).marginTop) || 0)
+    : Infinity;
+  var yWithoutFinder = targetTop - topbarH - 12;
+  if (yWithoutFinder + stickyTop >= naturalTop){
+    return stickyTop + finder.offsetHeight + 12;
+  }
+  return topbarH + 12;
+}
+function scrollToAnchor(id, behavior, focusHeading){
+  if (id === "atas"){
+    window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : (behavior || "smooth") });
+    return true;
+  }
+  var target = document.getElementById(id);
+  if (!target) return false;
+  if (id === "direktori"){
+    /* Mendarat di direktori selalu menampilkan chip pertama tiap
+       baris utuh ("Semua" dan "Semua akses"), apa pun posisi geser
+       strip filter sebelumnya. */
+    Array.prototype.forEach.call(document.querySelectorAll(".filter-scroll"), function(strip){
+      strip.scrollLeft = 0;
+    });
+  }
+  var heading = target.querySelector("h2") || target;
+  var targetTop = window.scrollY + heading.getBoundingClientRect().top;
+  var y = Math.max(0, targetTop - anchorOffsetFor(targetTop));
+  window.scrollTo({ top: y, behavior: reducedMotion() ? "auto" : (behavior || "smooth") });
+  if (focusHeading !== false && heading.hasAttribute("tabindex")){
+    heading.focus({ preventScroll: true });
+  }
+  return true;
 }
 
 var searchTimer = null;
@@ -2915,6 +2980,9 @@ document.addEventListener("click", function(e){
       e.preventDefault();
       state.acc = "semua"; state.q = "";
       document.getElementById("q").value = "";
+      if (window.location.hash !== "#direktori"){
+        window.history.pushState(null, "", "#direktori");
+      }
     }
     state.cat = catBtn.getAttribute("data-cat"); visibleLimit = PAGE_SIZE; render(); scrollToResults(); return;
   }
@@ -2935,6 +3003,31 @@ document.addEventListener("click", function(e){
       ta.value = url; document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); } catch (err) {}
       document.body.removeChild(ta); done();
+    }
+    return;
+  }
+  /* Semua anchor dalam halaman (header, menu mobile, footer, skip
+     link, tautan "Lihat direktori") ditangani sendiri agar selalu
+     scroll ke judul section tujuan — juga saat hash sudah sama
+     dengan tujuan, misalnya klik "Direktori" dari footer setelah
+     sebelumnya sudah pernah ke #direktori. Klik dengan modifier
+     (buka tab baru) dibiarkan bawaan browser. */
+  var anchor = e.target.closest('a[href^="#"]');
+  if (anchor && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
+    var id = anchor.getAttribute("href").slice(1);
+    if (id && document.getElementById(id)){
+      e.preventDefault();
+      var menu = document.getElementById("mobile-menu");
+      if (menu && menu.classList.contains("open")){
+        menu.classList.remove("open");
+        var menuBtn = document.getElementById("menu-btn");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Buka menu navigasi");
+      }
+      if (window.location.hash !== "#" + id){
+        window.history.pushState(null, "", "#" + id);
+      }
+      scrollToAnchor(id);
     }
   }
 });
@@ -3182,6 +3275,18 @@ syncCompare();
 renderMood();
 
 render();
+
+/* Dibuka langsung dengan hash (mis. tautan #direktori) atau hash
+   berubah lewat tombol back/forward: rapikan pendaratan ke judul
+   section, bukan ke tepi section di balik bar sticky. */
+if (window.location.hash.length > 1){
+  scrollToAnchor(window.location.hash.slice(1), "auto", false);
+}
+window.addEventListener("hashchange", function(){
+  if (window.location.hash.length > 1){
+    scrollToAnchor(window.location.hash.slice(1), "auto", false);
+  }
+});
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
