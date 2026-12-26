@@ -318,7 +318,7 @@
   .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex:none}
   .brand small{display:block;font-weight:600;color:var(--ink-3);font-size:.7rem;letter-spacing:.01em}
   .topbar nav{margin-left:auto;display:flex;gap:4px;align-items:center}
-  .topbar nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 12px;border-radius:999px;color:var(--ink-2)}
+  .topbar nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 12px;border-radius:999px;color:var(--ink-2)}
   .topbar nav a:hover{color:var(--ink);background:var(--surface-2)}
   .topbar .cta-wa{border:1px solid var(--line);background:var(--surface);color:var(--ink);white-space:nowrap}
   .topbar .cta-wa:hover{border-color:var(--ink-3);background:var(--surface)}
@@ -347,7 +347,7 @@
   .btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--ink);color:var(--bg);transition:opacity .15s}
   .btn:hover{opacity:.86}
   .hero-links{display:flex;flex-wrap:wrap;gap:6px 16px}
-  .hero-links a{font-weight:600;color:var(--ink-2);text-decoration:none;padding:10px 0}
+  .hero-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink-2);text-decoration:none;padding:10px 0}
   .hero-links a:hover{color:var(--accent)}
   /* Visual hero orisinal: kolase abstrak + tipografi kategori, tanpa foto. */
   .hero-index{
@@ -367,13 +367,13 @@
   .index-row:hover{color:#ffb3a6}
   .index-row:hover .arrow{color:#ffb3a6}
   @media (max-width:860px){
-    .hero-in{grid-template-columns:1fr;gap:24px;padding:30px 16px 28px}
-    h1{font-size:2.2rem;margin:12px 0 12px}
-    .hero p.lead{font-size:.98rem}
-    .stats{margin-top:22px;padding-top:15px;gap:10px}
+    .hero-in{grid-template-columns:1fr;gap:24px;padding:22px 16px 18px}
+    h1{font-size:2.05rem;margin:10px 0}
+    .hero p.lead{font-size:.96rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .stats{margin-top:14px;padding-top:12px;gap:10px}
     .stat b{font-size:1.3rem}
     .stat span{font-size:.72rem}
-    .hero-btns{margin-top:20px;gap:4px 18px}
+    .hero-btns{margin-top:16px;gap:4px 18px}
     /* Panel kategori disembunyikan di mobile (duplikat chip filter)
        agar banner iklan di bawah hero terlihat tanpa scroll jauh. */
     .hero-index{display:none}
@@ -382,35 +382,42 @@
     .index-row .arrow{display:none}
   }
 
-  /* ---------- Search / filter (sticky, kompak) ---------- */
-  .finder{margin-top:16px;position:sticky;top:68px;z-index:40;scroll-margin-top:68px}
-  .finder-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 14px 36px rgba(16,24,39,.10)}
-  .search-box{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:0 14px;min-height:46px}
+  /* ---------- Search / filter (sticky, satu baris ramping) ----------
+     Panel hanya setinggi satu baris (~62px) di bawah topbar agar tidak
+     menutupi kartu/tombol saat scroll: search di kiri, semua chip
+     kategori + akses dalam satu strip geser menyamping. Background
+     solid menutup celah di sekeliling kartu panel. */
+  .finder{margin-top:12px;padding-top:8px;padding-bottom:10px;position:sticky;top:60px;z-index:40;scroll-margin-top:60px;background:var(--bg)}
+  .finder-card{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:0 10px 28px rgba(16,24,39,.10)}
+  .search-box{flex:0 1 300px;display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:0 14px;min-height:44px;min-width:0}
   .search-box:focus-within{border-color:var(--ink-3);background:var(--surface)}
   .search-box svg{flex:none;color:var(--ink-3)}
-  .search-box input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;min-height:44px;outline:none;min-width:0}
+  .search-box input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;min-height:42px;outline:none;min-width:0}
   .search-box input::placeholder{color:var(--ink-3)}
-  .filter-row{display:flex;align-items:flex-start;gap:12px;margin-top:10px}
-  .filter-label{flex:none;width:70px;padding-top:8px;color:var(--ink-3);font-size:.74rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
-  .chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:.86rem}
+  .filter-scroll{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filter-scroll::-webkit-scrollbar{display:none}
+  .chips{display:flex;flex-wrap:nowrap;gap:6px;flex:none}
+  #acc-chips{border-left:1px solid var(--line);padding-left:8px;margin-left:2px}
+  .chip{flex:none;min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:.86rem;white-space:nowrap}
   .chip:hover{border-color:var(--ink-3);color:var(--ink)}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
   /* Catatan di luar kartu sticky agar bar pencarian tetap kompak. */
   .finder-note{margin:12px auto 0;color:var(--ink-3);font-size:.86rem}
   @media (max-width:640px){
-    .finder{margin-top:14px;top:62px;scroll-margin-top:62px}
-    .finder-card{padding:10px 12px;border-radius:16px}
-    .search-box{min-height:44px;padding:0 12px}
-    .filter-row{gap:8px;margin-top:8px}
-    .filter-label{display:none}
-    .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-    .chips::-webkit-scrollbar{display:none}
-    .chip{flex:none;min-height:34px;padding:5px 11px;font-size:.84rem;white-space:nowrap}
+    .finder{margin-top:10px;top:56px;scroll-margin-top:56px}
+    .finder-card{gap:8px;padding:8px;border-radius:14px}
+    .search-box{flex:0 1 168px;padding:0 12px}
+    .chip{min-height:44px;padding:5px 11px;font-size:.84rem}
   }
 
   /* ---------- Directory ---------- */
   main section{padding:44px 0 4px}
+  /* Ruang aman di bawah topbar (60px) + panel sticky satu baris (~80px)
+     agar anchor/hasil filter tidak tertutup panel. */
+  main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:152px}
+  @media (max-width:640px){
+    main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:144px}
+  }
   .count-line{font-size:.82rem;font-weight:600;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:0 0 16px}
   .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
   .card[hidden]{display:none}
@@ -517,30 +524,51 @@
   .ad-label{align-self:flex-start;color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
   .ad-card h3{font-weight:800;margin:0 0 6px;font-size:1.18rem;letter-spacing:-.02em}
   .ad-card p{margin:0 0 20px;color:var(--ink-2);font-size:.94rem;flex:1}
-  .ad-cta{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;transition:opacity .15s}
+  .ad-cta{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;transition:opacity .15s}
   .ad-cta:hover{opacity:.86}
   /* Slot ala AdSense, desain sendiri: banner lebar penuh di bawah hero
      dan kartu sisipan (in-feed) di dalam grid direktori. Keduanya HTML
      statis dengan min-height ter-reserve, jadi tidak ada layout shift. */
   .ad-banner-wrap{margin-top:20px}
+  /* Banner travel yang menjual: gradien sunset + siluet kota Asia
+     (SVG inline orisinal). Seluruh banner satu link afiliasi; karya
+     visual pointer-events:none dan di bawah teks, jadi tidak ada
+     overlay yang menghalangi tap. Tinggi di-reserve (CLS 0). */
   .ad-banner{
     position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;
-    min-height:104px;padding:20px 26px;border-radius:20px;color:#fff;
-    background:
-      radial-gradient(420px 240px at 96% 0%,rgba(216,58,38,.75),transparent 62%),
-      linear-gradient(145deg,#1b2740 0%,#101827 62%,#0c111c 100%);
-    box-shadow:0 18px 40px rgba(16,24,39,.16);
+    min-height:196px;padding:28px 32px;border-radius:22px;color:#fff;text-decoration:none;
+    background:linear-gradient(180deg,#241447 0%,#5b2a6e 38%,#c94b4b 68%,#f2994a 100%);
+    box-shadow:0 20px 44px rgba(36,20,71,.28);
   }
-  .ad-banner-text{flex:1;min-width:0}
-  .ad-banner .ad-label{display:block;color:#ffb3a6;margin-bottom:6px}
-  .ad-banner-title{margin:0;font-size:1.28rem;font-weight:800;letter-spacing:-.02em;line-height:1.3}
-  .ad-banner-note{margin:6px 0 0;color:rgba(255,255,255,.82);font-size:.86rem}
-  .ad-banner .ad-cta{flex:none;background:#d83a26;color:#fff}
+  .ad-banner::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(16,8,38,.62) 0%,rgba(16,8,38,.28) 52%,transparent 78%)}
+  .ad-banner-art{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+  .ad-banner-text{position:relative;z-index:1;flex:1;min-width:0}
+  .ad-banner .ad-label{display:inline-block;color:#fff;background:rgba(16,8,38,.45);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+  .ad-banner-title{display:block;margin:0;font-size:clamp(1.55rem,3.4vw,2.3rem);font-weight:800;letter-spacing:-.03em;line-height:1.12;text-shadow:0 2px 14px rgba(16,8,38,.45)}
+  .ad-banner-sub{display:block;margin-top:10px;font-size:1.02rem;font-weight:600;color:rgba(255,255,255,.94);text-shadow:0 1px 10px rgba(16,8,38,.5)}
+  .ad-banner-note{display:block;margin-top:10px;color:rgba(255,255,255,.85);font-size:.82rem}
+  .ad-banner-cta{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 28px;border-radius:999px;background:#fff;color:#b3271a;font-weight:800;font-size:1.02rem;box-shadow:0 12px 28px rgba(16,8,38,.35)}
+  .ad-banner:hover .ad-banner-cta{background:#ffe9e2}
   @media (max-width:640px){
     .ad-banner-wrap{margin-top:16px}
-    .ad-banner{flex-direction:column;align-items:flex-start;gap:14px;min-height:168px;padding:18px}
-    .ad-banner-title{font-size:1.14rem}
+    .ad-banner{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:16px;min-height:228px;padding:18px 20px}
+    .ad-banner::before{background:linear-gradient(180deg,rgba(16,8,38,.38) 0%,rgba(16,8,38,.30) 40%,rgba(16,8,38,.72) 100%)}
+    .ad-banner-title{font-size:1.62rem}
+    .ad-banner-sub{font-size:.96rem}
+    .ad-banner-cta{align-self:stretch;min-height:52px}
+    .art-sun,.art-plane{display:none}
   }
+  /* Visual kartu iklan (in-feed + section bawah): gradien + ikon SVG
+     sederhana, CTA besar selebar kartu agar gampang di-tap. */
+  .ad-visual{position:relative;height:104px;border-radius:12px;margin-bottom:16px;overflow:hidden;display:grid;place-items:center;color:#fff}
+  .ad-visual svg{position:relative;z-index:1}
+  .ad-visual::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(220px 130px at 88% 0%,rgba(255,255,255,.35),transparent 65%)}
+  .ad-visual-klook{background:linear-gradient(135deg,#f2994a,#d83a26)}
+  .ad-visual-traveloka{background:linear-gradient(135deg,#0ea5b7,#1450a0)}
+  .ad-visual-shopee{background:linear-gradient(135deg,#f2703f,#c22e1c)}
+  .ad-card .ad-cta{align-self:stretch}
   /* Iklan sisipan (in-feed) seukuran kartu direktori setelah kartu
      ke-12: bukan article direktori dan tidak ikut terhitung 109.
      Disembunyikan JS saat filter/pencarian aktif agar hasil direktori
@@ -548,6 +576,7 @@
      kolom tengah agar tidak yatim sendirian di baris terakhir. */
   .ad-infeed{grid-column:span 2;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
   .ad-infeed[hidden]{display:none}
+  .ad-infeed .ad-visual{height:124px}
   .ad-infeed-text{display:flex;flex-direction:column;flex:1}
   .ad-infeed .ad-label{display:block}
   @media (min-width:1021px){.ad-infeed-center{grid-column:3/span 2}}
@@ -611,25 +640,52 @@
 <!-- Banner iklan afiliasi tepat di bawah hero, sebelum filter/direktori,
      agar langsung terlihat seperti slot AdSense. Desain sendiri. -->
 <div class="wrap ad-banner-wrap">
-  <aside class="ad-banner" aria-label="Iklan afiliasi Klook">
-    <div class="ad-banner-text">
+  <a class="ad-banner" href="https://atid.me/go/MKgAyi5Y?sub_id=dramavault-klook" target="_blank" rel="sponsored noopener" aria-label="Jalan-jalan ke Korea, China, atau Thailand? Lihat atraksi, tur lokasi drama, dan eSIM di Klook (iklan afiliasi), membuka tab baru">
+    <svg class="ad-banner-art" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+      <circle class="art-sun" cx="1096" cy="66" r="40" fill="#ffd166" opacity=".85"/>
+      <circle class="art-sun" cx="1096" cy="66" r="62" fill="#ffd166" opacity=".16"/>
+      <path class="art-plane" d="M40 150 Q 430 8 905 52" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <path class="art-plane" d="M905 52 l34 -10 -12 16 12 8 -38 4 -8 14 -8 -2 4 -15 -16 -6 2 -8 18 2z" fill="#fff" opacity=".95" transform="rotate(8 922 52)"/>
+      <g fill="#17102e" opacity=".78">
+        <path d="M0 260 V196 h54 v-26 h40 v26 h48 V158 h36 v38 h52 v64z"/>
+        <path d="M250 260 v-52 h44 v-30 h34 v30 h44 v52z"/>
+        <path d="M640 260 v-40 h40 v-24 h30 v24 h42 v40z"/>
+        <path d="M1010 260 v-58 h46 v-34 h34 v34 h48 v58z"/>
+        <!-- menara kota -->
+        <path d="M1078 260 l10 -118 h14 l10 118z"/><rect x="1092" y="96" width="6" height="50"/><rect x="1078" y="132" width="34" height="12" rx="4"/>
+        <!-- pagoda -->
+        <path d="M812 260 v-34 h64 v34z"/><path d="M800 228 l44 -16 44 16 -10 8 h-68z"/>
+        <path d="M822 212 v-24 h44 v24z"/><path d="M812 190 l32 -14 32 14 -8 7 h-48z"/>
+        <path d="M832 176 v-20 h24 v20z"/><path d="M824 158 l20 -12 20 12 -6 6 h-28z"/>
+        <rect x="842" y="122" width="5" height="26"/>
+        <!-- kuil berspire -->
+        <path d="M716 260 v-30 h72 v30z"/><path d="M708 232 l44 -20 44 20 -10 8 h-68z"/>
+        <path d="M736 212 l16 -52 16 52z"/><rect x="750" y="138" width="5" height="26"/>
+      </g>
+      <g fill="#ffd166" opacity=".85">
+        <rect x="66" y="206" width="7" height="9"/><rect x="156" y="172" width="7" height="9"/>
+        <rect x="286" y="218" width="7" height="9"/><rect x="676" y="230" width="7" height="9"/>
+        <rect x="1040" y="214" width="7" height="9"/><rect x="836" y="238" width="7" height="9"/>
+      </g>
+    </svg>
+    <span class="ad-banner-text">
       <span class="ad-label">Iklan afiliasi · Klook</span>
-      <p class="ad-banner-title">Jalan ke lokasi drama favoritmu — atraksi, tur &amp; eSIM Korea, China, Thailand</p>
-      <p class="ad-banner-note">Kalau kamu belanja lewat link ini, kami bisa dapat komisi tanpa biaya tambahan untukmu.</p>
-    </div>
-    <a class="ad-cta" href="https://atid.me/go/MKgAyi5Y?sub_id=dramavault-klook" target="_blank" rel="sponsored noopener" aria-label="Lihat atraksi, tur, dan eSIM di Klook (iklan afiliasi), membuka tab baru">Lihat di Klook ↗</a>
-  </aside>
+      <span class="ad-banner-title">Jalan-jalan ke Korea, China, atau Thailand?</span>
+      <span class="ad-banner-sub">Atraksi, tur lokasi drama &amp; eSIM — pesan sebelum berangkat.</span>
+      <span class="ad-banner-note">Belanja lewat link ini bisa memberi kami komisi, tanpa biaya tambahan untukmu.</span>
+    </span>
+    <span class="ad-banner-cta">Lihat di Klook ↗</span>
+  </a>
 </div>
 
 <div class="wrap finder" id="direktori">
   <div class="finder-card" role="search">
     <label class="search-box">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="q" type="search" placeholder="Cari platform… contoh: melolo, dramabox, viki, gratis" aria-label="Cari platform">
+      <input id="q" type="search" placeholder="Cari platform…" aria-label="Cari platform, contoh melolo, dramabox, viki, gratis">
     </label>
-    <div class="filter-row">
-      <span class="filter-label" id="cat-label">Kategori</span>
-      <div class="chips" id="cat-chips" role="group" aria-labelledby="cat-label">
+    <div class="filter-scroll">
+      <div class="chips" id="cat-chips" role="group" aria-label="Kategori">
       <button type="button" class="chip" data-cat="semua" aria-pressed="true">Semua</button>
       <button type="button" class="chip" data-cat="short" aria-pressed="false">Short Drama</button>
       <button type="button" class="chip" data-cat="k" aria-pressed="false">K-Drama</button>
@@ -641,10 +697,7 @@
       <button type="button" class="chip" data-cat="info" aria-pressed="false">Info &amp; Jadwal Tayang</button>
       <button type="button" class="chip" data-cat="sub" aria-pressed="false">Subtitle Indonesia</button>
       </div>
-    </div>
-    <div class="filter-row">
-      <span class="filter-label" id="acc-label">Akses</span>
-      <div class="chips" id="acc-chips" role="group" aria-labelledby="acc-label">
+      <div class="chips" id="acc-chips" role="group" aria-label="Akses">
       <button type="button" class="chip" data-acc="semua" aria-pressed="true">Semua akses</button>
       <button type="button" class="chip" data-acc="gratis" aria-pressed="false">Bisa mulai gratis</button>
       <button type="button" class="chip" data-acc="berbayar" aria-pressed="false">Berbayar</button>
@@ -830,7 +883,9 @@
          article direktori, tidak terhitung 109; JS menyembunyikannya
          saat filter/pencarian bukan "Semua". -->
     <div class="ad-card ad-infeed" id="ad-infeed" aria-label="Iklan afiliasi Traveloka">
-      <div class="card-visual v-info"><span class="card-tile"><span class="card-mono" aria-hidden="true">Tr</span></span></div>
+      <div class="ad-visual ad-visual-traveloka" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+      </div>
       <div class="ad-infeed-text">
         <span class="ad-label">Iklan afiliasi · Traveloka</span>
         <h3>eSIM &amp; hotel buat trip berikutnya</h3>
@@ -2116,18 +2171,21 @@
     <p class="ads-disclosure"><strong>Iklan afiliasi</strong> — kalau kamu belanja lewat link di bawah, kami bisa dapat komisi tanpa biaya tambahan untukmu.</p>
     <div class="ads-grid">
       <div class="ad-card">
+        <div class="ad-visual ad-visual-klook" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></div>
         <span class="ad-label">Iklan afiliasi</span>
         <h3>Jalan ke lokasi drama favoritmu</h3>
         <p>Di Klook kamu bisa pesan atraksi, tur, dan eSIM untuk Korea, China, Thailand, dan negara lain — sekalian mampir ke tempat yang mirip adegan drama favoritmu.</p>
         <a class="ad-cta" href="https://atid.me/go/MKgAyi5Y?sub_id=dramavault-klook" target="_blank" rel="sponsored noopener" aria-label="Lihat atraksi, tur, dan eSIM di Klook (iklan afiliasi), membuka tab baru">Lihat di Klook ↗</a>
       </div>
       <div class="ad-card">
+        <div class="ad-visual ad-visual-traveloka" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></div>
         <span class="ad-label">Iklan afiliasi</span>
         <h3>eSIM &amp; hotel buat trip berikutnya</h3>
         <p>Di Traveloka kamu bisa pesan eSIM, hotel, dan tiket perjalanan dalam satu aplikasi, biar liburan ke negara drama favoritmu makin gampang disiapkan.</p>
         <a class="ad-cta" href="https://atid.me/go/i3Fh6cxU?sub_id=dramavault-traveloka" target="_blank" rel="sponsored noopener" aria-label="Lihat eSIM, hotel, dan tiket perjalanan di Traveloka (iklan afiliasi), membuka tab baru">Lihat di Traveloka ↗</a>
       </div>
       <div class="ad-card">
+        <div class="ad-visual ad-visual-shopee" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
         <span class="ad-label">Iklan afiliasi</span>
         <h3>Merch &amp; printilan drama</h3>
         <p>Di Shopee kamu bisa cari merchandise, photocard, dan kebutuhan nonton maraton buat menemani episode berikutnya.</p>
@@ -2314,6 +2372,22 @@ function render(){
   document.documentElement.classList.add("js-ready");
 }
 
+/* Setelah filter/pencarian berubah, bawa pengguna ke awal hasil:
+   baris hitungan + kartu pertama tepat di bawah topbar dan panel
+   sticky, agar hasil tidak tersembunyi di balik panel atau di luar
+   pandangan. Offset dihitung dari tinggi nyata kedua bar itu.
+   Tombol Tampilkan lagi sengaja tidak memakai fungsi ini. */
+function scrollToResults(){
+  var topbar = document.querySelector(".topbar");
+  var finder = document.querySelector(".finder");
+  var count = document.getElementById("count-line");
+  var offset = (topbar ? topbar.offsetHeight : 0) +
+               (finder ? finder.offsetHeight : 0) + 12;
+  var y = window.scrollY + count.getBoundingClientRect().top - offset;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+}
+
 var searchTimer = null;
 document.getElementById("q").addEventListener("input", function(e){
   var value = e.target.value;
@@ -2322,6 +2396,7 @@ document.getElementById("q").addEventListener("input", function(e){
     state.q = value.trim();
     visibleLimit = PAGE_SIZE;
     render();
+    scrollToResults();
   }, 120);
 });
 document.getElementById("load-more").addEventListener("click", function(){
@@ -2336,9 +2411,14 @@ document.getElementById("load-more").addEventListener("click", function(){
 });
 document.addEventListener("click", function(e){
   var catBtn = e.target.closest("[data-cat]");
-  if (catBtn){ state.cat = catBtn.getAttribute("data-cat"); visibleLimit = PAGE_SIZE; render(); return; }
+  if (catBtn){
+    /* Baris kategori di hero adalah anchor #direktori: cegah lompatan
+       bawaan agar scroll halus ke hasil tidak tertimpa. */
+    if (catBtn.tagName === "A") e.preventDefault();
+    state.cat = catBtn.getAttribute("data-cat"); visibleLimit = PAGE_SIZE; render(); scrollToResults(); return;
+  }
   var accBtn = e.target.closest("[data-acc]");
-  if (accBtn){ state.acc = accBtn.getAttribute("data-acc"); visibleLimit = PAGE_SIZE; render(); return; }
+  if (accBtn){ state.acc = accBtn.getAttribute("data-acc"); visibleLimit = PAGE_SIZE; render(); scrollToResults(); return; }
   var copyBtn = e.target.closest("[data-copy]");
   if (copyBtn){
     var url = copyBtn.getAttribute("data-copy");
@@ -2363,6 +2443,7 @@ document.getElementById("reset").addEventListener("click", function(){
   clearTimeout(searchTimer);
   document.getElementById("q").value = "";
   render();
+  scrollToResults();
 });
 
 /* Logo platform yang gagal dimuat disembunyikan; monogram inisial
