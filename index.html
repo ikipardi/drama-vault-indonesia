@@ -3966,18 +3966,45 @@ var heroCari = document.getElementById("hero-cari");
 if (heroCari) heroCari.addEventListener("click", function(){
   setTimeout(function(){ document.getElementById("q").focus({ preventScroll: true }); }, 450);
 });
+/* Alias URL filter: state internal tetap memakai kode pendek
+   (k/c/j/thai/sub/nosignup/fav, sama dengan data-cat/data-acc),
+   tetapi URL yang dibaca dan ditulis memakai kata yang terbaca
+   manusia (?kategori=dracin, ?akses=tanpa-daftar). Parser menerima
+   keduanya — kode lama dan alias kata — lalu syncUrlAndActive
+   menormalisasi URL ke alias kata, jadi deep-link lama maupun
+   baru sama-sama menyaring dan tidak terhapus. */
+var CAT_URL_ALIAS = { short:"short", k:"kdrama", c:"dracin", j:"jdrama", thai:"thailand", database:"database", berita:"berita", info:"jadwal", sub:"subtitle" };
+var CAT_FROM_URL = {
+  semua:"semua", short:"short", "short-drama":"short", shortdrama:"short",
+  k:"k", kdrama:"k", "k-drama":"k", drakor:"k", korea:"k",
+  c:"c", dracin:"c", cdrama:"c", "c-drama":"c", china:"c",
+  j:"j", jdrama:"j", "j-drama":"j", jepang:"j",
+  thai:"thai", thailand:"thai", "drama-thailand":"thai",
+  database:"database", berita:"berita",
+  info:"info", jadwal:"info", "jadwal-tayang":"info", "info-jadwal":"info",
+  sub:"sub", subtitle:"sub", "subtitle-indonesia":"sub"
+};
+var ACC_URL_ALIAS = { gratis:"gratis", freemium:"freemium", berbayar:"berbayar", subtitle:"subtitle", wilayah:"wilayah", nosignup:"tanpa-daftar", fav:"watchlist" };
+var ACC_FROM_URL = {
+  semua:"semua", gratis:"gratis", freemium:"freemium", berbayar:"berbayar",
+  subtitle:"subtitle", "subtitle-indonesia":"subtitle",
+  wilayah:"wilayah", "terbatas-wilayah":"wilayah",
+  nosignup:"nosignup", "tanpa-daftar":"nosignup",
+  fav:"fav", watchlist:"fav", favorit:"fav"
+};
+function urlAliasKey(v){
+  return v ? String(v).trim().toLowerCase().replace(/[\s_]+/g, "-") : "";
+}
 /* Tautan pencarian ?q= (SearchAction) menerapkan pencarian yang sama. */
 function applyUrlParams(){
   try {
     var params = new URLSearchParams(window.location.search);
-    var cats = ["semua","short","k","c","j","thai","database","berita","info","sub"];
-    var accs = ["semua","gratis","freemium","berbayar","subtitle","wilayah","nosignup","fav"];
     var sorts = ["rekomendasi","gratis","az"];
     var watches = ["semua","mau","sedang","selesai","ditunda","favorit"];
     var kat = params.get("kategori"), aks = params.get("akses"), qv = params.get("q");
     var urut = params.get("urut"), status = params.get("status");
-    state.cat = cats.indexOf(kat) !== -1 ? kat : "semua";
-    state.acc = accs.indexOf(aks) !== -1 ? aks : "semua";
+    state.cat = CAT_FROM_URL[urlAliasKey(kat)] || "semua";
+    state.acc = ACC_FROM_URL[urlAliasKey(aks)] || "semua";
     state.sort = sorts.indexOf(urut) !== -1 ? urut : "rekomendasi";
     state.watch = watches.indexOf(status) !== -1 ? status : "semua";
     state.q = qv ? qv.trim() : "";
@@ -4001,8 +4028,12 @@ var ACC_LABEL = { semua:"Semua akses", gratis:"Bisa mulai gratis", freemium:"Gra
 function syncUrlAndActive(){
   try {
     var params = new URLSearchParams();
-    if (state.cat !== "semua") params.set("kategori", state.cat);
-    if (state.acc !== "semua") params.set("akses", state.acc);
+    /* URL selalu ditulis dengan alias kata (dracin, kdrama, jadwal,
+       tanpa-daftar, watchlist), apa pun jalur masuknya: chip filter,
+       nav kategori, genre card, hub short drama, koleksi, command
+       search, maupun deep-link berkode lama yang dinormalisasi. */
+    if (state.cat !== "semua") params.set("kategori", CAT_URL_ALIAS[state.cat] || state.cat);
+    if (state.acc !== "semua") params.set("akses", ACC_URL_ALIAS[state.acc] || state.acc);
     if (state.q) params.set("q", state.q);
     if (state.sort !== "rekomendasi") params.set("urut", state.sort);
     if (state.watch !== "semua") params.set("status", state.watch);
