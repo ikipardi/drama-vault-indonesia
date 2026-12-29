@@ -284,10 +284,38 @@
     size-adjust:104.35%;ascent-override:99.47%;descent-override:21.27%;line-gap-override:0%;
   }
   :root{
-    --bg:#090b12; --surface:#171d2b; --surface-2:#111522;
-    --ink:#f8fafc; --ink-2:#cbd5e1; --ink-3:#a8b3c7;
-    --line:#2a3348; --accent:#f472b6; --accent-2:#a78bfa; --amber:#fbbf24;
-    --radius:16px;
+    /* Design tokens Drama Vault (Ultra Enterprise) — sumber tunggal
+       warna, radius, bayangan, dan gerak untuk semua komponen. */
+    --dv-bg-canvas:#090B12;
+    --dv-bg-elevated:#111522;
+    --dv-bg-card:#171D2B;
+    --dv-bg-card-hover:#1D2538;
+    --dv-border-subtle:rgba(248,250,252,.08);
+    --dv-border-focus:rgba(167,139,250,.55);
+    --dv-accent-primary:#A78BFA;
+    --dv-accent-secondary:#F472B6;
+    --dv-accent-gold:#FBBF24;
+    --dv-status-free:#34D399;
+    --dv-status-freemium:#38BDF8;
+    --dv-status-paid:#FB923C;
+    --dv-text-primary:#F8FAFC;
+    --dv-text-secondary:#CBD5E1;
+    --dv-text-muted:#A8B3C7;
+    --dv-radius-sm:8px;
+    --dv-radius-md:12px;
+    --dv-radius-lg:16px;
+    --dv-radius-pill:9999px;
+    --dv-shadow-card:0 10px 30px -12px rgba(0,0,0,.55);
+    --dv-shadow-hover:0 18px 40px -14px rgba(167,139,250,.16);
+    --dv-container-max:1320px;
+    --dv-nav-height:68px;
+    --dv-motion-fast:150ms cubic-bezier(.22,1,.36,1);
+    --dv-motion-base:260ms cubic-bezier(.22,1,.36,1);
+    /* Alias komponen lama -> token di atas, agar tidak ada warna liar. */
+    --bg:var(--dv-bg-canvas); --surface:var(--dv-bg-card); --surface-2:var(--dv-bg-elevated);
+    --ink:var(--dv-text-primary); --ink-2:var(--dv-text-secondary); --ink-3:var(--dv-text-muted);
+    --line:#2a3348; --accent:var(--dv-accent-secondary); --accent-2:var(--dv-accent-primary); --amber:var(--dv-accent-gold);
+    --radius:var(--dv-radius-lg);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -305,7 +333,7 @@
   strong{font-weight:600}
   button{font:inherit;cursor:pointer}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:var(--dv-container-max);margin:0 auto;padding:0 24px}
   @media (max-width:640px){ .wrap{padding:0 16px} }
 
   /* ---------- Top bar ---------- */
@@ -315,7 +343,7 @@
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  .topbar-in{display:flex;align-items:center;gap:16px;min-height:60px}
+  .topbar-in{display:flex;align-items:center;gap:14px;min-height:var(--dv-nav-height)}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.02em;font-size:1rem;white-space:nowrap}
   .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex:none}
   .brand small{display:block;font-weight:600;color:var(--ink-3);font-size:.7rem;letter-spacing:.01em}
@@ -391,7 +419,7 @@
      digeser menyamping sendiri-sendiri, jadi kategori tetap bisa
      diakses saat panel sticky. Background solid menutup celah di
      sekeliling kartu panel. */
-  .finder{margin-top:12px;padding-top:8px;padding-bottom:10px;position:sticky;top:60px;z-index:40;background:var(--bg)}
+  .finder{margin-top:12px;padding-top:8px;padding-bottom:10px;position:sticky;top:var(--dv-nav-height);z-index:40;background:var(--bg)}
   .finder-card{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) auto;grid-template-areas:"search cat sort" "acc acc acc";align-items:center;gap:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:0 10px 28px rgba(16,24,39,.10)}
   .search-box{grid-area:search;display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:0 14px;min-height:44px;min-width:0}
   .search-box:focus-within{border-color:var(--ink-3);background:var(--surface)}
@@ -425,7 +453,7 @@
   /* Ruang aman di bawah topbar (60px) + panel sticky dua baris
      (~132px) agar anchor/hasil filter tidak tertutup panel.
      JavaScript menghitung offset dari tinggi nyata kedua bar. */
-  main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:204px}
+  main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:212px}
   @media (max-width:640px){
     main section[aria-labelledby="direktori-title"],.count-line,#grid{scroll-margin-top:188px}
   }
@@ -601,7 +629,7 @@
   /* Fallback anchor tanpa JavaScript: judul section mendarat di bawah
      topbar + panel filter sticky dua baris. Dengan JavaScript offset
      dihitung dari tinggi nyata kedua bar (lihat scrollToAnchor). */
-  #malam-ini,#pilihan,#baru,#faq,#iklan,#update,#genre,#tentang,#terakhir{scroll-margin-top:204px}
+  #malam-ini,#pilihan,#baru,#faq,#iklan,#update,#genre,#tentang,#terakhir{scroll-margin-top:212px}
   @media (max-width:640px){#malam-ini,#pilihan,#baru,#faq,#iklan,#update,#genre,#tentang,#terakhir{scroll-margin-top:188px}}
   .badges{gap:6px}
   .badges span{background:var(--surface-2);border-radius:999px;padding:4px 10px;font-size:.8rem}
@@ -678,8 +706,8 @@
   .topbar nav.mobile-menu.open{display:block}
   .topbar nav.mobile-menu a{display:flex!important;align-items:center;min-height:48px;text-decoration:none;font-weight:700;color:var(--ink);padding:8px 4px;border-bottom:1px solid var(--line);border-radius:0}
   .mobile-menu a:last-child{border-bottom:0}
-  @media (max-width:1240px){.topbar nav a:not(.cta-wa){display:none}.menu-btn{display:grid;place-items:center}.topbar nav{margin-left:0}}
-  @media (min-width:1241px){.mobile-menu{display:none!important}}
+  @media (max-width:1320px){.topbar nav a:not(.cta-wa){display:none}.menu-btn{display:grid;place-items:center}.topbar nav{margin-left:0}}
+  @media (min-width:1321px){.mobile-menu{display:none!important}}
   footer .f-nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin:16px 0}
   footer .f-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink);text-decoration:none}
   footer .f-nav a:hover{color:var(--accent)}
@@ -750,10 +778,115 @@
   .tentang-card h3{margin:0 0 8px;font-size:1.12rem;font-weight:800}
   .tentang-card p{margin:0;color:var(--ink-2);font-size:.95rem}
   .tentang-card a{color:var(--accent);font-weight:700}
+
+  /* ---------- Delta PRO: token dipakai, tipografi, komponen baru ---------- */
+  body{line-height:1.6}
+  h1{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.08;letter-spacing:-.025em;font-weight:800}
+  h2{font-size:clamp(1.375rem,2.4vw,2rem);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+  .card h3{font-size:1.05rem;line-height:1.35;font-weight:600}
+  .card h3 .detail-open{min-height:44px;display:inline-flex;align-items:center}
+  .sec-lead,.hero p.lead,details p{line-height:1.7;max-width:68ch}
+  .badges span{font-size:.8rem}
+  :focus-visible{outline:3px solid var(--dv-border-focus);outline-offset:2px}
+  .brand{min-height:44px}
+  .card{box-shadow:var(--dv-shadow-card);transition:border-color var(--dv-motion-fast),background var(--dv-motion-fast)}
+  .card:hover{background:var(--dv-bg-card-hover);box-shadow:var(--dv-shadow-hover)}
+  .rak-card,.genre-card,.cta-card,.tentang-card{transition:border-color var(--dv-motion-fast),transform var(--dv-motion-base)}
+  @media (max-width:860px){h1{font-size:2rem}}
+  @media (max-width:700px){.finder{top:56px}}
+  /* Progres scroll halaman: garis tipis, tanpa animasi berulang. */
+  .reading-progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:90;background:var(--dv-accent-primary);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+  /* Tombol navbar: cari global + watchlist ber-badge. */
+  .nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .topbar nav{margin-left:0}
+  .nav-action{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 14px;border-radius:var(--dv-radius-pill);border:1px solid var(--line);background:var(--dv-bg-card);color:var(--ink);font-weight:700;font-size:.88rem;white-space:nowrap}
+  .nav-action:hover{background:var(--dv-bg-card-hover);border-color:var(--ink-3)}
+  .nav-action kbd{font:inherit;font-size:.72rem;color:var(--ink-3);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+  .watch-badge[hidden]{display:none}
+  .watch-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:var(--dv-radius-pill);background:#be185d;color:#fff;font-size:.75rem;font-weight:800}
+  @media (max-width:700px){.nav-action{padding:9px 11px}.nav-action .nav-action-label{display:none}.nav-action kbd{display:none}.topbar .cta-wa{display:none}}
+  /* Tab Pilihan Editor */
+  .editor-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .editor-tab{min-height:44px;padding:10px 18px;border-radius:var(--dv-radius-pill);border:1px solid var(--line);background:var(--dv-bg-elevated);color:var(--ink-2);font-weight:700}
+  .editor-tab:hover{color:var(--ink);border-color:var(--ink-3)}
+  .editor-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  /* Short Drama Hub + Koleksi kurasi */
+  #short-hub,#koleksi{scroll-margin-top:212px;padding:36px 0 4px}
+  @media (max-width:640px){#short-hub,#koleksi{scroll-margin-top:188px}}
+  .hub-grid,.collection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .collection-grid{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:960px){.hub-grid{grid-template-columns:repeat(2,1fr)}.collection-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.hub-grid,.collection-grid{grid-template-columns:1fr}}
+  .hub-card{background:var(--dv-bg-card);border:1px solid var(--line);border-radius:var(--dv-radius-lg);padding:20px}
+  .hub-card h3{margin:0 0 8px;font-size:1.02rem;line-height:1.35}
+  .hub-card p{margin:0;color:var(--ink-2);font-size:.93rem;line-height:1.65}
+  .hub-card .hub-tag{display:inline-block;margin-bottom:12px;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dv-status-free)}
+  .hub-card .hub-tag.warn{color:var(--dv-status-paid)}
+  .hub-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .collection-card{text-align:left;border:1px solid var(--line);background:var(--dv-bg-card);color:var(--ink);border-radius:20px;padding:22px;min-height:132px;display:flex;flex-direction:column;gap:8px;font:inherit;cursor:pointer}
+  .collection-card:hover{background:var(--dv-bg-card-hover);border-color:var(--ink-3)}
+  .collection-card b{font-size:1.18rem;line-height:1.3;letter-spacing:-.01em}
+  .collection-card span{color:var(--ink-2);font-size:.93rem;line-height:1.6;flex:1}
+  .collection-card small{color:var(--dv-accent-primary);font-weight:800;font-size:.82rem}
+  /* Filter aktif + reset yang jelas */
+  .active-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+  .active-filters[hidden]{display:none}
+  .active-filters .af-label{font-weight:800;color:var(--ink-2);font-size:.9rem}
+  .af-chip{min-height:44px;padding:9px 14px;border-radius:var(--dv-radius-pill);border:1px solid var(--dv-border-focus);background:var(--dv-bg-elevated);color:var(--ink);font-weight:700;font-size:.88rem}
+  .af-reset{min-height:44px;padding:9px 16px;border-radius:var(--dv-radius-pill);border:0;background:var(--ink);color:var(--bg);font-weight:800}
+  /* Skeleton tenang saat Tampilkan lagi */
+  .skeleton-card{grid-column:span 2;border:1px solid var(--line);border-radius:var(--dv-radius-lg);padding:20px;min-height:320px;background:var(--dv-bg-card)}
+  @media (max-width:1020px){.skeleton-card{grid-column:span 1}}
+  .skeleton-line{height:16px;border-radius:8px;margin-bottom:14px;background:linear-gradient(90deg,#171D2B,#1F273A,#171D2B);background-size:200% 100%;animation:dv-shimmer 1.2s linear infinite}
+  .skeleton-line.tall{height:124px;border-radius:var(--dv-radius-md)}
+  .skeleton-line.short{width:55%}
+  @keyframes dv-shimmer{to{background-position:-200% 0}}
+  /* Global Command Search */
+  dialog.command-dialog{border:1px solid var(--line);background:var(--dv-bg-elevated);color:var(--ink);border-radius:20px;padding:0;max-width:640px;width:calc(100% - 24px);max-height:calc(100dvh - 48px);overflow:auto;box-shadow:var(--dv-shadow-card)}
+  dialog.command-dialog::backdrop{background:rgba(5,7,12,.66)}
+  .command-in{padding:20px}
+  .command-in h3{margin:0 44px 6px 0;font-size:1.3rem;letter-spacing:-.02em}
+  .command-in .command-sub{margin:0 0 16px;color:var(--ink-2);font-size:.92rem;line-height:1.6}
+  .command-search{display:flex;align-items:center;gap:10px;background:var(--dv-bg-card);border:1px solid var(--line);border-radius:var(--dv-radius-pill);padding:0 18px;min-height:54px}
+  .command-search:focus-within{border-color:var(--dv-border-focus)}
+  .command-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;min-height:50px;outline:none}
+  .command-search input::placeholder{color:var(--ink-3)}
+  .command-group-label{margin:18px 0 8px;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+  .command-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .command-chip{min-height:44px;padding:9px 15px;border-radius:var(--dv-radius-pill);border:1px solid var(--line);background:var(--dv-bg-card);color:var(--ink);font-weight:700;font-size:.9rem}
+  .command-results{display:grid;gap:6px;margin-top:8px}
+  .command-result{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:var(--dv-radius-md);padding:10px 12px;font:inherit;cursor:pointer}
+  .command-result:hover,.command-result.active{background:var(--dv-bg-card);border-color:var(--line)}
+  .command-result b{display:block;font-size:.98rem}
+  .command-result small{display:block;color:var(--ink-3);font-weight:600;font-size:.82rem;margin-top:2px}
+  .command-result .cr-kind{margin-left:auto;flex:none;color:var(--dv-accent-primary);font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  .command-empty{border:1px dashed var(--line);border-radius:var(--dv-radius-md);padding:18px;color:var(--ink-2);line-height:1.65}
+  .command-empty a{color:var(--dv-accent-secondary);font-weight:800}
+  .command-hint{margin-top:16px;color:var(--ink-3);font-size:.82rem}
+  @media (prefers-reduced-motion: reduce){
+    .skeleton-line{animation:none}
+    .reading-progress{transition:none}
+    .genre-card:hover,.collection-card:hover{transform:none}
+  }
+
+  /* Navbar desktop harus muat utuh: brand + kategori + Pilihan Editor
+     + Direktori + WhatsApp + Cari + Watchlist tanpa meluber. */
+  .topbar-in{min-width:0}
+  .topbar nav{flex:none}
+  .nav-actions{flex:none}
+  @media (max-width:1500px){
+    .brand small{display:none}
+    .wa-long{display:none}
+    .nav-action kbd{display:none}
+    .topbar nav a{padding:9px 8px}
+    .topbar-in{gap:10px}
+  }
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#direktori">Lewati ke direktori</a>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -764,16 +897,19 @@
       <span>Drama Vault Indonesia<small>Info Kdrama × Info Dracin</small></span>
     </a>
     <nav aria-label="Navigasi utama">
-      <a href="#atas">Beranda</a>
       <a href="#direktori" data-cat="k">K-Drama</a>
       <a href="#direktori" data-cat="c">Dracin</a>
       <a href="#direktori" data-cat="short">Short Drama</a>
       <a href="#direktori" data-cat="j">J-Drama</a>
       <a href="#direktori" data-cat="thai">Drama Thailand</a>
+      <a href="#pilihan">Pilihan Editor</a>
       <a href="#direktori">Direktori</a>
-      <a href="#faq">Cara Memilih</a>
       <a class="cta-wa" href="https://whatsapp.com/channel/0029VbE3r0aDp2Q68hBpvc2A" target="_blank" rel="noopener" aria-label="Saluran WhatsApp Info Dracin dan Kdrama, membuka tab baru"><span class="wa-long">Saluran&nbsp;</span>WhatsApp</a>
     </nav>
+    <div class="nav-actions">
+      <button type="button" class="nav-action" id="command-open" aria-haspopup="dialog" aria-label="Buka pencarian global"><span aria-hidden="true">⌕</span><span class="nav-action-label">Cari</span><kbd>Ctrl K</kbd></button>
+      <button type="button" class="nav-action" id="watchlist-open" aria-label="Buka watchlistku"><span aria-hidden="true">♥</span><span class="nav-action-label">Watchlist</span><span class="watch-badge" id="watch-badge" hidden>0</span></button>
+    </div>
     <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi">☰</button>
   </div>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Menu navigasi">
@@ -785,6 +921,9 @@
     <a href="#direktori" data-cat="thai">Drama Thailand</a>
     <a href="#malam-ini">Discovery Center</a>
     <a href="#pilihan">Pilihan Editor</a>
+    <a href="#short-hub">Short Drama Hub</a>
+    <a href="#koleksi">Koleksi Kurasi</a>
+    <a href="#baru">Baru di Vault</a>
     <a href="#direktori">Direktori 114 Platform &amp; Situs Resmi</a>
     <a href="#faq">Cara Memilih</a>
     <a href="#tentang">Tentang &amp; Kebijakan Editorial</a>
@@ -878,8 +1017,15 @@
 <div class="wrap">
   <section id="pilihan" aria-labelledby="pilihan-title">
     <h2 id="pilihan-title" tabindex="-1">Pilihan Editor minggu ini</h2>
-    <p class="sec-lead">Delapan platform unggulan pilihan editor yang paling gampang buat mulai nonton minggu ini — bukan peringkat trending, melainkan kurasi redaksi. Ketuk kartunya untuk lihat detailnya. Diperbarui 27 Desember 2026.</p>
-    <div class="rak">
+    <p class="sec-lead">Delapan platform unggulan pilihan editor yang paling gampang buat mulai nonton minggu ini — bukan peringkat trending, melainkan kurasi redaksi. Ketuk kartunya untuk lihat detailnya. Diperbarui 29 Desember 2026.</p>
+    <div class="editor-tabs" role="tablist" aria-label="Pilihan Editor per kategori">
+      <button type="button" class="editor-tab" role="tab" id="tab-semua" data-editor-tab="semua" aria-selected="true" aria-controls="editor-rak" tabindex="0">Semua</button>
+      <button type="button" class="editor-tab" role="tab" id="tab-k" data-editor-tab="k" aria-selected="false" aria-controls="editor-rak" tabindex="-1">K-Drama</button>
+      <button type="button" class="editor-tab" role="tab" id="tab-c" data-editor-tab="c" aria-selected="false" aria-controls="editor-rak" tabindex="-1">Dracin</button>
+      <button type="button" class="editor-tab" role="tab" id="tab-short" data-editor-tab="short" aria-selected="false" aria-controls="editor-rak" tabindex="-1">Short Drama</button>
+      <button type="button" class="editor-tab" role="tab" id="tab-thai" data-editor-tab="thai" aria-selected="false" aria-controls="editor-rak" tabindex="-1">Drama Thailand</button>
+    </div>
+    <div class="rak" id="editor-rak" role="tabpanel" aria-labelledby="tab-semua">
       <button type="button" class="rak-card" data-detail-name="Melolo" aria-label="Lihat detail Melolo">
         <span class="card-visual v-short"><span class="card-tile"><span class="card-mono" aria-hidden="true">Me</span></span></span>
         <span class="rak-name">Melolo</span>
@@ -1027,6 +1173,35 @@
       <button type="button" class="genre-card g-sub" data-cat="sub"><small>26 platform</small><b>Subtitle Indonesia</b><span>Yang katalog drama Asianya bersubtitle Indonesia resmi</span></button>
     </div>
   </section>
+
+  <section id="short-hub" aria-labelledby="short-hub-title">
+    <h2 id="short-hub-title" tabindex="-1">Short Drama Discovery Hub</h2>
+    <p class="sec-lead">35 aplikasi short drama ada di direktori, 34 bisa mulai gratis, dan 6 berkategori Subtitle Indonesia. Yang perlu jujur dari awal: &ldquo;gratis&rdquo; di short drama biasanya berarti episode awal gratis, bukan satu judul penuh gratis. Ini cara membuka episode terkunci yang paling umum.</p>
+    <div class="hub-grid">
+      <div class="hub-card"><span class="hub-tag">Episode awal</span><h3>Gratis di pembuka</h3><p>Beberapa episode pertama umumnya bisa ditonton tanpa bayar supaya kamu tahu ceritanya. Setelah itu episode berikutnya terkunci sampai dibuka dengan salah satu cara di bawah.</p></div>
+      <div class="hub-card"><span class="hub-tag">Tanpa bayar</span><h3>Iklan &amp; bonus harian</h3><p>Menonton iklan, check-in, atau bonus harian memberi koin/akses episode. Ini jalur paling hemat, hanya lebih lambat dan jumlahnya dibatasi aplikasi.</p></div>
+      <div class="hub-card"><span class="hub-tag warn">Bayar per episode</span><h3>Koin</h3><p>Koin dibeli lalu dipakai membuka episode satu per satu. Cek harga per episode dan sisa koin sebelum membeli paket besar, karena totalnya bisa melebihi langganan.</p></div>
+      <div class="hub-card"><span class="hub-tag warn">Perhatikan auto-renew</span><h3>VIP / langganan mingguan</h3><p>Langganan membuka lebih banyak episode, tetapi paket mingguan biasanya memperpanjang dan menagih otomatis. Batalkan di pengaturan langganan Play Store/App Store kalau tidak mau lanjut.</p></div>
+    </div>
+    <div class="hub-chips" role="group" aria-label="Saring short drama">
+      <button type="button" class="mood-chip" data-short-acc="subtitle">Short drama subtitle Indonesia</button>
+      <button type="button" class="mood-chip" data-short-acc="gratis">Bisa mulai gratis</button>
+      <button type="button" class="mood-chip" data-short-acc="freemium">Freemium / model koin-iklan</button>
+      <button type="button" class="mood-chip" data-short-acc="semua">Semua 35 aplikasi populer</button>
+    </div>
+  </section>
+  <section id="koleksi" aria-labelledby="koleksi-title">
+    <h2 id="koleksi-title" tabindex="-1">Koleksi kurasi editor</h2>
+    <p class="sec-lead">Jalan pintas berdasarkan suasana dan cara menonton. Ketuk kartunya: Discovery Center atau direktori langsung tersaring ke platform resmi yang relevan. Ini kurasi redaksi, bukan klaim peringkat.</p>
+    <div class="collection-grid">
+      <button type="button" class="collection-card" data-collection-mood="balas"><b>Buat yang suka balas dendam</b><span>Konflik langsung meledak, tokoh utama bangkit, dan episode pendek membuat balasannya terasa cepat.</span><small>Lihat rekomendasi →</small></button>
+      <button type="button" class="collection-card" data-collection-mood="baper"><b>Drakor romantis buat akhir pekan</b><span>Mulai dari platform dengan katalog romansa Korea dan China yang kuat, banyak yang bisa mulai gratis.</span><small>Lihat rekomendasi →</small></button>
+      <button type="button" class="collection-card" data-collection-mood="istana"><b>Kolosal &amp; intrik istana</b><span>Kerajaan, kostum megah, dan perebutan takhta dari platform dracin resmi.</span><small>Lihat rekomendasi →</small></button>
+      <button type="button" class="collection-card" data-collection-mood="ceo"><b>CEO romance episode pendek</b><span>Bos dingin, kontrak nikah, dan plot cepat khas short drama buat selingan singkat.</span><small>Lihat rekomendasi →</small></button>
+      <button type="button" class="collection-card" data-collection-cat="short" data-collection-acc="gratis"><b>Short drama teman istirahat</b><span>Episode 1–2 menit yang bisa mulai gratis. Ingat, lanjutannya biasanya iklan, koin, atau VIP.</span><small>Saring direktori →</small></button>
+      <button type="button" class="collection-card" data-collection-cat="semua" data-collection-acc="gratis"><b>Gratis dulu, langganan belakangan</b><span>105 platform dan situs resmi yang bisa mulai gratis, dari streaming sampai saluran resmi.</span><small>Saring direktori →</small></button>
+    </div>
+  </section>
   <section id="terakhir" aria-labelledby="terakhir-title" hidden>
     <h2 id="terakhir-title" tabindex="-1">Terakhir dilihat</h2>
     <p class="sec-lead">Platform yang baru kamu buka detailnya di browser ini. Ketuk untuk membuka lagi.</p>
@@ -1078,21 +1253,23 @@
       <button type="button" class="chip" data-acc="fav" aria-pressed="false" id="fav-chip">♥ Watchlistku</button>
       <label class="sort-box"><select id="watch-status" aria-label="Saring watchlist berdasarkan status">
         <option value="semua" selected>Semua status watchlist</option>
-        <option value="mau">Mau ditonton</option>
-        <option value="sedang">Sedang ditonton</option>
-        <option value="selesai">Selesai</option>
+        <option value="mau">Ingin Ditonton</option>
+        <option value="sedang">Sedang Ditonton</option>
+        <option value="selesai">Tamat</option>
+        <option value="ditunda">Ditunda</option>
         <option value="favorit">Favorit</option>
       </select></label>
       </div>
     </div>
   </div>
 </div>
-<p class="wrap finder-note">Watchlist dan daftar terakhir dilihat tersimpan di browser ini saja, tanpa akun, dan tidak sinkron antar perangkat. Semua tautan direktori resmi dan membuka tab baru; yang wilayahnya terbatas diberi label di kartunya, dan yang berlabel “Iklan afiliasi” adalah iklan. Katalog, harga, dan subtitle per judul bisa berubah — cek di situs resminya.</p>
+<p class="wrap finder-note">Watchlist (Ingin Ditonton, Sedang Ditonton, Tamat, Ditunda, Favorit) dan daftar terakhir dilihat tersimpan di browser ini saja, tanpa akun, dan tidak sinkron antar perangkat. Semua tautan direktori resmi dan membuka tab baru; yang wilayahnya terbatas diberi label di kartunya, dan yang berlabel “Iklan afiliasi” adalah iklan. Katalog, harga, dan subtitle per judul bisa berubah — cek di situs resminya.</p>
 
 <main class="wrap">
   <section id="direktori" aria-labelledby="direktori-title">
     <h2 id="direktori-title" tabindex="-1">Direktori 114 platform &amp; situs resmi</h2>
     <p class="count-line" id="count-line" aria-live="polite" tabindex="-1">Menampilkan 12 dari 114 platform &amp; situs resmi</p>
+    <div class="active-filters" id="active-filters" hidden aria-label="Filter aktif"></div>
     <!-- 114 kartu di bawah ini HTML statis (prerender) agar terbaca crawler
          dan pengunjung tanpa JavaScript. JavaScript hanya menyembunyikan /
          menampilkan kartu untuk filter, pencarian, dan tombol Tampilkan lagi.
@@ -2991,6 +3168,8 @@
       <a href="#pilihan">Pilihan Editor</a>
       <a href="#malam-ini">Discovery Center</a>
       <a href="#genre">Genre &amp; Kategori</a>
+      <a href="#short-hub">Short Drama Hub</a>
+      <a href="#koleksi">Koleksi Kurasi</a>
       <a href="#direktori">Direktori</a>
       <a href="#baru">Baru di Vault</a>
       <a href="#faq">Cara Memilih</a>
@@ -3004,6 +3183,35 @@
   </div>
 </footer>
 
+
+<dialog class="command-dialog" id="command-dialog" aria-labelledby="command-title">
+  <button type="button" class="detail-close" id="command-close" aria-label="Tutup pencarian global">✕</button>
+  <div class="command-in">
+    <h3 id="command-title">Cari di Drama Vault</h3>
+    <p class="command-sub">Platform, kategori, dan genre dari direktori 114 platform &amp; situs resmi. Ketik untuk menyaring, gunakan ↑ ↓ lalu Enter, Esc untuk menutup.</p>
+    <label class="command-search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="command-q" type="search" placeholder="Cari Melolo, Viu, gratis, subtitle Indonesia…" aria-label="Cari platform, kategori, atau genre" aria-controls="command-results" aria-expanded="true" autocomplete="off">
+    </label>
+    <div id="command-popular">
+      <p class="command-group-label">Populer</p>
+      <div class="command-chips">
+        <button type="button" class="command-chip" data-command-chip="Melolo">Melolo</button>
+        <button type="button" class="command-chip" data-command-chip="Viu">Viu</button>
+        <button type="button" class="command-chip" data-command-chip="iQIYI">iQIYI</button>
+        <button type="button" class="command-chip" data-command-chip="subtitle Indonesia">Subtitle Indonesia</button>
+        <button type="button" class="command-chip" data-command-chip="gratis">Gratis</button>
+      </div>
+    </div>
+    <div id="command-recent" hidden>
+      <p class="command-group-label">Pencarian terakhir</p>
+      <div class="command-chips" id="command-recent-chips"></div>
+    </div>
+    <p class="command-group-label" id="command-results-label">Hasil</p>
+    <div class="command-results" id="command-results" role="listbox" aria-labelledby="command-results-label"></div>
+    <p class="command-hint">Pintasan: Ctrl/⌘ + K atau tombol / membuka pencarian ini dari mana saja.</p>
+  </div>
+</dialog>
 <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-name">
   <button type="button" class="detail-close" id="detail-close" aria-label="Tutup detail">✕</button>
   <div class="detail-in" id="detail-in"></div>
@@ -3140,7 +3348,7 @@ function render(){
   document.getElementById("empty").hidden = list.length !== 0;
   if (list.length === 0 && state.acc === "fav" && !state.q){
     document.getElementById("empty-title").textContent = "Watchlist masih kosong";
-    document.getElementById("empty-text").textContent = "Ketuk tombol ♥ Simpan di kartu platform mana pun, atau atur statusnya (Mau ditonton, Sedang ditonton, Selesai, Favorit) dari detail platform. Tersimpan di browser ini saja, tanpa akun, tidak sinkron antar perangkat. Sambil itu, ini platform populer:";
+    document.getElementById("empty-text").textContent = "Ketuk tombol ♥ Simpan di kartu platform mana pun, atau atur statusnya (Ingin Ditonton, Sedang Ditonton, Tamat, Ditunda, Favorit) dari detail platform. Tersimpan di browser ini saja, tanpa akun, tidak sinkron antar perangkat. Sambil itu, ini platform populer:";
   } else {
     document.getElementById("empty-title").textContent = "Tidak ketemu";
     document.getElementById("empty-text").textContent = "Coba kata kunci lain, atau longgarkan filternya. Sambil itu, ini platform populer yang sering dibuka pengunjung:";
@@ -3158,6 +3366,7 @@ function render(){
   /* Render pertama selesai: kartu deferred kini diatur atribut hidden,
      jadi aturan sembunyi-sebelum-paint di CSS tidak lagi diperlukan. */
   document.documentElement.classList.add("js-ready");
+  if (typeof syncUrlAndActive === "function") syncUrlAndActive();
 }
 
 /* Setelah filter/pencarian berubah, bawa pengguna ke awal hasil:
@@ -3239,14 +3448,29 @@ document.getElementById("q").addEventListener("input", function(e){
   }, 120);
 });
 document.getElementById("load-more").addEventListener("click", function(){
-  visibleLimit += PAGE_SIZE;
-  render();
+  var btn = this;
+  if (btn.disabled) return;
+  btn.disabled = true;
+  var grid = document.getElementById("grid");
+  var skels = [];
+  for (var si = 0; si < 3; si++){
+    var sk = document.createElement("div");
+    sk.className = "skeleton-card"; sk.setAttribute("aria-hidden", "true");
+    sk.innerHTML = '<div class="skeleton-line tall"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div>';
+    grid.appendChild(sk); skels.push(sk);
+  }
+  setTimeout(function(){
+    skels.forEach(function(sk){ sk.remove(); });
+    visibleLimit += PAGE_SIZE;
+    render();
+    btn.disabled = false;
   /* Tombol tetap di DOM selama masih ada sisa, jadi fokus tidak hilang.
      Saat semua sudah tampil tombol disembunyikan: pindahkan fokus ke
      baris hitungan (aria-live) tanpa menggeser halaman. */
-  if (this.hidden){
+  if (btn.hidden){
     document.getElementById("count-line").focus({ preventScroll: true });
   }
+  }, reducedMotion() ? 0 : 180);
 });
 document.addEventListener("click", function(e){
   var catBtn = e.target.closest("[data-cat]");
@@ -3260,7 +3484,7 @@ document.addEventListener("click", function(e){
       var hq = document.getElementById("hero-q"); if (hq) hq.value = "";
       var ws = document.getElementById("watch-status"); if (ws) ws.value = "semua";
       if (window.location.hash !== "#direktori"){
-        window.history.pushState(null, "", "#direktori");
+        window.history.pushState(null, "", window.location.pathname + window.location.search + "#direktori");
       }
     }
     Array.prototype.forEach.call(document.querySelectorAll('.topbar nav a[data-cat]'), function(a){
@@ -3308,14 +3532,15 @@ document.addEventListener("click", function(e){
         menuBtn.setAttribute("aria-label", "Buka menu navigasi");
       }
       if (window.location.hash !== "#" + id){
-        window.history.pushState(null, "", "#" + id);
+        window.history.pushState(null, "", window.location.pathname + window.location.search + "#" + id);
       }
       scrollToAnchor(id);
     }
   }
 });
 document.getElementById("reset").addEventListener("click", function(){
-  state.q = ""; state.cat = "semua"; state.acc = "semua"; state.watch = "semua";
+  state.q = ""; state.cat = "semua"; state.acc = "semua"; state.watch = "semua"; state.sort = "rekomendasi";
+  document.getElementById("sort").value = "rekomendasi";
   visibleLimit = PAGE_SIZE;
   clearTimeout(searchTimer);
   document.getElementById("q").value = "";
@@ -3373,6 +3598,8 @@ function cardData(card){
       return { text: b.textContent.trim(), note: b.classList.contains("note"), free: b.classList.contains("free") };
     }),
     href: visit ? visit.getAttribute("href") : "#",
+    access: card.getAttribute("data-access") || "",
+    cats: card.getAttribute("data-cats") || "",
     visualClass: visual ? visual.className.replace(" detail-open", "") : "card-visual",
     visualInner: visual ? visual.innerHTML : ""
   };
@@ -3389,8 +3616,12 @@ function syncFavButtons(){
   });
   var chip = document.getElementById("fav-chip");
   if (chip) chip.textContent = "♥ Watchlistku" + (favs.length ? " (" + favs.length + ")" : "");
+  var badge = document.getElementById("watch-badge");
+  if (badge){ badge.hidden = favs.length === 0; badge.textContent = String(favs.length); }
+  var wbtn = document.getElementById("watchlist-open");
+  if (wbtn) wbtn.setAttribute("aria-label", "Buka watchlistku, " + favs.length + " platform tersimpan di browser ini");
 }
-var WATCH_LABEL = { mau:"Mau ditonton", sedang:"Sedang ditonton", selesai:"Selesai", favorit:"Favorit" };
+var WATCH_LABEL = { mau:"Ingin Ditonton", sedang:"Sedang Ditonton", selesai:"Tamat", ditunda:"Ditunda", favorit:"Favorit" };
 function toggleFav(name){
   if (watchlist[name]){ delete watchlist[name]; toast(name + " dihapus dari watchlist"); }
   else { watchlist[name] = "favorit"; toast(name + " disimpan ke watchlist ♥"); }
@@ -3466,7 +3697,7 @@ function openDetail(name, opener){
   var similar = cards.filter(function(c){
     return c !== card && (" " + c.getAttribute("data-cats") + " ").indexOf(" " + primaryCat + " ") !== -1;
   }).slice(0, 4).map(cardName);
-  var watchOpts = [["", "Belum di watchlist"], ["mau", "Mau ditonton"], ["sedang", "Sedang ditonton"], ["selesai", "Selesai"], ["favorit", "Favorit"]]
+  var watchOpts = [["", "Belum di watchlist"], ["mau", "Ingin Ditonton"], ["sedang", "Sedang Ditonton"], ["selesai", "Tamat"], ["ditunda", "Ditunda"], ["favorit", "Favorit"]]
     .map(function(o){
       return '<option value="' + o[0] + '"' + ((watchlist[d.name] || "") === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
     }).join("");
@@ -3497,18 +3728,34 @@ function openDetail(name, opener){
 }
 function openCompare(opener){
   if (!compareSet.length){ toast("Pilih dulu platformnya lewat tombol ⇄ Banding"); return; }
+  function businessModel(d){
+    var all = d.badges.map(function(b){ return b.text; }).join(" · ");
+    var model = d.access === "gratis" ? "Gratis" : d.access === "freemium" ? "Freemium (sebagian gratis, sebagian terkunci)" : "Langganan / berbayar";
+    if (/koin/i.test(all)) model += " · koin per episode";
+    if (/iklan/i.test(all) && d.access !== "berbayar") model += " · ada iklan/bonus";
+    if (/auto-renew/i.test(all)) model += " · cek auto-renew langganan";
+    return model;
+  }
   var rows = [
     ["Kategori", function(d){ return d.cat; }],
+    ["Model bisnis", businessModel],
     ["Akses", function(d){ return d.badges.length ? d.badges[0].text : ""; }],
-    ["Subtitle", function(d){
+    ["Harga", function(){ return "Cek di platform (harga & promo berubah)"; }],
+    ["Subtitle Indonesia", function(d){
       return d.badges.filter(function(b){ return /subtitle/i.test(b.text); })
         .map(function(b){ return b.text; }).join(", ") || "Cek di halaman judulnya";
+    }],
+    ["Batasan wilayah", function(d){
+      var w = d.badges.filter(function(b){ return /wilayah|belum tersedia/i.test(b.text); })
+        .map(function(b){ return b.text; });
+      return w.length ? w.join(" · ") : "Tidak ada label batas wilayah di kartu — cek ketersediaan di platform";
     }],
     ["Peringatan", function(d){
       var w = d.badges.filter(function(b){ return b.note || isWarn(b.text); })
         .map(function(b){ return b.text; });
       return w.length ? w.join(" · ") : "Tidak ada catatan khusus";
     }],
+    ["Terakhir diperiksa", function(){ return "29 Desember 2026"; }],
     ["Tautan resmi", function(d){
       return '<a href="' + esc(d.href) + '" target="_blank" rel="noopener">Kunjungi ↗</a>';
     }]
@@ -3720,10 +3967,335 @@ if (heroCari) heroCari.addEventListener("click", function(){
   setTimeout(function(){ document.getElementById("q").focus({ preventScroll: true }); }, 450);
 });
 /* Tautan pencarian ?q= (SearchAction) menerapkan pencarian yang sama. */
-try {
-  var qParam = new URLSearchParams(window.location.search).get("q");
-  if (qParam){ state.q = qParam.trim(); document.getElementById("q").value = qParam; }
-} catch (err) {}
+function applyUrlParams(){
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var cats = ["semua","short","k","c","j","thai","database","berita","info","sub"];
+    var accs = ["semua","gratis","freemium","berbayar","subtitle","wilayah","nosignup","fav"];
+    var sorts = ["rekomendasi","gratis","az"];
+    var watches = ["semua","mau","sedang","selesai","ditunda","favorit"];
+    var kat = params.get("kategori"), aks = params.get("akses"), qv = params.get("q");
+    var urut = params.get("urut"), status = params.get("status");
+    state.cat = cats.indexOf(kat) !== -1 ? kat : "semua";
+    state.acc = accs.indexOf(aks) !== -1 ? aks : "semua";
+    state.sort = sorts.indexOf(urut) !== -1 ? urut : "rekomendasi";
+    state.watch = watches.indexOf(status) !== -1 ? status : "semua";
+    state.q = qv ? qv.trim() : "";
+    document.getElementById("q").value = state.q;
+    var hq3 = document.getElementById("hero-q"); if (hq3) hq3.value = state.q;
+    document.getElementById("sort").value = state.sort;
+    var ws3 = document.getElementById("watch-status"); if (ws3) ws3.value = state.watch;
+  } catch (err) {}
+}
+applyUrlParams();
+window.addEventListener("popstate", function(){
+  applyUrlParams();
+  visibleLimit = PAGE_SIZE;
+  render();
+});
+
+/* ===== Delta PRO: URL query, filter aktif, command search, tab editor,
+   short hub, koleksi, progres scroll ===== */
+var CAT_LABEL = { semua:"Semua kategori", short:"Short Drama", k:"K-Drama", c:"Dracin", j:"J-Drama", thai:"Drama Thailand", database:"Database Drama", berita:"Berita Drama", info:"Info & Jadwal Tayang", sub:"Subtitle Indonesia" };
+var ACC_LABEL = { semua:"Semua akses", gratis:"Bisa mulai gratis", freemium:"Gratis iklan / freemium", berbayar:"Berbayar", subtitle:"Subtitle Indonesia", wilayah:"Terbatas wilayah", nosignup:"Info tanpa daftar", fav:"Watchlistku" };
+function syncUrlAndActive(){
+  try {
+    var params = new URLSearchParams();
+    if (state.cat !== "semua") params.set("kategori", state.cat);
+    if (state.acc !== "semua") params.set("akses", state.acc);
+    if (state.q) params.set("q", state.q);
+    if (state.sort !== "rekomendasi") params.set("urut", state.sort);
+    if (state.watch !== "semua") params.set("status", state.watch);
+    var qs = params.toString();
+    var url = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+    if (url !== window.location.pathname + window.location.search + window.location.hash){
+      window.history.replaceState(null, "", url);
+    }
+  } catch (err) {}
+  var bar = document.getElementById("active-filters");
+  if (!bar) return;
+  var chips = [];
+  if (state.cat !== "semua") chips.push(["cat", "Kategori: " + CAT_LABEL[state.cat]]);
+  if (state.acc !== "semua") chips.push(["acc", "Akses: " + ACC_LABEL[state.acc]]);
+  if (state.q) chips.push(["q", "Cari: \u201C" + state.q + "\u201D"]);
+  if (state.watch !== "semua") chips.push(["watch", "Status: " + (WATCH_LABEL[state.watch] || state.watch)]);
+  if (state.sort !== "rekomendasi") chips.push(["sort", "Urut: " + (state.sort === "gratis" ? "Gratis dulu" : "A\u2013Z")]);
+  bar.hidden = chips.length === 0;
+  bar.innerHTML = chips.length
+    ? '<span class="af-label">Filter aktif:</span>' + chips.map(function(c){
+        return '<button type="button" class="af-chip" data-clear-filter="' + c[0] + '" aria-label="Hapus filter ' + esc(c[1]) + '">' + esc(c[1]) + " \u2715</button>";
+      }).join("") + '<button type="button" class="af-reset" id="reset-filter">Reset filter</button>'
+    : "";
+}
+function resetAllFilters(scroll){
+  state.q = ""; state.cat = "semua"; state.acc = "semua"; state.watch = "semua"; state.sort = "rekomendasi";
+  visibleLimit = PAGE_SIZE;
+  clearTimeout(searchTimer);
+  document.getElementById("q").value = "";
+  var hq = document.getElementById("hero-q"); if (hq) hq.value = "";
+  document.getElementById("sort").value = "rekomendasi";
+  var ws = document.getElementById("watch-status"); if (ws) ws.value = "semua";
+  render();
+  if (scroll !== false) scrollToResults();
+}
+function applyDirectoryFilter(cat, acc){
+  state.cat = cat; state.acc = acc; state.q = ""; state.watch = "semua";
+  visibleLimit = PAGE_SIZE;
+  document.getElementById("q").value = "";
+  var hq = document.getElementById("hero-q"); if (hq) hq.value = "";
+  var ws = document.getElementById("watch-status"); if (ws) ws.value = "semua";
+  if (window.location.hash !== "#direktori"){
+    window.history.pushState(null, "", window.location.pathname + window.location.search + "#direktori");
+  }
+  render();
+  scrollToResults();
+}
+/* Progres scroll halaman */
+(function(){
+  var bar = document.getElementById("reading-progress");
+  if (!bar) return;
+  var ticking = false;
+  function update(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = "scaleX(" + ratio + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+/* Tab Pilihan Editor per kategori: platform nyata dari direktori. */
+var EDITOR_PICKS = {
+  k: ["Viu", "Rakuten Viki", "Netflix", "WeTV"],
+  c: ["iQIYI", "WeTV", "YOUKU (International)", "MangoTV (International)"],
+  short: ["Melolo", "DramaBox", "ReelShort", "PineDrama"],
+  thai: ["Viu", "WeTV", "TrueID", "GMMTV OFFICIAL"]
+};
+var editorRak = document.getElementById("editor-rak");
+var editorAllHtml = editorRak ? editorRak.innerHTML : "";
+function renderEditorTab(key){
+  if (!editorRak) return;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-editor-tab]"), function(tab){
+    var on = tab.getAttribute("data-editor-tab") === key;
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = on ? 0 : -1;
+    if (on) editorRak.setAttribute("aria-labelledby", tab.id);
+  });
+  if (key === "semua"){ editorRak.innerHTML = editorAllHtml; return; }
+  var names = (EDITOR_PICKS[key] || []).filter(function(n){ return cardByName(n); });
+  editorRak.innerHTML = names.map(function(n){
+    var d = cardData(cardByName(n));
+    var access = d.badges.length ? d.badges[0].text : "";
+    return '<button type="button" class="rak-card" data-detail-name="' + esc(d.name) + '" aria-label="Lihat detail ' + esc(d.name) + '">' +
+      '<span class="' + esc(d.visualClass) + '" aria-hidden="true">' + d.visualInner + "</span>" +
+      '<span class="rak-name">' + esc(d.name) + "</span>" +
+      "<small>" + esc(d.cat) + " \u00B7 " + esc(access) + "</small></button>";
+  }).join("");
+}
+document.addEventListener("click", function(e){
+  var tab = e.target.closest("[data-editor-tab]");
+  if (tab){ renderEditorTab(tab.getAttribute("data-editor-tab")); return; }
+  var shortChip = e.target.closest("[data-short-acc]");
+  if (shortChip){ applyDirectoryFilter("short", shortChip.getAttribute("data-short-acc")); return; }
+  var colMood = e.target.closest("[data-collection-mood]");
+  if (colMood){
+    currentMood = colMood.getAttribute("data-collection-mood");
+    renderMood();
+    scrollToAnchor("malam-ini");
+    return;
+  }
+  var colFilter = e.target.closest("[data-collection-cat]");
+  if (colFilter){
+    applyDirectoryFilter(colFilter.getAttribute("data-collection-cat"), colFilter.getAttribute("data-collection-acc") || "semua");
+    return;
+  }
+  var clearBtn = e.target.closest("[data-clear-filter]");
+  if (clearBtn){
+    var kind = clearBtn.getAttribute("data-clear-filter");
+    if (kind === "cat") state.cat = "semua";
+    if (kind === "acc") state.acc = "semua";
+    if (kind === "q"){ state.q = ""; document.getElementById("q").value = ""; var hq2 = document.getElementById("hero-q"); if (hq2) hq2.value = ""; }
+    if (kind === "watch"){ state.watch = "semua"; var ws2 = document.getElementById("watch-status"); if (ws2) ws2.value = "semua"; }
+    if (kind === "sort"){ state.sort = "rekomendasi"; document.getElementById("sort").value = "rekomendasi"; }
+    visibleLimit = PAGE_SIZE;
+    render();
+    return;
+  }
+  if (e.target.closest("#reset-filter")){ resetAllFilters(true); return; }
+  if (e.target.closest("#watchlist-open")){
+    applyDirectoryFilter("semua", "fav");
+    if (!favs.length) toast("Watchlist masih kosong — ketuk \u2665 Simpan di kartu platform");
+    return;
+  }
+});
+var editorTablist = document.querySelector(".editor-tabs");
+if (editorTablist) editorTablist.addEventListener("keydown", function(e){
+  var tabs = Array.prototype.slice.call(editorTablist.querySelectorAll("[data-editor-tab]"));
+  var i = tabs.indexOf(document.activeElement);
+  if (i === -1) return;
+  var next = null;
+  if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+  else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+  else if (e.key === "Home") next = tabs[0];
+  else if (e.key === "End") next = tabs[tabs.length - 1];
+  if (next){ e.preventDefault(); renderEditorTab(next.getAttribute("data-editor-tab")); next.focus(); }
+});
+/* ===== Global Command Search ===== */
+var commandItems = [];
+var commandActive = -1;
+var commandRecent = [];
+try { commandRecent = JSON.parse(localStorage.getItem("dv-cari-terakhir") || "[]"); } catch (err) { commandRecent = []; }
+if (!Array.isArray(commandRecent)) commandRecent = [];
+function saveCommandRecent(q){
+  q = (q || "").trim();
+  if (!q) return;
+  commandRecent = [q].concat(commandRecent.filter(function(x){ return x.toLowerCase() !== q.toLowerCase(); })).slice(0, 6);
+  try { localStorage.setItem("dv-cari-terakhir", JSON.stringify(commandRecent)); } catch (err) {}
+}
+function commandPool(){
+  var pool = cards.map(function(card){
+    var d = cardData(card);
+    return { kind: "Platform", title: d.name, sub: d.cat + (d.badges.length ? " \u00B7 " + d.badges[0].text : ""),
+      hay: (d.name + " " + d.cat + " " + d.desc + " " + d.badges.map(function(b){ return b.text; }).join(" ") + " " + (card.getAttribute("data-keywords") || "")).toLowerCase(),
+      action: "detail", value: d.name };
+  });
+  Object.keys(CAT_LABEL).forEach(function(k){
+    if (k === "semua") return;
+    pool.push({ kind: "Kategori", title: CAT_LABEL[k], sub: "Saring direktori ke kategori ini",
+      hay: CAT_LABEL[k].toLowerCase(), action: "cat", value: k });
+  });
+  [["gratis", "Bisa mulai gratis"], ["subtitle", "Subtitle Indonesia"], ["freemium", "Freemium / gratis iklan"], ["berbayar", "Berbayar / langganan"]].forEach(function(a){
+    pool.push({ kind: "Akses", title: a[1], sub: "Saring direktori berdasarkan akses",
+      hay: (a[0] + " " + a[1]).toLowerCase(), action: "acc", value: a[0] });
+  });
+  [["baper", "Genre: romantis bikin baper"], ["tegang", "Genre: thriller bikin tegang"], ["ketawa", "Genre: komedi bikin tertawa"],
+   ["balas", "Cerita: balas dendam"], ["ceo", "Cerita: CEO romance"], ["istana", "Cerita: kolosal & istana"],
+   ["time", "Cerita: time travel"], ["pendek", "Episode pendek / short drama"]].forEach(function(g){
+    pool.push({ kind: "Genre", title: g[1], sub: "Buka rekomendasi Discovery Center",
+      hay: (g[0] + " " + g[1]).toLowerCase(), action: "mood", value: g[0] });
+  });
+  return pool;
+}
+var COMMAND_POOL = null;
+function renderCommandResults(){
+  if (!COMMAND_POOL) COMMAND_POOL = commandPool();
+  var input = document.getElementById("command-q");
+  var q = input.value.trim().toLowerCase();
+  var words = q.split(/\s+/).filter(Boolean);
+  var scored = COMMAND_POOL.map(function(item, i){
+    var score = 0;
+    if (!words.length) score = item.kind === "Platform" ? 10 - Math.min(i, 9) : 0;
+    words.forEach(function(w){
+      if (item.title.toLowerCase().indexOf(w) === 0) score += 100;
+      else if (item.title.toLowerCase().indexOf(w) !== -1) score += 60;
+      else if (item.hay.indexOf(w) !== -1) score += 20;
+      else score -= 1000;
+    });
+    return { item: item, score: score, i: i };
+  }).filter(function(x){ return x.score > -500; })
+    .sort(function(a, b){ return b.score - a.score || a.i - b.i; })
+    .slice(0, 8);
+  commandItems = scored.map(function(x){ return x.item; });
+  commandActive = commandItems.length ? 0 : -1;
+  var box = document.getElementById("command-results");
+  if (!commandItems.length){
+    box.innerHTML = '<div class="command-empty"><strong>Tidak ketemu di direktori.</strong><br>' +
+      'Coba kata lain, misalnya &ldquo;gratis&rdquo; atau &ldquo;subtitle Indonesia&rdquo;. Mencari judul drama tertentu? ' +
+      'Cek ketersediaan resminya di <a href="https://www.justwatch.com/id" target="_blank" rel="noopener">JustWatch Indonesia \u2197</a> ' +
+      'atau <a href="https://mydramalist.com/" target="_blank" rel="noopener">MyDramaList \u2197</a>, lalu kembali ke sini untuk membuka platformnya.</div>';
+    input.removeAttribute("aria-activedescendant");
+    return;
+  }
+  box.innerHTML = commandItems.map(function(item, i){
+    return '<button type="button" class="command-result' + (i === commandActive ? " active" : "") + '" id="command-opt-' + i + '" role="option" aria-selected="' + (i === commandActive) + '" data-command-index="' + i + '">' +
+      "<span><b>" + esc(item.title) + "</b><small>" + esc(item.sub) + '</small></span><span class="cr-kind">' + esc(item.kind) + "</span></button>";
+  }).join("");
+  input.setAttribute("aria-activedescendant", "command-opt-0");
+}
+function setCommandActive(i){
+  if (!commandItems.length) return;
+  commandActive = (i + commandItems.length) % commandItems.length;
+  Array.prototype.forEach.call(document.querySelectorAll(".command-result"), function(el, idx){
+    el.classList.toggle("active", idx === commandActive);
+    el.setAttribute("aria-selected", String(idx === commandActive));
+  });
+  document.getElementById("command-q").setAttribute("aria-activedescendant", "command-opt-" + commandActive);
+  var activeEl = document.getElementById("command-opt-" + commandActive);
+  if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+}
+function runCommandItem(item, opener){
+  if (!item) return;
+  var input = document.getElementById("command-q");
+  saveCommandRecent(input.value.trim() || item.title);
+  closeDialog(document.getElementById("command-dialog"));
+  if (item.action === "detail") openDetail(item.value, opener || document.getElementById("command-open"));
+  else if (item.action === "cat") applyDirectoryFilter(item.value, "semua");
+  else if (item.action === "acc") applyDirectoryFilter("semua", item.value);
+  else if (item.action === "mood"){
+    currentMood = item.value;
+    renderMood();
+    scrollToAnchor("malam-ini");
+  }
+}
+function openCommand(opener){
+  var dlg = document.getElementById("command-dialog");
+  var recentWrap = document.getElementById("command-recent");
+  var recentChips = document.getElementById("command-recent-chips");
+  recentWrap.hidden = commandRecent.length === 0;
+  recentChips.innerHTML = commandRecent.map(function(q){
+    return '<button type="button" class="command-chip" data-command-chip="' + esc(q) + '">' + esc(q) + "</button>";
+  }).join("");
+  renderCommandResults();
+  openDialog(dlg, opener || document.getElementById("command-open"));
+  var input = document.getElementById("command-q");
+  input.focus({ preventScroll: true });
+  input.select();
+}
+document.getElementById("command-open").addEventListener("click", function(){ openCommand(this); });
+document.getElementById("command-close").addEventListener("click", function(){
+  closeDialog(document.getElementById("command-dialog"));
+});
+document.getElementById("command-dialog").addEventListener("click", function(e){
+  if (e.target === this){ closeDialog(this); return; }
+  var chip = e.target.closest("[data-command-chip]");
+  if (chip){
+    var input = document.getElementById("command-q");
+    input.value = chip.getAttribute("data-command-chip");
+    renderCommandResults();
+    input.focus({ preventScroll: true });
+    return;
+  }
+  var result = e.target.closest("[data-command-index]");
+  if (result) runCommandItem(commandItems[Number(result.getAttribute("data-command-index"))], document.getElementById("command-open"));
+});
+document.getElementById("command-q").addEventListener("input", renderCommandResults);
+document.getElementById("command-q").addEventListener("keydown", function(e){
+  if (e.key === "ArrowDown"){ e.preventDefault(); setCommandActive(commandActive + 1); }
+  else if (e.key === "ArrowUp"){ e.preventDefault(); setCommandActive(commandActive - 1); }
+  else if (e.key === "Enter"){
+    e.preventDefault();
+    if (commandItems[commandActive]) runCommandItem(commandItems[commandActive], document.getElementById("command-open"));
+    else if (this.value.trim()){ saveCommandRecent(this.value); closeDialog(document.getElementById("command-dialog")); applySearch(this.value); }
+  } else if (e.key === "Escape"){
+    e.preventDefault();
+    closeDialog(document.getElementById("command-dialog"));
+  }
+});
+document.addEventListener("keydown", function(e){
+  var tag = (e.target && e.target.tagName) || "";
+  var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable);
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
+    e.preventDefault();
+    openCommand(document.activeElement);
+  } else if (e.key === "/" && !typing){
+    e.preventDefault();
+    openCommand(document.activeElement);
+  }
+});
+
 syncFavButtons();
 syncCompare();
 renderRecent();
