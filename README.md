@@ -8,7 +8,7 @@ A curated directory of official, legal Asian drama platforms and info sites for 
 
 ## What is inside
 
-- 119 official entries: short-drama apps (Melolo, DramaBox, ReelShort, and more), streaming platforms, official YouTube channels, databases, news, and schedule info
+- 121 official entries: short-drama apps (Melolo, DramaBox, ReelShort, and more), streaming platforms, official YouTube channels, databases, news, and schedule info
 - Filters by 9 categories (Short Drama, K-Drama, Dracin, J-Drama, Thai Drama, Database, News, Schedule Info, Indonesian Subtitles) and by access (free to start, paid, info without sign-up)
 - Region-limited services and clip/trailer channels are labeled clearly; short-drama cards note coin/ad models and weekly auto-renew subscriptions
 - Honest stats computed from the data — no pirated streaming, download, or subtitle links
