@@ -201,7 +201,7 @@
         { "@type": "ListItem", "position": 116, "name": "DramaHits", "url": "https://apps.apple.com/sg/app/dramahits/id6759958604" },
         { "@type": "ListItem", "position": 117, "name": "Loomi", "url": "https://play.google.com/store/apps/details?id=com.loomi.asia&hl=en_US" },
         { "@type": "ListItem", "position": 118, "name": "BlinkDrama", "url": "https://play.google.com/store/apps/details?id=com.blink.drama.player" },
-        { "@type": "ListItem", "position": 121, "name": "ReelyGo", "url": "https://play.google.com/store/apps/details?id=com.zw.freeshortplay" },
+        { "@type": "ListItem", "position": 119, "name": "ReelyGo", "url": "https://play.google.com/store/apps/details?id=com.zw.freeshortplay" },
         { "@type": "ListItem", "position": 120, "name": "Shorten", "url": "https://play.google.com/store/apps/details?id=com.shorten&hl=id" },
         { "@type": "ListItem", "position": 121, "name": "Soonshot", "url": "https://play.google.com/store/apps/details?id=app.soonshot.soonshot" }
       ]
@@ -250,6 +250,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Di aplikasi short drama seperti Melolo, DramaBox, dan ReelShort, episode awal umumnya gratis. Episode terkunci dibuka dengan menonton iklan, koin/bonus harian, atau VIP/langganan. Hati-hati langganan mingguan: biasanya auto-renew alias memperpanjang dan menagih otomatis tiap minggu sampai kamu membatalkannya di pengaturan langganan Play Store/App Store. Kalau tidak mau bayar, jalur iklan dan bonus harian biasanya cukup, hanya lebih lambat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana cara membatalkan langganan mingguan auto-renew?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Batalkan lewat pengaturan langganan Google Play Store atau App Store, bukan hanya dari dalam aplikasi — dan menghapus aplikasi tidak membatalkan langganan. Setelah dibatalkan, akses biasanya tetap aktif sampai akhir periode yang sudah dibayar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana cara mengenali aplikasi short drama peniru?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mulai dari tautan resmi di direktori ini, lalu samakan nama developer di Google Play Store/App Store dengan keterangan operator di kartu platformnya. Nama dan ikon aplikasi bisa ditiru, nama developer resmi jauh lebih sulit dipalsukan. Hindari memasang APK dari situs tidak resmi yang menjanjikan episode gratis."
           }
         },
         {
@@ -889,6 +905,36 @@
     .topbar-in{gap:10px}
   }
 
+  /* Panduan akses short drama: tabel perbandingan + langkah, token sama. */
+  #panduan-akses{scroll-margin-top:212px;padding:36px 0 4px}
+  @media (max-width:640px){#panduan-akses{scroll-margin-top:188px}}
+  .guide-link{color:var(--dv-accent-secondary);font-weight:700}
+  .guide-table-wrap{border:1px solid var(--line);border-radius:var(--dv-radius-lg);background:var(--dv-bg-card);overflow:hidden}
+  .guide-caption{text-align:left;font-weight:800;padding:16px 20px 4px;color:var(--ink)}
+  .guide-table{width:100%;border-collapse:collapse;font-size:.94rem}
+  .guide-table th,.guide-table td{padding:14px 20px;text-align:left;vertical-align:top;border-top:1px solid var(--line);line-height:1.65}
+  .guide-table thead th{border-top:0;color:var(--ink);font-size:1rem}
+  .guide-table tbody th{color:var(--ink-3);font-weight:800;width:16%}
+  .guide-table td{color:var(--ink-2);width:28%}
+  .guide-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .guide-h3{margin:30px 0 8px;font-size:1.18rem;font-weight:800;letter-spacing:-.01em}
+  .guide-p{margin:0 0 12px;color:var(--ink-2);line-height:1.7;max-width:68ch}
+  .guide-steps,.guide-check{margin:0;padding:0;list-style:none;max-width:68ch;display:grid;gap:10px}
+  .guide-steps{counter-reset:guide-step}
+  .guide-steps li,.guide-check li{position:relative;padding-left:40px;color:var(--ink-2);line-height:1.65}
+  .guide-steps li{counter-increment:guide-step}
+  .guide-steps li::before{content:counter(guide-step);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--dv-bg-elevated);border:1px solid var(--line);color:var(--dv-accent-primary);font-weight:800;font-size:.82rem;display:grid;place-items:center}
+  .guide-check li::before{content:"✓";position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--dv-bg-elevated);border:1px solid var(--line);color:var(--dv-status-free);font-weight:800;font-size:.82rem;display:grid;place-items:center}
+  .guide-chip-link{display:inline-flex;align-items:center;text-decoration:none}
+  @media (max-width:820px){
+    .guide-table thead{display:none}
+    .guide-table,.guide-table tbody,.guide-table tr,.guide-table th,.guide-table td{display:block;width:auto}
+    .guide-table tbody th{width:auto;padding:16px 18px 2px;border-top:1px solid var(--line);color:var(--ink);font-size:1rem}
+    .guide-table td{width:auto;border-top:0;padding:8px 18px 4px}
+    .guide-table td:last-child{padding-bottom:16px}
+    .guide-table td::before{content:attr(data-label);display:block;font-weight:800;color:var(--dv-accent-primary);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+  }
+
 </style>
 </head>
 <body>
@@ -929,6 +975,7 @@
     <a href="#malam-ini">Discovery Center</a>
     <a href="#pilihan">Pilihan Editor</a>
     <a href="#short-hub">Short Drama Hub</a>
+    <a href="#panduan-akses">Panduan Akses Short Drama</a>
     <a href="#koleksi">Koleksi Kurasi</a>
     <a href="#baru">Baru di Vault</a>
     <a href="#direktori">Direktori 121 Platform &amp; Situs Resmi</a>
@@ -1183,7 +1230,7 @@
 
   <section id="short-hub" aria-labelledby="short-hub-title">
     <h2 id="short-hub-title" tabindex="-1">Short Drama Discovery Hub</h2>
-    <p class="sec-lead">42 aplikasi short drama ada di direktori, 41 bisa mulai gratis, dan 7 berkategori Subtitle Indonesia. Yang perlu jujur dari awal: &ldquo;gratis&rdquo; di short drama biasanya berarti episode awal gratis, bukan satu judul penuh gratis. Ini cara membuka episode terkunci yang paling umum.</p>
+    <p class="sec-lead">42 aplikasi short drama ada di direktori, 41 bisa mulai gratis, dan 7 berkategori Subtitle Indonesia. Yang perlu jujur dari awal: &ldquo;gratis&rdquo; di short drama biasanya berarti episode awal gratis, bukan satu judul penuh gratis. Ini cara membuka episode terkunci yang paling umum. Belum yakin pilih jalur yang mana? Baca <a class="guide-link" href="#panduan-akses">panduan perbandingan gratis beriklan, koin, dan langganan</a>.</p>
     <div class="hub-grid">
       <div class="hub-card"><span class="hub-tag">Episode awal</span><h3>Gratis di pembuka</h3><p>Beberapa episode pertama umumnya bisa ditonton tanpa bayar supaya kamu tahu ceritanya. Setelah itu episode berikutnya terkunci sampai dibuka dengan salah satu cara di bawah.</p></div>
       <div class="hub-card"><span class="hub-tag">Tanpa bayar</span><h3>Iklan &amp; bonus harian</h3><p>Menonton iklan, check-in, atau bonus harian memberi koin/akses episode. Ini jalur paling hemat, hanya lebih lambat dan jumlahnya dibatasi aplikasi.</p></div>
@@ -1195,6 +1242,88 @@
       <button type="button" class="mood-chip" data-short-acc="gratis">Bisa mulai gratis</button>
       <button type="button" class="mood-chip" data-short-acc="freemium">Freemium / model koin-iklan</button>
       <button type="button" class="mood-chip" data-short-acc="semua">Semua 42 aplikasi populer</button>
+    </div>
+  </section>
+  <section id="panduan-akses" aria-labelledby="panduan-title">
+    <h2 id="panduan-title" tabindex="-1">Gratis beriklan, koin, atau langganan: mana yang cocok?</h2>
+    <p class="sec-lead">Di aplikasi short drama, &ldquo;gratis&rdquo; hampir selalu berarti episode awal gratis — bukan satu judul penuh gratis. Begitu ceritanya mulai seru, episode berikutnya terkunci dan dibuka dengan salah satu dari tiga jalur di bawah. Tidak ada yang paling benar; yang cocok tergantung ritme nontonmu. Harga tidak kami tulis di sini karena tiap aplikasi sering mengubahnya — angka pastinya selalu cek di aplikasi resminya sebelum membayar.</p>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <caption class="guide-caption">Perbandingan tiga model akses short drama</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="guide-sr">Aspek</span></th>
+            <th scope="col">Gratis beriklan &amp; misi</th>
+            <th scope="col">Koin</th>
+            <th scope="col">Langganan VIP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Cara membuka episode</th>
+            <td data-label="Gratis beriklan &amp; misi">Menonton iklan, check-in harian, atau menyelesaikan misi di aplikasi untuk mendapat koin/akses episode.</td>
+            <td data-label="Koin">Membeli paket koin, lalu menukarnya per episode yang terkunci.</td>
+            <td data-label="Langganan VIP">Berlangganan paket (seringnya mingguan) untuk membuka banyak episode selama masa aktif.</td>
+          </tr>
+          <tr>
+            <th scope="row">Cocok buat</th>
+            <td data-label="Gratis beriklan &amp; misi">Penonton santai yang tidak keberatan menunggu dan hanya menonton beberapa episode sehari.</td>
+            <td data-label="Koin">Penonton yang hanya mengejar satu judul tertentu dan ingin selesai tanpa komitmen berulang.</td>
+            <td data-label="Langganan VIP">Penonton maraton yang menamatkan banyak judul dalam waktu singkat.</td>
+          </tr>
+          <tr>
+            <th scope="row">Kelebihan</th>
+            <td data-label="Gratis beriklan &amp; misi">Tanpa keluar uang sama sekali; bisa berhenti kapan saja tanpa ada tagihan menyusul.</td>
+            <td data-label="Koin">Bayar hanya untuk episode yang benar-benar ditonton; tidak ada perpanjangan otomatis.</td>
+            <td data-label="Langganan VIP">Paling mulus: episode terbuka tanpa jeda iklan atau hitung-hitungan koin per episode.</td>
+          </tr>
+          <tr>
+            <th scope="row">Yang perlu dicek</th>
+            <td data-label="Gratis beriklan &amp; misi">Jatah iklan/misi per hari dibatasi aplikasi, jadi judul panjang bisa butuh berhari-hari. Koin bonus juga bisa kedaluwarsa.</td>
+            <td data-label="Koin">Hitung dulu total koin satu judul penuh sebelum membeli paket besar — totalnya bisa melebihi harga langganan. Sisa koin biasanya tidak bisa diuangkan kembali.</td>
+            <td data-label="Langganan VIP">Paket mingguan umumnya <strong>auto-renew</strong>: memperpanjang dan menagih otomatis tiap minggu sampai kamu membatalkannya sendiri.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="guide-h3">Cara cek subtitle Indonesia per judul</h3>
+    <p class="guide-p">Label &ldquo;Subtitle Indonesia&rdquo; di direktori ini berarti katalog drama Asia platform itu umumnya bersubtitle Indonesia resmi — bukan jaminan setiap judul. Ketersediaan subtitle bisa berbeda per judul dan per wilayah, jadi sebelum berlangganan atau membeli koin, cek judul incaranmu dengan cara ini:</p>
+    <ol class="guide-steps">
+      <li>Buka halaman judulnya di aplikasi atau situs resmi platform, bukan hanya halaman depan aplikasinya.</li>
+      <li>Cari keterangan bahasa/subtitle di halaman judul, atau putar episode awal yang gratis lalu buka menu pengaturan subtitle (biasanya ikon CC atau roda gigi).</li>
+      <li>Pastikan pilihan &ldquo;Bahasa Indonesia&rdquo; benar-benar muncul dan bisa dipilih — bukan sekadar antarmuka aplikasi yang berbahasa Indonesia.</li>
+      <li>Kalau pilihan itu tidak ada, anggap judul tersebut belum bersubtitle Indonesia, apa pun kata iklan atau tangkapan layarnya.</li>
+    </ol>
+
+    <h3 class="guide-h3">Peringatan langganan mingguan auto-renew</h3>
+    <p class="guide-p">Paket VIP mingguan terlihat murah karena periodenya pendek, tetapi hampir selalu memperpanjang otomatis: kartu atau saldo yang terhubung ditagih lagi tiap minggu sampai kamu membatalkan. Masa percobaan gratis pun biasanya berubah jadi berbayar bila tidak dibatalkan sebelum berakhir. Menghapus aplikasi <strong>tidak</strong> membatalkan langganan.</p>
+    <ul class="guide-check">
+      <li>Sebelum menekan tombol bayar, baca periode, harga perpanjangan, dan tanggal tagihan berikutnya di layar konfirmasi.</li>
+      <li>Catat tanggal perpanjangan itu; kalau hanya ingin mencoba seminggu, batalkan segera setelah berlangganan — akses biasanya tetap aktif sampai akhir periode yang sudah dibayar.</li>
+      <li>Batalkan lewat pengaturan langganan Google Play Store atau App Store (bukan hanya dari dalam aplikasi), lalu pastikan statusnya berubah menjadi berakhir/dibatalkan.</li>
+      <li>Harga dan syarat tiap aplikasi bisa berubah — cek angka yang berlaku di platform resminya saat kamu mendaftar.</li>
+    </ul>
+
+    <h3 class="guide-h3">Hindari aplikasi peniru: cek nama developer resmi</h3>
+    <p class="guide-p">Short drama yang sedang ramai sering ditiru aplikasi lain dengan nama dan ikon yang mirip. Aplikasi peniru bisa berisi iklan berlebihan, meminta izin yang tidak wajar, atau menagih langganan untuk konten yang bukan miliknya. Cara paling aman:</p>
+    <ol class="guide-steps">
+      <li>Mulai dari tautan resmi di <a class="guide-link" href="#direktori">direktori Drama Vault</a>, bukan dari iklan atau hasil pencarian acak.</li>
+      <li>Di halaman Google Play Store/App Store, samakan <strong>nama developer</strong> dengan keterangan operator di kartu platformnya — nama aplikasi saja tidak cukup, karena peniru memakai nama yang hampir sama.</li>
+      <li>Waspadai aplikasi yang meminta izin tidak masuk akal untuk sekadar menonton, misalnya akses SMS atau daftar kontak.</li>
+      <li>Jangan memasang berkas APK dari situs tidak resmi yang menjanjikan episode gratis tanpa iklan — selain melanggar hak cipta, berkas seperti itu sering membawa malware.</li>
+    </ol>
+
+    <h3 class="guide-h3">Jadi, mana yang cocok buatmu?</h3>
+    <ul class="guide-check">
+      <li><strong>Santai dan hemat:</strong> jalur gratis beriklan dan misi harian sudah cukup; terima saja temponya lebih lambat.</li>
+      <li><strong>Satu judul saja:</strong> koin lebih terkendali, asal total kebutuhan satu judul dihitung dulu sebelum membeli.</li>
+      <li><strong>Maraton banyak judul:</strong> langganan VIP paling mulus, asal kamu sadar auto-renew-nya dan membatalkan tepat waktu.</li>
+    </ul>
+    <div class="hub-chips" role="group" aria-label="Mulai dari direktori short drama">
+      <button type="button" class="mood-chip" data-short-acc="gratis">Short drama bisa mulai gratis</button>
+      <button type="button" class="mood-chip" data-short-acc="subtitle">Short drama subtitle Indonesia</button>
+      <a class="mood-chip guide-chip-link" href="#faq">Pertanyaan lain soal memilih platform</a>
     </div>
   </section>
   <section id="koleksi" aria-labelledby="koleksi-title">
@@ -1334,7 +1463,7 @@
       </div>
     </article>
     <article class="card" data-cats="k c j thai sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="Viu" aria-label="Lihat detail Viu"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.viu.com&amp;sz=128" alt="Logo Viu" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="Viu" aria-label="Lihat detail Viu"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.viu.com&sz=128" alt="Logo Viu" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -1349,7 +1478,7 @@
       </div>
     </article>
     <article class="card" data-cats="c k thai sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-c detail-open" data-detail-name="iQIYI" aria-label="Lihat detail iQIYI"><span class="card-tile"><span class="card-mono" aria-hidden="true">Iq</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.iq.com&amp;sz=128" alt="Logo iQIYI" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-c detail-open" data-detail-name="iQIYI" aria-label="Lihat detail iQIYI"><span class="card-tile"><span class="card-mono" aria-hidden="true">Iq</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.iq.com&sz=128" alt="Logo iQIYI" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Dracin · K-Drama · Drama Thailand</span>
       </div>
@@ -1364,7 +1493,7 @@
       </div>
     </article>
     <article class="card" data-cats="c k j thai sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-c detail-open" data-detail-name="WeTV" aria-label="Lihat detail WeTV"><span class="card-tile"><span class="card-mono" aria-hidden="true">We</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=wetv.vip&amp;sz=128" alt="Logo WeTV" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-c detail-open" data-detail-name="WeTV" aria-label="Lihat detail WeTV"><span class="card-tile"><span class="card-mono" aria-hidden="true">We</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=wetv.vip&sz=128" alt="Logo WeTV" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Dracin · K-Drama · J-Drama · Drama Thailand</span>
       </div>
@@ -1379,7 +1508,7 @@
       </div>
     </article>
     <article class="card" data-cats="k c j thai sub" data-access="berbayar" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="Netflix" aria-label="Lihat detail Netflix"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ne</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.netflix.com&amp;sz=128" alt="Logo Netflix" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="Netflix" aria-label="Lihat detail Netflix"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ne</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.netflix.com&sz=128" alt="Logo Netflix" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -1394,7 +1523,7 @@
       </div>
     </article>
     <article class="card" data-cats="k j sub" data-access="berbayar" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="Disney+" aria-label="Lihat detail Disney+"><span class="card-tile"><span class="card-mono" aria-hidden="true">Di</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=disneyplus.com&amp;sz=128" alt="Logo Disney+" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="Disney+" aria-label="Lihat detail Disney+"><span class="card-tile"><span class="card-mono" aria-hidden="true">Di</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=disneyplus.com&sz=128" alt="Logo Disney+" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · J-Drama</span>
       </div>
@@ -1409,7 +1538,7 @@
       </div>
     </article>
     <article class="card" data-cats="k j sub" data-access="berbayar" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="Prime Video" aria-label="Lihat detail Prime Video"><span class="card-tile"><span class="card-mono" aria-hidden="true">PV</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.primevideo.com&amp;sz=128" alt="Logo Prime Video" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="Prime Video" aria-label="Lihat detail Prime Video"><span class="card-tile"><span class="card-mono" aria-hidden="true">PV</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.primevideo.com&sz=128" alt="Logo Prime Video" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · J-Drama</span>
       </div>
@@ -1424,7 +1553,7 @@
       </div>
     </article>
     <article class="card" data-cats="k c j thai sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="Vidio" aria-label="Lihat detail Vidio"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.vidio.com&amp;sz=128" alt="Logo Vidio" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="Vidio" aria-label="Lihat detail Vidio"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.vidio.com&sz=128" alt="Logo Vidio" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -1454,7 +1583,7 @@
       </div>
     </article>
     <article class="card" data-cats="k sub" data-access="berbayar" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="HBO Max" aria-label="Lihat detail HBO Max"><span class="card-tile"><span class="card-mono" aria-hidden="true">HM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.hbomax.com&amp;sz=128" alt="Logo HBO Max" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="HBO Max" aria-label="Lihat detail HBO Max"><span class="card-tile"><span class="card-mono" aria-hidden="true">HM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.hbomax.com&sz=128" alt="Logo HBO Max" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -1483,7 +1612,7 @@
       </div>
     </div>
     <article class="card is-deferred" data-cats="k j" data-access="berbayar" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="Apple TV" aria-label="Lihat detail Apple TV"><span class="card-tile"><span class="card-mono" aria-hidden="true">AT</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=tv.apple.com&amp;sz=128" alt="Logo Apple TV" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="Apple TV" aria-label="Lihat detail Apple TV"><span class="card-tile"><span class="card-mono" aria-hidden="true">AT</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=tv.apple.com&sz=128" alt="Logo Apple TV" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · J-Drama</span>
       </div>
@@ -1498,7 +1627,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k j thai sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="CATCHPLAY+" aria-label="Lihat detail CATCHPLAY+"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ca</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.catchplay.com&amp;sz=128" alt="Logo CATCHPLAY+" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="CATCHPLAY+" aria-label="Lihat detail CATCHPLAY+"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ca</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.catchplay.com&sz=128" alt="Logo CATCHPLAY+" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · J-Drama · Drama Thailand</span>
       </div>
@@ -1513,7 +1642,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k c thai sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="KlikFilm" aria-label="Lihat detail KlikFilm"><span class="card-tile"><span class="card-mono" aria-hidden="true">Kl</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=klikfilm.com&amp;sz=128" alt="Logo KlikFilm" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="KlikFilm" aria-label="Lihat detail KlikFilm"><span class="card-tile"><span class="card-mono" aria-hidden="true">Kl</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=klikfilm.com&sz=128" alt="Logo KlikFilm" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · Drama Thailand</span>
       </div>
@@ -1528,7 +1657,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="j c sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-j detail-open" data-detail-name="Bstation" aria-label="Lihat detail Bstation"><span class="card-tile"><span class="card-mono" aria-hidden="true">Bs</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.bilibili.tv&amp;sz=128" alt="Logo Bstation" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-j detail-open" data-detail-name="Bstation" aria-label="Lihat detail Bstation"><span class="card-tile"><span class="card-mono" aria-hidden="true">Bs</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.bilibili.tv&sz=128" alt="Logo Bstation" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">J-Drama · Dracin</span>
       </div>
@@ -1543,7 +1672,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-database detail-open" data-detail-name="MyDramaList" aria-label="Lihat detail MyDramaList"><span class="card-tile"><span class="card-mono" aria-hidden="true">My</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=mydramalist.com&amp;sz=128" alt="Logo MyDramaList" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-database detail-open" data-detail-name="MyDramaList" aria-label="Lihat detail MyDramaList"><span class="card-tile"><span class="card-mono" aria-hidden="true">My</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=mydramalist.com&sz=128" alt="Logo MyDramaList" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -1558,7 +1687,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-database detail-open" data-detail-name="AsianWiki" aria-label="Lihat detail AsianWiki"><span class="card-tile"><span class="card-mono" aria-hidden="true">As</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=asianwiki.com&amp;sz=128" alt="Logo AsianWiki" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-database detail-open" data-detail-name="AsianWiki" aria-label="Lihat detail AsianWiki"><span class="card-tile"><span class="card-mono" aria-hidden="true">As</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=asianwiki.com&sz=128" alt="Logo AsianWiki" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -1588,7 +1717,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database berita info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-database detail-open" data-detail-name="HanCinema" aria-label="Lihat detail HanCinema"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ha</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.hancinema.net&amp;sz=128" alt="Logo HanCinema" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-database detail-open" data-detail-name="HanCinema" aria-label="Lihat detail HanCinema"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ha</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.hancinema.net&sz=128" alt="Logo HanCinema" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Database Drama · Berita Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -1843,7 +1972,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="FlareFlow" aria-label="Lihat detail FlareFlow"><span class="card-tile"><span class="card-mono" aria-hidden="true">Fl</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.flareflow.tv&amp;sz=128" alt="Logo FlareFlow" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="FlareFlow" aria-label="Lihat detail FlareFlow"><span class="card-tile"><span class="card-mono" aria-hidden="true">Fl</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.flareflow.tv&sz=128" alt="Logo FlareFlow" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
       </div>
@@ -1993,7 +2122,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short thai" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="SiamSun" aria-label="Lihat detail SiamSun"><span class="card-tile"><span class="card-mono" aria-hidden="true">Si</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=siamsun.ai&amp;sz=128" alt="Logo SiamSun" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="SiamSun" aria-label="Lihat detail SiamSun"><span class="card-tile"><span class="card-mono" aria-hidden="true">Si</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=siamsun.ai&sz=128" alt="Logo SiamSun" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama · Drama Thailand</span>
       </div>
@@ -2008,7 +2137,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short sub" data-access="berbayar" data-keywords="sub indo">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="MiniBox" aria-label="Lihat detail MiniBox"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&amp;sz=128" alt="Logo MiniBox" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="MiniBox" aria-label="Lihat detail MiniBox"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&sz=128" alt="Logo MiniBox" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -2024,7 +2153,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="Shortee" aria-label="Lihat detail Shortee"><span class="card-tile"><span class="card-mono" aria-hidden="true">Sh</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&amp;sz=128" alt="Logo Shortee" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="Shortee" aria-label="Lihat detail Shortee"><span class="card-tile"><span class="card-mono" aria-hidden="true">Sh</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&sz=128" alt="Logo Shortee" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -2040,7 +2169,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="HypeReels" aria-label="Lihat detail HypeReels"><span class="card-tile"><span class="card-mono" aria-hidden="true">Hy</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=hypereels.tv&amp;sz=128" alt="Logo HypeReels" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="HypeReels" aria-label="Lihat detail HypeReels"><span class="card-tile"><span class="card-mono" aria-hidden="true">Hy</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=hypereels.tv&sz=128" alt="Logo HypeReels" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -2056,7 +2185,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="Shortical" aria-label="Lihat detail Shortical"><span class="card-tile"><span class="card-mono" aria-hidden="true">Sh</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&amp;sz=128" alt="Logo Shortical" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="Shortical" aria-label="Lihat detail Shortical"><span class="card-tile"><span class="card-mono" aria-hidden="true">Sh</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&sz=128" alt="Logo Shortical" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -2072,7 +2201,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="VibeShort" aria-label="Lihat detail VibeShort"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&amp;sz=128" alt="Logo VibeShort" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="VibeShort" aria-label="Lihat detail VibeShort"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&sz=128" alt="Logo VibeShort" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -2088,7 +2217,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short k c sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="IDN NONTON (IDN App)" aria-label="Lihat detail IDN NONTON (IDN App)"><span class="card-tile"><span class="card-mono" aria-hidden="true">ID</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.idn.app&amp;sz=128" alt="Logo IDN NONTON (IDN App)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="IDN NONTON (IDN App)" aria-label="Lihat detail IDN NONTON (IDN App)"><span class="card-tile"><span class="card-mono" aria-hidden="true">ID</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&sz=128" alt="Logo IDN NONTON (IDN App)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama · K-Drama · Dracin</span>
         <span class="badge-new">Baru</span>
@@ -2104,7 +2233,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short c" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="DramaHits" aria-label="Lihat detail DramaHits"><span class="card-tile"><span class="card-mono" aria-hidden="true">DH</span><img class="card-logo" src="data:image/png;base64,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" alt="Logo DramaHits" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="DramaHits" aria-label="Lihat detail DramaHits"><span class="card-tile"><span class="card-mono" aria-hidden="true">DH</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=apps.apple.com&sz=128" alt="Logo DramaHits" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama · Dracin</span>
         <span class="badge-new">Baru</span>
@@ -2120,7 +2249,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="Loomi" aria-label="Lihat detail Loomi"><span class="card-tile"><span class="card-mono" aria-hidden="true">Lo</span><img class="card-logo" src="data:image/png;base64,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" alt="Logo Loomi" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="Loomi" aria-label="Lihat detail Loomi"><span class="card-tile"><span class="card-mono" aria-hidden="true">Lo</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&sz=128" alt="Logo Loomi" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -2136,7 +2265,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="BlinkDrama" aria-label="Lihat detail BlinkDrama"><span class="card-tile"><span class="card-mono" aria-hidden="true">BD</span><img class="card-logo" src="data:image/png;base64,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" alt="Logo BlinkDrama" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="BlinkDrama" aria-label="Lihat detail BlinkDrama"><span class="card-tile"><span class="card-mono" aria-hidden="true">BD</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&sz=128" alt="Logo BlinkDrama" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -2152,7 +2281,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="ReelyGo" aria-label="Lihat detail ReelyGo"><span class="card-tile"><span class="card-mono" aria-hidden="true">RG</span><img class="card-logo" src="data:image/png;base64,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" alt="Logo ReelyGo" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="ReelyGo" aria-label="Lihat detail ReelyGo"><span class="card-tile"><span class="card-mono" aria-hidden="true">RG</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=play.google.com&sz=128" alt="Logo ReelyGo" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
@@ -2168,14 +2297,14 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="Shorten" aria-label="Lihat detail Shorten"><span class="card-tile"><span class="card-mono" aria-hidden="true">Sh</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=shorten.com&amp;sz=128" alt="Logo Shorten" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="Shorten" aria-label="Lihat detail Shorten"><span class="card-tile"><span class="card-mono" aria-hidden="true">Sh</span></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama</span>
         <span class="badge-new">Baru</span>
       </div>
       <h3><button type="button" class="detail-open" data-detail-name="Shorten">Shorten</button></h3>
-      <p>Aplikasi short drama dari SHORTEN MEDYA TICARET ANONIM SIRKETI (Turki), tersedia di Indonesia dengan bahasa Indonesia di listing resminya. Katalognya serial berlisensi pilihan dan karya orisinal studio sendiri — romansa, miliarder/CEO, balas dendam, keluarga, misteri. Episode dibuka dengan koin: koin gratis dari misi atau iklan, atau paket koin/langganan mingguan-bulanan-tahunan yang auto-renew — cek dulu sebelum bayar. Subtitle tersedia dalam 10 bahasa plus dubbing; subtitle Indonesia per judul belum terbukti dari listing resmi — cek per judul.</p>
-      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Koin gratis misi/iklan · langganan auto-renew, cek sebelum bayar</span><span>Cek subtitle per judul</span></div>
+      <p>Aplikasi short drama dari SHORTEN MEDYA TICARET ANONIM SIRKETI (Turki). Freemium — bisa mulai gratis; episode terkunci umumnya dibuka dengan iklan, koin, atau langganan, jadi cek model akses dan harga yang berlaku di aplikasinya sebelum bayar. Subtitle Indonesia per judul belum terbukti — cek per judul.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Cek model iklan/koin/langganan di aplikasi sebelum bayar</span><span>Cek subtitle per judul</span></div>
       <div class="card-btns">
         <a class="btn-visit" href="https://play.google.com/store/apps/details?id=com.shorten&amp;hl=id" target="_blank" rel="noopener" aria-label="Kunjungi Shorten, membuka tab baru">Kunjungi ↗</a>
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=com.shorten&amp;hl=id" aria-label="Salin tautan Shorten">Salin</button>
@@ -2184,14 +2313,14 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="short k" data-access="freemium">
-      <button type="button" class="card-visual v-short detail-open" data-detail-name="Soonshot" aria-label="Lihat detail Soonshot"><span class="card-tile"><span class="card-mono" aria-hidden="true">So</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=soonshot.co.kr&amp;sz=128" alt="Logo Soonshot" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-short detail-open" data-detail-name="Soonshot" aria-label="Lihat detail Soonshot"><span class="card-tile"><span class="card-mono" aria-hidden="true">So</span></span></button>
       <div class="card-top">
         <span class="card-cat">Short Drama · K-Drama</span>
         <span class="badge-new">Baru</span>
       </div>
       <h3><button type="button" class="detail-open" data-detail-name="Soonshot">Soonshot</button></h3>
-      <p>Platform K-drama pendek original dari ADG Company (Seoul, Korea Selatan), tersedia di Indonesia — App Store Indonesia menampilkan tiket bulanan dalam Rupiah dan akun resmi @soonshot_id. Episode 1–2 menit bertema romansa, balas dendam, dan fantasi, rilisan baru tiap minggu. Bisa mulai gratis: kumpulkan SoonCoins dari menonton untuk membuka episode, atau berlangganan untuk akses tanpa batas — cek auto-renew sebelum bayar. Listing resmi berbahasa Inggris; subtitle Indonesia per judul belum terbukti — cek per judul.</p>
-      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>SoonCoins dari menonton · langganan, cek auto-renew</span><span>Cek subtitle per judul</span></div>
+      <p>Aplikasi short drama dan K-Drama dari ADG Company (Seoul). Freemium — bisa mulai gratis; episode terkunci umumnya dibuka dengan iklan, koin, atau langganan, jadi cek model akses dan harga yang berlaku di aplikasinya sebelum bayar. Subtitle Indonesia per judul belum terbukti — cek per judul.</p>
+      <div class="badges"><span class="free">Freemium · bisa mulai gratis</span><span>Aplikasi short drama</span><span>Cek model iklan/koin/langganan di aplikasi sebelum bayar</span><span>Cek subtitle per judul</span></div>
       <div class="card-btns">
         <a class="btn-visit" href="https://play.google.com/store/apps/details?id=app.soonshot.soonshot" target="_blank" rel="noopener" aria-label="Kunjungi Soonshot, membuka tab baru">Kunjungi ↗</a>
         <button type="button" class="btn-copy" data-copy="https://play.google.com/store/apps/details?id=app.soonshot.soonshot" aria-label="Salin tautan Soonshot">Salin</button>
@@ -2200,7 +2329,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k c sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="Vision+" aria-label="Lihat detail Vision+"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.visionplus.id&amp;sz=128" alt="Logo Vision+" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="Vision+" aria-label="Lihat detail Vision+"><span class="card-tile"><span class="card-mono" aria-hidden="true">Vi</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.visionplus.id&sz=128" alt="Logo Vision+" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin</span>
       </div>
@@ -2215,7 +2344,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k sub" data-access="gratis" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="RCTI+" aria-label="Lihat detail RCTI+"><span class="card-tile"><span class="card-mono" aria-hidden="true">Rc</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.rctiplus.com&amp;sz=128" alt="Logo RCTI+" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="RCTI+" aria-label="Lihat detail RCTI+"><span class="card-tile"><span class="card-mono" aria-hidden="true">Rc</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.rctiplus.com&sz=128" alt="Logo RCTI+" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -2230,7 +2359,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k thai sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="Genflix" aria-label="Lihat detail Genflix"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ge</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=genflix.co.id&amp;sz=128" alt="Logo Genflix" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="Genflix" aria-label="Lihat detail Genflix"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ge</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=genflix.co.id&sz=128" alt="Logo Genflix" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · Drama Thailand</span>
       </div>
@@ -2245,7 +2374,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="freemium">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="MAXStream TV" aria-label="Lihat detail MAXStream TV"><span class="card-tile"><span class="card-mono" aria-hidden="true">MT</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.telkomsel.com&amp;sz=128" alt="Logo MAXStream TV" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="MAXStream TV" aria-label="Lihat detail MAXStream TV"><span class="card-tile"><span class="card-mono" aria-hidden="true">MT</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.telkomsel.com&sz=128" alt="Logo MAXStream TV" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -2260,7 +2389,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="freemium">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="CubMu" aria-label="Lihat detail CubMu"><span class="card-tile"><span class="card-mono" aria-hidden="true">Cu</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.cubmu.com&amp;sz=128" alt="Logo CubMu" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="CubMu" aria-label="Lihat detail CubMu"><span class="card-tile"><span class="card-mono" aria-hidden="true">Cu</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.cubmu.com&sz=128" alt="Logo CubMu" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -2275,7 +2404,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k c j thai sub" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="Rakuten Viki" aria-label="Lihat detail Rakuten Viki"><span class="card-tile"><span class="card-mono" aria-hidden="true">RV</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.viki.com&amp;sz=128" alt="Logo Rakuten Viki" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="Rakuten Viki" aria-label="Lihat detail Rakuten Viki"><span class="card-tile"><span class="card-mono" aria-hidden="true">RV</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.viki.com&sz=128" alt="Logo Rakuten Viki" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -2290,7 +2419,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-c detail-open" data-detail-name="MangoTV (International)" aria-label="Lihat detail MangoTV (International)"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ma</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=w.mgtv.com&amp;sz=128" alt="Logo MangoTV (International)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-c detail-open" data-detail-name="MangoTV (International)" aria-label="Lihat detail MangoTV (International)"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ma</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=w.mgtv.com&sz=128" alt="Logo MangoTV (International)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Dracin</span>
       </div>
@@ -2305,7 +2434,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c k j" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-c detail-open" data-detail-name="YOUKU (International)" aria-label="Lihat detail YOUKU (International)"><span class="card-tile"><span class="card-mono" aria-hidden="true">Yo</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=youku.tv&amp;sz=128" alt="Logo YOUKU (International)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-c detail-open" data-detail-name="YOUKU (International)" aria-label="Lihat detail YOUKU (International)"><span class="card-tile"><span class="card-mono" aria-hidden="true">Yo</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=youku.tv&sz=128" alt="Logo YOUKU (International)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Dracin · K-Drama · J-Drama</span>
       </div>
@@ -2320,7 +2449,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai k j" data-access="freemium" data-keywords="sub indo">
-      <button type="button" class="card-visual v-thai detail-open" data-detail-name="GagaOOLala" aria-label="Lihat detail GagaOOLala"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ga</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.gagaoolala.com&amp;sz=128" alt="Logo GagaOOLala" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-thai detail-open" data-detail-name="GagaOOLala" aria-label="Lihat detail GagaOOLala"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ga</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.gagaoolala.com&sz=128" alt="Logo GagaOOLala" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Drama Thailand · K-Drama · J-Drama</span>
       </div>
@@ -2335,7 +2464,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k thai j" data-access="berbayar">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="Heavenly" aria-label="Lihat detail Heavenly"><span class="card-tile"><span class="card-mono" aria-hidden="true">He</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=heavenly.tv&amp;sz=128" alt="Logo Heavenly" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="Heavenly" aria-label="Lihat detail Heavenly"><span class="card-tile"><span class="card-mono" aria-hidden="true">He</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=heavenly.tv&sz=128" alt="Logo Heavenly" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · Drama Thailand · J-Drama</span>
       </div>
@@ -2350,7 +2479,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k" data-access="berbayar">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="KOCOWA+" aria-label="Lihat detail KOCOWA+"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ko</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kocowa.com&amp;sz=128" alt="Logo KOCOWA+" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="KOCOWA+" aria-label="Lihat detail KOCOWA+"><span class="card-tile"><span class="card-mono" aria-hidden="true">Ko</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kocowa.com&sz=128" alt="Logo KOCOWA+" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama</span>
       </div>
@@ -2380,7 +2509,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="thai" data-access="freemium">
-      <button type="button" class="card-visual v-thai detail-open" data-detail-name="CH3 Plus (3Plus)" aria-label="Lihat detail CH3 Plus (3Plus)"><span class="card-tile"><span class="card-mono" aria-hidden="true">CP</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=ch3plus.com&amp;sz=128" alt="Logo CH3 Plus (3Plus)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-thai detail-open" data-detail-name="CH3 Plus (3Plus)" aria-label="Lihat detail CH3 Plus (3Plus)"><span class="card-tile"><span class="card-mono" aria-hidden="true">CP</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=ch3plus.com&sz=128" alt="Logo CH3 Plus (3Plus)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Drama Thailand</span>
       </div>
@@ -2410,7 +2539,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k c thai" data-access="berbayar">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="MONOMAX" aria-label="Lihat detail MONOMAX"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mo</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.monomax.me&amp;sz=128" alt="Logo MONOMAX" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="MONOMAX" aria-label="Lihat detail MONOMAX"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mo</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.monomax.me&sz=128" alt="Logo MONOMAX" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · Drama Thailand</span>
       </div>
@@ -2425,7 +2554,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="k c j thai" data-access="freemium">
-      <button type="button" class="card-visual v-k detail-open" data-detail-name="dimsum entertainment" aria-label="Lihat detail dimsum entertainment"><span class="card-tile"><span class="card-mono" aria-hidden="true">DE</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.dimsum.my&amp;sz=128" alt="Logo dimsum entertainment" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-k detail-open" data-detail-name="dimsum entertainment" aria-label="Lihat detail dimsum entertainment"><span class="card-tile"><span class="card-mono" aria-hidden="true">DE</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.dimsum.my&sz=128" alt="Logo dimsum entertainment" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -2440,7 +2569,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="c k" data-access="freemium">
-      <button type="button" class="card-visual v-c detail-open" data-detail-name="tonton" aria-label="Lihat detail tonton"><span class="card-tile"><span class="card-mono" aria-hidden="true">To</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.tonton.com.my&amp;sz=128" alt="Logo tonton" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-c detail-open" data-detail-name="tonton" aria-label="Lihat detail tonton"><span class="card-tile"><span class="card-mono" aria-hidden="true">To</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.tonton.com.my&sz=128" alt="Logo tonton" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Dracin · K-Drama</span>
       </div>
@@ -2815,7 +2944,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database k c j thai info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-database detail-open" data-detail-name="The Movie Database (TMDB)" aria-label="Lihat detail The Movie Database (TMDB)"><span class="card-tile"><span class="card-mono" aria-hidden="true">TM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.themoviedb.org&amp;sz=128" alt="Logo The Movie Database (TMDB)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-database detail-open" data-detail-name="The Movie Database (TMDB)" aria-label="Lihat detail The Movie Database (TMDB)"><span class="card-tile"><span class="card-mono" aria-hidden="true">TM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.themoviedb.org&sz=128" alt="Logo The Movie Database (TMDB)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Database Drama · K-Drama · Dracin · J-Drama · Drama Thailand · Info &amp; Jadwal Tayang</span>
       </div>
@@ -2830,7 +2959,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database k c j thai" data-access="freemium" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-database detail-open" data-detail-name="IMDb" aria-label="Lihat detail IMDb"><span class="card-tile"><span class="card-mono" aria-hidden="true">Im</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.imdb.com&amp;sz=128" alt="Logo IMDb" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-database detail-open" data-detail-name="IMDb" aria-label="Lihat detail IMDb"><span class="card-tile"><span class="card-mono" aria-hidden="true">Im</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.imdb.com&sz=128" alt="Logo IMDb" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Database Drama · K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -2845,7 +2974,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="info database k c j thai" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-info detail-open" data-detail-name="JustWatch Indonesia" aria-label="Lihat detail JustWatch Indonesia"><span class="card-tile"><span class="card-mono" aria-hidden="true">JI</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.justwatch.com&amp;sz=128" alt="Logo JustWatch Indonesia" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-info detail-open" data-detail-name="JustWatch Indonesia" aria-label="Lihat detail JustWatch Indonesia"><span class="card-tile"><span class="card-mono" aria-hidden="true">JI</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.justwatch.com&sz=128" alt="Logo JustWatch Indonesia" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Info &amp; Jadwal Tayang · Database Drama · K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -2860,7 +2989,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database info k c j thai" data-access="freemium" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-database detail-open" data-detail-name="Trakt" aria-label="Lihat detail Trakt"><span class="card-tile"><span class="card-mono" aria-hidden="true">Tr</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=trakt.tv&amp;sz=128" alt="Logo Trakt" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-database detail-open" data-detail-name="Trakt" aria-label="Lihat detail Trakt"><span class="card-tile"><span class="card-mono" aria-hidden="true">Tr</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=trakt.tv&sz=128" alt="Logo Trakt" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang · K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -2875,7 +3004,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database info k c j thai" data-access="freemium" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-database detail-open" data-detail-name="TVmaze" aria-label="Lihat detail TVmaze"><span class="card-tile"><span class="card-mono" aria-hidden="true">Tv</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.tvmaze.com&amp;sz=128" alt="Logo TVmaze" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-database detail-open" data-detail-name="TVmaze" aria-label="Lihat detail TVmaze"><span class="card-tile"><span class="card-mono" aria-hidden="true">Tv</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.tvmaze.com&sz=128" alt="Logo TVmaze" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Database Drama · Info &amp; Jadwal Tayang · K-Drama · Dracin · J-Drama · Drama Thailand</span>
       </div>
@@ -2890,7 +3019,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-database detail-open" data-detail-name="Korean Movie Database (KMDb)" aria-label="Lihat detail Korean Movie Database (KMDb)"><span class="card-tile"><span class="card-mono" aria-hidden="true">KM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kmdb.or.kr&amp;sz=128" alt="Logo Korean Movie Database (KMDb)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-database detail-open" data-detail-name="Korean Movie Database (KMDb)" aria-label="Lihat detail Korean Movie Database (KMDb)"><span class="card-tile"><span class="card-mono" aria-hidden="true">KM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kmdb.or.kr&sz=128" alt="Logo Korean Movie Database (KMDb)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Database Drama · K-Drama</span>
       </div>
@@ -2905,7 +3034,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database c k j" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-database detail-open" data-detail-name="Douban Movie" aria-label="Lihat detail Douban Movie"><span class="card-tile"><span class="card-mono" aria-hidden="true">DM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=movie.douban.com&amp;sz=128" alt="Logo Douban Movie" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-database detail-open" data-detail-name="Douban Movie" aria-label="Lihat detail Douban Movie"><span class="card-tile"><span class="card-mono" aria-hidden="true">DM</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=movie.douban.com&sz=128" alt="Logo Douban Movie" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Database Drama · Dracin · K-Drama · J-Drama</span>
       </div>
@@ -2920,7 +3049,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="database j berita info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-database detail-open" data-detail-name="Eiga.com (映画.com)" aria-label="Lihat detail Eiga.com (映画.com)"><span class="card-tile"><span class="card-mono" aria-hidden="true">EC</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=eiga.com&amp;sz=128" alt="Logo Eiga.com (映画.com)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-database detail-open" data-detail-name="Eiga.com (映画.com)" aria-label="Lihat detail Eiga.com (映画.com)"><span class="card-tile"><span class="card-mono" aria-hidden="true">EC</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=eiga.com&sz=128" alt="Logo Eiga.com (映画.com)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Database Drama · J-Drama · Berita Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -2935,7 +3064,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Kpopmap" aria-label="Lihat detail Kpopmap"><span class="card-tile"><span class="card-mono" aria-hidden="true">Kp</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kpopmap.com&amp;sz=128" alt="Logo Kpopmap" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Kpopmap" aria-label="Lihat detail Kpopmap"><span class="card-tile"><span class="card-mono" aria-hidden="true">Kp</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kpopmap.com&sz=128" alt="Logo Kpopmap" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama · Info &amp; Jadwal Tayang</span>
       </div>
@@ -2950,7 +3079,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Yonhap News Agency (English)" aria-label="Lihat detail Yonhap News Agency (English)"><span class="card-tile"><span class="card-mono" aria-hidden="true">YN</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=en.yna.co.kr&amp;sz=128" alt="Logo Yonhap News Agency (English)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Yonhap News Agency (English)" aria-label="Lihat detail Yonhap News Agency (English)"><span class="card-tile"><span class="card-mono" aria-hidden="true">YN</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=en.yna.co.kr&sz=128" alt="Logo Yonhap News Agency (English)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama</span>
       </div>
@@ -2965,7 +3094,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="The Korea Herald" aria-label="Lihat detail The Korea Herald"><span class="card-tile"><span class="card-mono" aria-hidden="true">TK</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.koreaherald.com&amp;sz=128" alt="Logo The Korea Herald" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="The Korea Herald" aria-label="Lihat detail The Korea Herald"><span class="card-tile"><span class="card-mono" aria-hidden="true">TK</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.koreaherald.com&sz=128" alt="Logo The Korea Herald" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama</span>
       </div>
@@ -2980,7 +3109,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Sina Entertainment (新浪娱乐)" aria-label="Lihat detail Sina Entertainment (新浪娱乐)"><span class="card-tile"><span class="card-mono" aria-hidden="true">SE</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=ent.sina.com.cn&amp;sz=128" alt="Logo Sina Entertainment (新浪娱乐)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Sina Entertainment (新浪娱乐)" aria-label="Lihat detail Sina Entertainment (新浪娱乐)"><span class="card-tile"><span class="card-mono" aria-hidden="true">SE</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=ent.sina.com.cn&sz=128" alt="Logo Sina Entertainment (新浪娱乐)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · Dracin</span>
       </div>
@@ -2995,7 +3124,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Tencent Entertainment (腾讯娱乐)" aria-label="Lihat detail Tencent Entertainment (腾讯娱乐)"><span class="card-tile"><span class="card-mono" aria-hidden="true">TE</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=ent.qq.com&amp;sz=128" alt="Logo Tencent Entertainment (腾讯娱乐)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Tencent Entertainment (腾讯娱乐)" aria-label="Lihat detail Tencent Entertainment (腾讯娱乐)"><span class="card-tile"><span class="card-mono" aria-hidden="true">TE</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=ent.qq.com&sz=128" alt="Logo Tencent Entertainment (腾讯娱乐)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · Dracin</span>
       </div>
@@ -3025,7 +3154,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita j" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Natalie (ナタリー)" aria-label="Lihat detail Natalie (ナタリー)"><span class="card-tile"><span class="card-mono" aria-hidden="true">Na</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=natalie.mu&amp;sz=128" alt="Logo Natalie (ナタリー)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Natalie (ナタリー)" aria-label="Lihat detail Natalie (ナタリー)"><span class="card-tile"><span class="card-mono" aria-hidden="true">Na</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=natalie.mu&sz=128" alt="Logo Natalie (ナタリー)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · J-Drama</span>
       </div>
@@ -3040,7 +3169,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita j k" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Modelpress (モデルプレス)" aria-label="Lihat detail Modelpress (モデルプレス)"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mo</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=mdpr.jp&amp;sz=128" alt="Logo Modelpress (モデルプレス)" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="Modelpress (モデルプレス)" aria-label="Lihat detail Modelpress (モデルプレス)"><span class="card-tile"><span class="card-mono" aria-hidden="true">Mo</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=mdpr.jp&sz=128" alt="Logo Modelpress (モデルプレス)" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · J-Drama · K-Drama</span>
       </div>
@@ -3070,7 +3199,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k c info" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="KapanLagi.com" aria-label="Lihat detail KapanLagi.com"><span class="card-tile"><span class="card-mono" aria-hidden="true">KC</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kapanlagi.com&amp;sz=128" alt="Logo KapanLagi.com" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="KapanLagi.com" aria-label="Lihat detail KapanLagi.com"><span class="card-tile"><span class="card-mono" aria-hidden="true">KC</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.kapanlagi.com&sz=128" alt="Logo KapanLagi.com" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama · Dracin · Info &amp; Jadwal Tayang</span>
       </div>
@@ -3085,7 +3214,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="InsertLive" aria-label="Lihat detail InsertLive"><span class="card-tile"><span class="card-mono" aria-hidden="true">In</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.insertlive.com&amp;sz=128" alt="Logo InsertLive" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="InsertLive" aria-label="Lihat detail InsertLive"><span class="card-tile"><span class="card-mono" aria-hidden="true">In</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.insertlive.com&sz=128" alt="Logo InsertLive" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama · Dracin</span>
       </div>
@@ -3100,7 +3229,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k c" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="detikHOT" aria-label="Lihat detail detikHOT"><span class="card-tile"><span class="card-mono" aria-hidden="true">De</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=hot.detik.com&amp;sz=128" alt="Logo detikHOT" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="detikHOT" aria-label="Lihat detail detikHOT"><span class="card-tile"><span class="card-mono" aria-hidden="true">De</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=hot.detik.com&sz=128" alt="Logo detikHOT" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama · Dracin</span>
       </div>
@@ -3115,7 +3244,7 @@
       </div>
     </article>
     <article class="card is-deferred" data-cats="berita k c thai" data-access="gratis" data-nosignup="true" data-keywords="info tanpa daftar">
-      <button type="button" class="card-visual v-berita detail-open" data-detail-name="IDN Times" aria-label="Lihat detail IDN Times"><span class="card-tile"><span class="card-mono" aria-hidden="true">IT</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.idntimes.com&amp;sz=128" alt="Logo IDN Times" width="56" height="56" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card-visual v-berita detail-open" data-detail-name="IDN Times" aria-label="Lihat detail IDN Times"><span class="card-tile"><span class="card-mono" aria-hidden="true">IT</span><img class="card-logo" src="https://www.google.com/s2/favicons?domain=www.idntimes.com&sz=128" alt="Logo IDN Times" width="56" height="56" loading="lazy" decoding="async"></span></button>
       <div class="card-top">
         <span class="card-cat">Berita Drama · K-Drama · Dracin · Drama Thailand</span>
       </div>
@@ -3205,7 +3334,7 @@
 
   <section id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title" tabindex="-1">Cara memilih platform yang pas</h2>
-    <p class="sec-lead">Enam pertanyaan yang paling sering ditanyakan penonton Indonesia.</p>
+    <p class="sec-lead">Delapan pertanyaan yang paling sering ditanyakan penonton Indonesia.</p>
     <div class="faq">
       <details>
         <summary>Mau nonton gratis dulu, mulai dari mana?</summary>
@@ -3226,6 +3355,14 @@
       <details>
         <summary>Short drama gratisnya bagaimana? Koin dan langganan mingguan itu apa?</summary>
         <p>Di aplikasi short drama seperti Melolo, DramaBox, dan ReelShort, episode awal umumnya gratis. Episode terkunci dibuka dengan menonton iklan, koin/bonus harian, atau VIP/langganan. Hati-hati langganan mingguan: biasanya <strong>auto-renew</strong> alias memperpanjang dan menagih otomatis tiap minggu sampai kamu membatalkannya di pengaturan langganan Play Store/App Store. Kalau tidak mau bayar, jalur iklan dan bonus harian biasanya cukup, hanya lebih lambat.</p>
+      </details>
+      <details>
+        <summary>Bagaimana cara membatalkan langganan mingguan auto-renew?</summary>
+        <p>Batalkan lewat pengaturan langganan Google Play Store atau App Store, bukan hanya dari dalam aplikasi — dan menghapus aplikasi tidak membatalkan langganan. Setelah dibatalkan, akses biasanya tetap aktif sampai akhir periode yang sudah dibayar. Panduan lengkapnya ada di bagian <a href="#panduan-akses">Gratis beriklan, koin, atau langganan</a>.</p>
+      </details>
+      <details>
+        <summary>Bagaimana cara mengenali aplikasi short drama peniru?</summary>
+        <p>Mulai dari tautan resmi di direktori ini, lalu samakan nama developer di Google Play Store/App Store dengan keterangan operator di kartu platformnya. Nama dan ikon aplikasi bisa ditiru, nama developer resmi jauh lebih sulit dipalsukan. Hindari memasang APK dari situs tidak resmi yang menjanjikan episode gratis.</p>
       </details>
       <details>
         <summary>Soal harga, ceknya di mana?</summary>
@@ -3288,6 +3425,7 @@
       <a href="#malam-ini">Discovery Center</a>
       <a href="#genre">Genre &amp; Kategori</a>
       <a href="#short-hub">Short Drama Hub</a>
+      <a href="#panduan-akses">Panduan Akses Short Drama</a>
       <a href="#koleksi">Koleksi Kurasi</a>
       <a href="#direktori">Direktori</a>
       <a href="#baru">Baru di Vault</a>
@@ -3298,7 +3436,7 @@
       <a href="https://whatsapp.com/channel/0029VbE3r0aDp2Q68hBpvc2A" target="_blank" rel="noopener">Saluran WhatsApp ↗</a>
     </nav>
     <p>Direktori ini disusun oleh Info Kdrama &amp; Info Dracin. Tautan direktori mengarah ke situs resmi masing-masing platform dan membuka tab baru; tautan berlabel “Iklan afiliasi” — banner di bawah hero, sisipan di direktori, dan bagian “Habis nonton, lanjut jalan-jalan” — adalah iklan afiliasi: belanja lewat tautan itu bisa memberi kami komisi tanpa biaya tambahan untukmu. Kami bukan pemilik platform-platform tersebut; katalog, harga, dan ketersediaan subtitle mengikuti ketentuan tiap platform.</p>
-    <p>© 2027 Drama Vault Indonesia · Terakhir diperiksa: 2 Januari 2027.</p>
+    <p>© 2027 Drama Vault Indonesia · Terakhir diperiksa: 3 Januari 2027.</p>
   </div>
 </footer>
 
